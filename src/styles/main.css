@@ -773,6 +773,7 @@ a {
   background: #e7ebdf;
   box-shadow: 8px 8px 0 var(--mustard);
   touch-action: pan-y;
+  overscroll-behavior: contain;
   cursor: grab;
   user-select: none;
 }
