@@ -38,4 +38,21 @@ describe("portfolio content", () => {
   it("finds the sanitized usage platform entry", () => {
     expect(getItem("usage-platform")?.visualLabel).toContain("虚构数据");
   });
+
+  it("provides the confirmed Hisense gallery and external demo", () => {
+    const hisense = getItem("hisense");
+    expect(hisense?.gallery).toHaveLength(5);
+    expect(hisense?.gallery?.[0]?.caption).toBe("五项核心功能总览");
+    expect(hisense?.gallery?.[1]?.caption).toBe("四大创新");
+    expect(hisense?.externalUrl).toBe(
+      "https://dcniaqwtmoca.feishu.link/app/app_17c1qn917be",
+    );
+  });
+
+  it("adds three Hisense demo videos to the full case", () => {
+    const videos = caseDetails.hisense?.sections
+      .map((entry) => entry.media)
+      .filter((media) => typeof media === "object");
+    expect(videos).toHaveLength(3);
+  });
 });

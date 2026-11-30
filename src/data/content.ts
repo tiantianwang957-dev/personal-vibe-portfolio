@@ -1,5 +1,11 @@
 export type Section = "projects" | "operations";
 
+export interface GalleryItem {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface PortfolioItem {
   id: string;
   section: Section;
@@ -13,6 +19,8 @@ export interface PortfolioItem {
   href: string;
   accent: string;
   visualLabel: string;
+  gallery?: GalleryItem[];
+  externalUrl?: string;
   story: Array<{ title: string; body: string }>;
 }
 
@@ -30,6 +38,34 @@ export const portfolioItems: PortfolioItem[] = [
     href: "./cases/hisense.html",
     accent: "#2f6252",
     visualLabel: "AI 服务闭环 · 五模块演示",
+    externalUrl: "https://dcniaqwtmoca.feishu.link/app/app_17c1qn917be",
+    gallery: [
+      {
+        src: "./media/hisense/five-modules.webp",
+        alt: "五项核心功能总览：智能预诊、VOC 智能诊断、协同报修、AI 工牌服务与闭环回访",
+        caption: "五项核心功能总览",
+      },
+      {
+        src: "./media/hisense/four-innovations.webp",
+        alt: "服务主动化、诊断结构化、履约透明化、VOC 闭环化四项创新",
+        caption: "四大创新",
+      },
+      {
+        src: "./media/hisense/voc-diagnosis.webp",
+        alt: "VOC 智能诊断从用户表达生成结构化工单的方案展示",
+        caption: "VOC 智能诊断",
+      },
+      {
+        src: "./media/hisense/ai-badge.webp",
+        alt: "AI 工牌授权记录、语音转写、风险分级、用户核实与工长处置流程",
+        caption: "AI 工牌服务闭环",
+      },
+      {
+        src: "./media/hisense/full-demo.webp",
+        alt: "完整服务闭环 Demo 的报修诊断、服务执行、风险审核和结果闭环流程",
+        caption: "完整 Demo 流程",
+      },
+    ],
     story: [
       {
         title: "业务背景",

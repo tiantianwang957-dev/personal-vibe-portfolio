@@ -37,6 +37,15 @@ describe("presentation website structure", () => {
     expect(script).toContain("caseDetails");
   });
 
+  it("supports a media lightbox and accessible gallery controls", () => {
+    expect(home).toContain("data-media-dialog");
+    expect(script).toContain("data-gallery-previous");
+    expect(script).toContain("data-gallery-next");
+    expect(script).toContain("data-gallery-dot");
+    expect(script).toContain("5000");
+    expect(script).toContain("prefers-reduced-motion: reduce");
+  });
+
   it("retains the personal introduction and photo area", () => {
     expect(home).toContain("把复杂问题");
     expect(home).toContain('class="portrait-placeholder"');

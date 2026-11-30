@@ -1,6 +1,15 @@
 import "./styles/main.css";
-import { getItems, type PortfolioItem, type Section } from "./data/content";
-import { caseDetails, type CaseSection } from "./data/case-details";
+import {
+  getItems,
+  type GalleryItem,
+  type PortfolioItem,
+  type Section,
+} from "./data/content";
+import {
+  caseDetails,
+  type CaseMedia,
+  type CaseSection,
+} from "./data/case-details";
 
 type View = "home" | Section | "resume";
 
@@ -35,6 +44,23 @@ const dialogContent = document.querySelector<HTMLElement>(
 const dialogClose = document.querySelector<HTMLButtonElement>(
   "[data-dialog-close]",
 );
+const mediaDialog = document.querySelector<HTMLDialogElement>(
+  "[data-media-dialog]",
+);
+const mediaDialogClose = document.querySelector<HTMLButtonElement>(
+  "[data-media-dialog-close]",
+);
+const mediaDialogImage = document.querySelector<HTMLImageElement>(
+  "[data-media-dialog-image]",
+);
+const mediaDialogCaption = document.querySelector<HTMLElement>(
+  "[data-media-dialog-caption]",
+);
+const galleryIndexes = new Map<string, number>();
+let galleryTimer: number | undefined;
+let galleryTouchStart: number | undefined;
+let mediaDialogTrigger: HTMLElement | null = null;
+let videoObserver: IntersectionObserver | undefined;
 
 function escapeHtml(value: string): string {
   return value.replace(/[&<>'"]/g, (character) => {
@@ -51,6 +77,45 @@ function escapeHtml(value: string): string {
 
 function twoDigits(value: number): string {
   return String(value).padStart(2, "0");
+}
+
+function renderGallery(item: PortfolioItem): string {
+  if (!item.gallery?.length) return "";
+  const slides = item.gallery
+    .map(
+      (image, index) => `
+        <button class="gallery-slide${index === 0 ? " is-current" : ""}" type="button" data-gallery-open="${index}" aria-label="放大查看：${escapeHtml(image.caption)}" aria-hidden="${index !== 0}">
+          <img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" loading="${index === 0 ? "eager" : "lazy"}" />
+          <span>${escapeHtml(image.caption)}</span>
+        </button>`,
+    )
+    .join("");
+  const dots = item.gallery
+    .map(
+      (image, index) =>
+        `<button class="gallery-dot${index === 0 ? " is-active" : ""}" type="button" data-gallery-dot="${index}" aria-label="查看第 ${index + 1} 张：${escapeHtml(image.caption)}"></button>`,
+    )
+    .join("");
+  return `
+    <div class="case-gallery" data-gallery="${escapeHtml(item.id)}" aria-roledescription="轮播图" aria-label="${escapeHtml(item.title)}项目图片">
+      <div class="gallery-viewport"><div class="gallery-track">${slides}</div></div>
+      <button class="gallery-arrow gallery-previous" type="button" data-gallery-previous aria-label="上一张图片">←</button>
+      <button class="gallery-arrow gallery-next" type="button" data-gallery-next aria-label="下一张图片">→</button>
+      <div class="gallery-footer"><div class="gallery-dots">${dots}</div><span data-gallery-count>01 / ${twoDigits(item.gallery.length)}</span></div>
+    </div>`;
+}
+
+function renderCaseMedia(media: string | CaseMedia): string {
+  if (typeof media === "string") {
+    return `<div class="case-media-placeholder"><span>素材位置</span><p>${escapeHtml(media)}</p></div>`;
+  }
+  return `
+    <figure class="case-video">
+      <video muted loop playsinline controls preload="none" poster="${escapeHtml(media.poster)}" aria-label="${escapeHtml(media.title)}">
+        <source src="${escapeHtml(media.src)}" type="video/mp4" />
+      </video>
+      <figcaption><strong>${escapeHtml(media.title)}</strong><span>${escapeHtml(media.description)}</span><small>竞赛 Demo · 演示数据</small></figcaption>
+    </figure>`;
 }
 
 function renderCase(
@@ -82,14 +147,97 @@ function renderCase(
         <p class="evidence-label">关键结果 / EVIDENCE</p>
         <ul class="metric-list">${metrics}</ul>
         <ol class="slide-highlights">${highlights}</ol>
-        <button class="case-link" type="button" data-open-case="${escapeHtml(item.id)}">查看完整案例 <span aria-hidden="true">↗</span></button>
+        <div class="case-actions">
+          <button class="case-link" type="button" data-open-case="${escapeHtml(item.id)}">查看完整案例 <span aria-hidden="true">↗</span></button>
+          ${item.externalUrl ? `<a class="external-case-link" href="${escapeHtml(item.externalUrl)}" target="_blank" rel="noopener noreferrer">线上 Demo <span aria-hidden="true">↗</span></a>` : ""}
+        </div>
       </div>
-      <div class="experience-visual" role="img" aria-label="${escapeHtml(item.visualLabel)}">
+      ${
+        item.gallery?.length
+          ? renderGallery(item)
+          : `<div class="experience-visual" role="img" aria-label="${escapeHtml(item.visualLabel)}">
         <span class="visual-index">${twoDigits(index + 1)}</span>
         <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
         <div class="visual-ticket"><span>${section === "projects" ? "PROJECT EVIDENCE" : "OPERATION EVIDENCE"}</span><p>${escapeHtml(item.visualLabel)}</p><small>素材到位后替换为真实截图</small></div>
-      </div>
+      </div>`
+      }
     </article>`;
+}
+
+function clearGalleryTimer(): void {
+  if (galleryTimer !== undefined) window.clearTimeout(galleryTimer);
+  galleryTimer = undefined;
+}
+
+function getActiveGalleryItem(): PortfolioItem | undefined {
+  if (state.view !== "projects" && state.view !== "operations") return;
+  return getItems(state.view)[state.indexes[state.view]];
+}
+
+function updateGallery(item: PortfolioItem, nextIndex: number): void {
+  if (!item.gallery?.length) return;
+  const index = (nextIndex + item.gallery.length) % item.gallery.length;
+  galleryIndexes.set(item.id, index);
+  const gallery = document.querySelector<HTMLElement>(
+    `[data-gallery="${item.id}"]`,
+  );
+  if (!gallery) return;
+  gallery
+    .querySelector<HTMLElement>(".gallery-track")
+    ?.style.setProperty("transform", `translateX(-${index * 100}%)`);
+  gallery
+    .querySelectorAll<HTMLElement>(".gallery-slide")
+    .forEach((slide, slideIndex) => {
+      slide.classList.toggle("is-current", slideIndex === index);
+      slide.setAttribute("aria-hidden", String(slideIndex !== index));
+    });
+  gallery
+    .querySelectorAll<HTMLElement>(".gallery-dot")
+    .forEach((dot, dotIndex) => {
+      dot.classList.toggle("is-active", dotIndex === index);
+    });
+  const count = gallery.querySelector<HTMLElement>("[data-gallery-count]");
+  if (count)
+    count.textContent = `${twoDigits(index + 1)} / ${twoDigits(item.gallery.length)}`;
+}
+
+function scheduleGalleryAutoplay(): void {
+  clearGalleryTimer();
+  const item = getActiveGalleryItem();
+  if (
+    !item?.gallery?.length ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    mediaDialog?.open
+  )
+    return;
+  const gallery = document.querySelector<HTMLElement>(
+    `[data-gallery="${item.id}"]`,
+  );
+  if (
+    !gallery ||
+    gallery.matches(":hover") ||
+    gallery.contains(document.activeElement)
+  )
+    return;
+  galleryTimer = window.setTimeout(() => {
+    updateGallery(item, (galleryIndexes.get(item.id) ?? 0) + 1);
+    scheduleGalleryAutoplay();
+  }, 5000);
+}
+
+function setupActiveGallery(): void {
+  clearGalleryTimer();
+  const item = getActiveGalleryItem();
+  if (!item?.gallery?.length) return;
+  updateGallery(item, galleryIndexes.get(item.id) ?? 0);
+  const gallery = document.querySelector<HTMLElement>(
+    `[data-gallery="${item.id}"]`,
+  );
+  gallery?.addEventListener("mouseenter", clearGalleryTimer);
+  gallery?.addEventListener("mouseleave", scheduleGalleryAutoplay);
+  gallery?.addEventListener("focusin", clearGalleryTimer);
+  gallery?.addEventListener("focusout", scheduleGalleryAutoplay);
+  scheduleGalleryAutoplay();
 }
 
 function renderSection(section: Section): void {
@@ -102,6 +250,7 @@ function renderSection(section: Section): void {
         `<div class="case-frame${index === current ? " is-current" : ""}">${renderCase(item, index, section)}</div>`,
     )
     .join("");
+  if (state.view === section) setupActiveGallery();
 }
 
 function updateChrome(): void {
@@ -139,6 +288,7 @@ function renderView(): void {
     renderSection(state.view);
   }
   updateChrome();
+  setupActiveGallery();
 }
 
 function selectView(view: View): void {
@@ -163,6 +313,28 @@ function moveCase(direction: number): void {
   );
   renderSection(state.view);
   updateChrome();
+  setupActiveGallery();
+}
+
+function setupCaseVideos(): void {
+  videoObserver?.disconnect();
+  if (!dialog) return;
+  const videos = Array.from(dialog.querySelectorAll<HTMLVideoElement>("video"));
+  if (!window.matchMedia("(min-width: 851px)").matches) return;
+  videoObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+          void video.play().catch(() => undefined);
+        } else {
+          video.pause();
+        }
+      });
+    },
+    { root: dialog, threshold: [0, 0.55] },
+  );
+  videos.forEach((video) => videoObserver?.observe(video));
 }
 
 function openCase(item: PortfolioItem): void {
@@ -177,7 +349,7 @@ function openCase(item: PortfolioItem): void {
       ${entry.bullets ? `<ul>${entry.bullets.map((text) => `<li>${escapeHtml(text)}</li>`).join("")}</ul>` : ""}
       ${entry.flow ? `<div class="case-flow">${entry.flow.map((text, index) => `<span><small>${twoDigits(index + 1)}</small>${escapeHtml(text)}</span>`).join("")}</div>` : ""}
       ${entry.note ? `<aside class="case-note"><strong>表达边界</strong><p>${escapeHtml(entry.note)}</p></aside>` : ""}
-      ${entry.media ? `<div class="case-media-placeholder"><span>素材位置</span><p>${escapeHtml(entry.media)}</p></div>` : ""}
+      ${entry.media ? renderCaseMedia(entry.media) : ""}
     </article>`;
   const navigation = detail.sections
     .map(
@@ -194,12 +366,28 @@ function openCase(item: PortfolioItem): void {
       <p>${escapeHtml(item.summary)}</p>
       <div class="case-facts"><span><small>我的角色</small>${escapeHtml(item.role)}</span><span><small>项目周期</small>${escapeHtml(item.period)}</span><span><small>当前状态</small>${escapeHtml(detail.status)}</span></div>
       <div class="case-evidence">${item.metrics.map((metric) => `<strong>${escapeHtml(metric)}</strong>`).join("")}</div>
+      ${item.externalUrl ? `<a class="dialog-external-link" href="${escapeHtml(item.externalUrl)}" target="_blank" rel="noopener noreferrer">打开线上 Demo <span aria-hidden="true">↗</span></a>` : ""}
     </header>
     <div class="case-study-layout">
       <aside class="case-study-nav"><p>CASE FILE</p><nav>${navigation}</nav><div><small>证据状态</small><span>${escapeHtml(detail.evidence)}</span></div></aside>
       <section class="dialog-story"><div class="responsibility"><span>MY ROLE</span><p>${escapeHtml(detail.responsibility)}</p></div>${stories}</section>
     </div></div>`;
   dialog.showModal();
+  requestAnimationFrame(setupCaseVideos);
+}
+
+function openGalleryImage(
+  item: PortfolioItem,
+  image: GalleryItem,
+  trigger: HTMLElement,
+): void {
+  if (!mediaDialog || !mediaDialogImage || !mediaDialogCaption) return;
+  clearGalleryTimer();
+  mediaDialogTrigger = trigger;
+  mediaDialogImage.src = image.src;
+  mediaDialogImage.alt = image.alt;
+  mediaDialogCaption.textContent = image.caption;
+  mediaDialog.showModal();
 }
 
 viewButtons.forEach((button) => {
@@ -210,11 +398,43 @@ viewButtons.forEach((button) => {
 previous?.addEventListener("click", () => moveCase(-1));
 next?.addEventListener("click", () => moveCase(1));
 dialogClose?.addEventListener("click", () => dialog?.close());
+dialog?.addEventListener("close", () => {
+  videoObserver?.disconnect();
+  dialog
+    .querySelectorAll<HTMLVideoElement>("video")
+    .forEach((video) => video.pause());
+});
 dialog?.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
 document.addEventListener("click", (event) => {
   const target = event.target as HTMLElement;
+  const gallery = target.closest<HTMLElement>("[data-gallery]");
+  if (gallery) {
+    const item = getItems("projects").find(
+      (entry) => entry.id === gallery.dataset.gallery,
+    );
+    if (item?.gallery?.length) {
+      const current = galleryIndexes.get(item.id) ?? 0;
+      const dot = target.closest<HTMLButtonElement>("[data-gallery-dot]");
+      if (dot) updateGallery(item, Number(dot.dataset.galleryDot));
+      else if (target.closest("[data-gallery-previous]"))
+        updateGallery(item, current - 1);
+      else if (target.closest("[data-gallery-next]"))
+        updateGallery(item, current + 1);
+      else {
+        const opener = target.closest<HTMLElement>("[data-gallery-open]");
+        if (opener)
+          openGalleryImage(
+            item,
+            item.gallery[Number(opener.dataset.galleryOpen)]!,
+            opener,
+          );
+      }
+      scheduleGalleryAutoplay();
+      return;
+    }
+  }
   const button = target.closest<HTMLButtonElement>("[data-open-case]");
   if (!button) return;
   const item = [...getItems("projects"), ...getItems("operations")].find(
@@ -222,8 +442,40 @@ document.addEventListener("click", (event) => {
   );
   if (item) openCase(item);
 });
+document.addEventListener("pointerdown", (event) => {
+  if ((event.target as HTMLElement).closest("[data-gallery]"))
+    galleryTouchStart = event.clientX;
+});
+document.addEventListener("pointerup", (event) => {
+  const gallery = (event.target as HTMLElement).closest<HTMLElement>(
+    "[data-gallery]",
+  );
+  if (!gallery || galleryTouchStart === undefined) return;
+  const delta = event.clientX - galleryTouchStart;
+  galleryTouchStart = undefined;
+  if (Math.abs(delta) < 45) return;
+  const item = getItems("projects").find(
+    (entry) => entry.id === gallery.dataset.gallery,
+  );
+  if (!item) return;
+  updateGallery(
+    item,
+    (galleryIndexes.get(item.id) ?? 0) + (delta < 0 ? 1 : -1),
+  );
+  scheduleGalleryAutoplay();
+});
+mediaDialogClose?.addEventListener("click", () => mediaDialog?.close());
+mediaDialog?.addEventListener("click", (event) => {
+  if (event.target === mediaDialog) mediaDialog.close();
+});
+mediaDialog?.addEventListener("close", () => {
+  mediaDialogImage?.removeAttribute("src");
+  mediaDialogTrigger?.focus();
+  mediaDialogTrigger = null;
+  scheduleGalleryAutoplay();
+});
 document.addEventListener("keydown", (event) => {
-  if (dialog?.open) return;
+  if (dialog?.open || mediaDialog?.open) return;
   if (event.key === "ArrowLeft") moveCase(-1);
   if (event.key === "ArrowRight") moveCase(1);
 });

@@ -6,7 +6,15 @@ export interface CaseSection {
   bullets?: string[];
   flow?: string[];
   note?: string;
-  media?: string;
+  media?: string | CaseMedia;
+}
+
+export interface CaseMedia {
+  type: "video";
+  src: string;
+  poster: string;
+  title: string;
+  description: string;
 }
 
 export interface CaseDetail {
@@ -87,6 +95,14 @@ export const caseDetails: Record<string, CaseDetail> = {
             "按故障、技能、距离和库存推荐调度，由工长确认",
             "未解决、低分与申诉工单进入复检或改派",
           ],
+          media: {
+            type: "video",
+            src: "./media/hisense/prediagnosis.mp4",
+            poster: "./media/hisense/prediagnosis-poster.webp",
+            title: "IoT 智能预诊 Demo",
+            description:
+              "展示设备异常预测、风险判断与人工确认进入正式服务流程。",
+          },
         },
       ),
       section(
@@ -101,6 +117,14 @@ export const caseDetails: Record<string, CaseDetail> = {
             "补充异常续办、人工兜底与证据留痕",
             "按评委理解顺序重写路演叙事",
           ],
+          media: {
+            type: "video",
+            src: "./media/hisense/voc-diagnosis.mp4",
+            poster: "./media/hisense/voc-diagnosis-poster.webp",
+            title: "VOC 智能诊断 Demo",
+            description:
+              "展示 Agent 主动探需、结构化问题并交由客服审核的演示流程。",
+          },
         },
       ),
       section(
@@ -115,7 +139,15 @@ export const caseDetails: Record<string, CaseDetail> = {
         "07 复盘",
         "AI 产品的价值在闭环，不在单点智能",
         "服务型 AI 必须与状态流转、人工确认和结果反馈一起设计。下一步最值得深化的是小范围真实工单验证与异常覆盖。",
-        { media: "待补：五模块流程图、AI 工牌演示与闭环回访界面" },
+        {
+          media: {
+            type: "video",
+            src: "./media/hisense/closed-loop.mp4",
+            poster: "./media/hisense/closed-loop-poster.webp",
+            title: "闭环追踪与 AI 工牌 Demo",
+            description: "展示人工审核、风险处置、服务状态流转与结果持续回流。",
+          },
+        },
       ),
     ],
   },
