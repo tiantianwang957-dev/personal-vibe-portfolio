@@ -71,6 +71,10 @@ describe("portfolio content", () => {
     const aigc = getItem("aigc");
     expect(aigc?.title).toContain("AI 全维创意平台");
     expect(aigc?.gallery).toHaveLength(5);
+    expect(aigc?.gallery?.[0]?.caption).toBe("核心链路图");
+    expect(
+      aigc?.gallery?.slice(1).every((item) => item.src.endsWith(".gif")),
+    ).toBe(true);
     expect(aigc?.metrics).toEqual([
       "MVP 原型",
       "AR 展示验证",
