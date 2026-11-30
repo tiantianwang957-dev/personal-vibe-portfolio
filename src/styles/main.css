@@ -924,6 +924,12 @@ a {
   aspect-ratio: 16 / 9;
   object-fit: contain;
   background: #102e2a;
+  cursor: pointer;
+}
+
+.case-video video:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: -3px;
 }
 
 .case-video figcaption {
@@ -3120,6 +3126,23 @@ a {
 .experience-copy .slide-highlights li {
   min-height: 94px;
   border-radius: 0;
+}
+
+.experience-copy .slide-highlights.is-expanded {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.experience-copy .slide-highlights.is-expanded li,
+.experience-copy .slide-highlights.is-expanded li:nth-child(2),
+.experience-copy .slide-highlights.is-expanded li:last-child {
+  min-height: 0;
+  padding: 10px 12px;
+}
+
+@media (max-width: 850px) {
+  .experience-copy .slide-highlights.is-expanded {
+    grid-template-columns: 1fr;
+  }
 }
 
 .experience-visual {

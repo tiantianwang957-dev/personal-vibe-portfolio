@@ -111,7 +111,7 @@ function renderCaseMedia(media: string | CaseMedia): string {
   }
   return `
     <figure class="case-video">
-      <video muted loop playsinline controls preload="none" poster="${escapeHtml(media.poster)}" aria-label="${escapeHtml(media.title)}">
+      <video muted loop playsinline preload="metadata" poster="${escapeHtml(media.poster)}" tabindex="0" role="button" data-video-toggle aria-label="${escapeHtml(media.title)}；点击暂停或继续播放">
         <source src="${escapeHtml(media.src)}" type="video/mp4" />
       </video>
       <figcaption><strong>${escapeHtml(media.title)}</strong><span>${escapeHtml(media.description)}</span><small>竞赛 Demo · 演示数据</small></figcaption>
@@ -127,7 +127,7 @@ function renderCase(
     .map((metric) => `<li>${escapeHtml(metric)}</li>`)
     .join("");
   const highlights = item.story
-    .slice(0, 3)
+    .slice(0, item.id === "hisense" ? 4 : 3)
     .map(
       (entry) => `
         <li>
@@ -146,7 +146,7 @@ function renderCase(
         <div class="meta"><span>${escapeHtml(item.role)}</span><span>${escapeHtml(item.period)}</span></div>
         <p class="evidence-label">关键结果 / EVIDENCE</p>
         <ul class="metric-list">${metrics}</ul>
-        <ol class="slide-highlights">${highlights}</ol>
+        <ol class="slide-highlights${item.id === "hisense" ? " is-expanded" : ""}">${highlights}</ol>
         <div class="case-actions">
           <button class="case-link" type="button" data-open-case="${escapeHtml(item.id)}">查看完整案例 <span aria-hidden="true">↗</span></button>
           ${item.externalUrl ? `<a class="external-case-link" href="${escapeHtml(item.externalUrl)}" target="_blank" rel="noopener noreferrer">线上 Demo <span aria-hidden="true">↗</span></a>` : ""}
@@ -320,7 +320,19 @@ function setupCaseVideos(): void {
   videoObserver?.disconnect();
   if (!dialog) return;
   const videos = Array.from(dialog.querySelectorAll<HTMLVideoElement>("video"));
-  if (!window.matchMedia("(min-width: 851px)").matches) return;
+  videos.forEach((video) => {
+    const togglePlayback = () => {
+      if (video.paused) void video.play().catch(() => undefined);
+      else video.pause();
+    };
+    video.addEventListener("click", togglePlayback);
+    video.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      togglePlayback();
+    });
+  });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   videoObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {

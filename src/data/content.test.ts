@@ -47,6 +47,12 @@ describe("portfolio content", () => {
     expect(hisense?.externalUrl).toBe(
       "https://dcniaqwtmoca.feishu.link/app/app_17c1qn917be",
     );
+    expect(hisense?.story.slice(0, 4).map((entry) => entry.title)).toEqual([
+      "业务问题",
+      "核心判断",
+      "五项功能闭环",
+      "我的贡献",
+    ]);
   });
 
   it("adds three Hisense demo videos to the full case", () => {

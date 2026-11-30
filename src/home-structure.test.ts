@@ -48,6 +48,14 @@ describe("presentation website structure", () => {
     expect(script).toContain("prefers-reduced-motion: reduce");
   });
 
+  it("autoplays visible case demos without requiring controls", () => {
+    expect(script).toContain("data-video-toggle aria-label=");
+    expect(script).toContain('preload="metadata"');
+    expect(script).not.toContain("playsinline controls");
+    expect(script).toContain("prefers-reduced-motion: reduce");
+    expect(script).toContain("IntersectionObserver");
+  });
+
   it("retains the personal introduction and photo area", () => {
     expect(home).toContain("把复杂问题");
     expect(home).toContain('class="portrait-placeholder"');
