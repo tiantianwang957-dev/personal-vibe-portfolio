@@ -44,6 +44,8 @@ describe("presentation website structure", () => {
     expect(script).toContain("setPointerCapture");
     expect(script).toContain("is-dragging");
     expect(script).toContain("data-gallery-dot");
+    expect(script).toContain("data-gallery-caption");
+    expect(script).not.toContain("<span>${escapeHtml(image.caption)}</span>");
     expect(script).toContain("5000");
     expect(script).toContain("prefers-reduced-motion: reduce");
   });

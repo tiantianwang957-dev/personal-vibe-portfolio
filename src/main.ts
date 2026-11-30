@@ -84,7 +84,6 @@ function renderGallery(item: PortfolioItem): string {
       (image, index) => `
         <div class="gallery-slide${index === 0 ? " is-current" : ""}" aria-label="${escapeHtml(image.caption)}" aria-hidden="${index !== 0}">
           <img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" loading="${index === 0 ? "eager" : "lazy"}" draggable="false" />
-          <span>${escapeHtml(image.caption)}</span>
         </div>`,
     )
     .join("");
@@ -97,7 +96,7 @@ function renderGallery(item: PortfolioItem): string {
   return `
     <div class="case-gallery" data-gallery="${escapeHtml(item.id)}" tabindex="0" aria-roledescription="轮播图" aria-label="${escapeHtml(item.title)}项目图片；使用鼠标滚轮或键盘左右方向键切换">
       <div class="gallery-viewport"><div class="gallery-track">${slides}</div></div>
-      <div class="gallery-footer"><div class="gallery-dots">${dots}</div><span data-gallery-count>01 / ${twoDigits(item.gallery.length)}</span></div>
+      <div class="gallery-footer"><div class="gallery-dots">${dots}</div><span class="gallery-caption" data-gallery-caption>${escapeHtml(item.gallery[0]!.caption)}</span><span data-gallery-count>01 / ${twoDigits(item.gallery.length)}</span></div>
     </div>`;
 }
 
@@ -195,6 +194,8 @@ function updateGallery(item: PortfolioItem, nextIndex: number): void {
   const count = gallery.querySelector<HTMLElement>("[data-gallery-count]");
   if (count)
     count.textContent = `${twoDigits(index + 1)} / ${twoDigits(item.gallery.length)}`;
+  const caption = gallery.querySelector<HTMLElement>("[data-gallery-caption]");
+  if (caption) caption.textContent = item.gallery[index]!.caption;
 }
 
 function handleGalleryWheel(event: WheelEvent, item: PortfolioItem): void {
