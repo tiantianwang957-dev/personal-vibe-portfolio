@@ -37,8 +37,8 @@ describe("presentation website structure", () => {
     expect(script).toContain("caseDetails");
   });
 
-  it("supports a media lightbox and unobstructed drag gallery", () => {
-    expect(home).toContain("data-media-dialog");
+  it("keeps gallery images non-clickable and supports touch swiping", () => {
+    expect(home).not.toContain("data-media-dialog");
     expect(script).not.toContain("data-gallery-previous");
     expect(script).not.toContain("data-gallery-next");
     expect(script).toContain("setPointerCapture");
@@ -49,11 +49,15 @@ describe("presentation website structure", () => {
   });
 
   it("switches the gallery with the mouse wheel and arrow keys", () => {
-    expect(script).toContain('addEventListener(\n    "wheel"');
+    expect(script).toContain('document.addEventListener(\n  "wheel"');
     expect(script).toContain("galleryWheelLocked");
     expect(script).toContain('gallery.matches(":hover")');
     expect(script).toContain('event.key === "ArrowRight"');
     expect(script).toContain('draggable="false"');
+    expect(script).toContain("capture: true");
+    expect(script).not.toContain("data-gallery-open");
+    expect(script).not.toContain("放大查看：");
+    expect(script).toContain("scheduleGalleryAutoplay();");
   });
 
   it("autoplays visible case demos without requiring controls", () => {

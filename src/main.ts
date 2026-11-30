@@ -1,10 +1,5 @@
 import "./styles/main.css";
-import {
-  getItems,
-  type GalleryItem,
-  type PortfolioItem,
-  type Section,
-} from "./data/content";
+import { getItems, type PortfolioItem, type Section } from "./data/content";
 import {
   caseDetails,
   type CaseMedia,
@@ -44,18 +39,6 @@ const dialogContent = document.querySelector<HTMLElement>(
 const dialogClose = document.querySelector<HTMLButtonElement>(
   "[data-dialog-close]",
 );
-const mediaDialog = document.querySelector<HTMLDialogElement>(
-  "[data-media-dialog]",
-);
-const mediaDialogClose = document.querySelector<HTMLButtonElement>(
-  "[data-media-dialog-close]",
-);
-const mediaDialogImage = document.querySelector<HTMLImageElement>(
-  "[data-media-dialog-image]",
-);
-const mediaDialogCaption = document.querySelector<HTMLElement>(
-  "[data-media-dialog-caption]",
-);
 const galleryIndexes = new Map<string, number>();
 let galleryTimer: number | undefined;
 let galleryDrag:
@@ -63,7 +46,6 @@ let galleryDrag:
 let suppressGalleryClick = false;
 let galleryWheelLocked = false;
 let galleryWheelTimer: number | undefined;
-let mediaDialogTrigger: HTMLElement | null = null;
 let videoObserver: IntersectionObserver | undefined;
 
 function escapeHtml(value: string): string {
@@ -100,10 +82,10 @@ function renderGallery(item: PortfolioItem): string {
   const slides = item.gallery
     .map(
       (image, index) => `
-        <button class="gallery-slide${index === 0 ? " is-current" : ""}" type="button" data-gallery-open="${index}" aria-label="放大查看：${escapeHtml(image.caption)}" aria-hidden="${index !== 0}">
+        <div class="gallery-slide${index === 0 ? " is-current" : ""}" aria-label="${escapeHtml(image.caption)}" aria-hidden="${index !== 0}">
           <img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" loading="${index === 0 ? "eager" : "lazy"}" draggable="false" />
           <span>${escapeHtml(image.caption)}</span>
-        </button>`,
+        </div>`,
     )
     .join("");
   const dots = item.gallery
@@ -220,19 +202,13 @@ function scheduleGalleryAutoplay(): void {
   const item = getActiveGalleryItem();
   if (
     !item?.gallery?.length ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    mediaDialog?.open
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
   )
     return;
   const gallery = document.querySelector<HTMLElement>(
     `[data-gallery="${item.id}"]`,
   );
-  if (
-    !gallery ||
-    gallery.matches(":hover") ||
-    gallery.contains(document.activeElement)
-  )
-    return;
+  if (!gallery) return;
   galleryTimer = window.setTimeout(() => {
     updateGallery(item, (galleryIndexes.get(item.id) ?? 0) + 1);
     scheduleGalleryAutoplay();
@@ -246,34 +222,6 @@ function setupActiveGallery(): void {
   updateGallery(item, galleryIndexes.get(item.id) ?? 0);
   const gallery = document.querySelector<HTMLElement>(
     `[data-gallery="${item.id}"]`,
-  );
-  gallery?.addEventListener("mouseenter", clearGalleryTimer);
-  gallery?.addEventListener("mouseleave", scheduleGalleryAutoplay);
-  gallery?.addEventListener("focusin", clearGalleryTimer);
-  gallery?.addEventListener("focusout", scheduleGalleryAutoplay);
-  gallery?.addEventListener(
-    "wheel",
-    (event) => {
-      event.preventDefault();
-      if (galleryWheelTimer !== undefined)
-        window.clearTimeout(galleryWheelTimer);
-      galleryWheelTimer = window.setTimeout(() => {
-        galleryWheelLocked = false;
-        galleryWheelTimer = undefined;
-      }, 900);
-      if (galleryWheelLocked) return;
-      const delta =
-        Math.abs(event.deltaY) >= Math.abs(event.deltaX)
-          ? event.deltaY
-          : event.deltaX;
-      if (Math.abs(delta) < 2) return;
-      galleryWheelLocked = true;
-      updateGallery(
-        item,
-        (galleryIndexes.get(item.id) ?? 0) + (delta > 0 ? 1 : -1),
-      );
-    },
-    { passive: false },
   );
   scheduleGalleryAutoplay();
 }
@@ -426,20 +374,6 @@ function openCase(item: PortfolioItem): void {
   requestAnimationFrame(setupCaseVideos);
 }
 
-function openGalleryImage(
-  item: PortfolioItem,
-  image: GalleryItem,
-  trigger: HTMLElement,
-): void {
-  if (!mediaDialog || !mediaDialogImage || !mediaDialogCaption) return;
-  clearGalleryTimer();
-  mediaDialogTrigger = trigger;
-  mediaDialogImage.src = image.src;
-  mediaDialogImage.alt = image.alt;
-  mediaDialogCaption.textContent = image.caption;
-  mediaDialog.showModal();
-}
-
 viewButtons.forEach((button) => {
   button.addEventListener("click", () =>
     selectView(button.dataset.view as View),
@@ -469,18 +403,8 @@ document.addEventListener("click", (event) => {
       (entry) => entry.id === gallery.dataset.gallery,
     );
     if (item?.gallery?.length) {
-      const current = galleryIndexes.get(item.id) ?? 0;
       const dot = target.closest<HTMLButtonElement>("[data-gallery-dot]");
       if (dot) updateGallery(item, Number(dot.dataset.galleryDot));
-      else {
-        const opener = target.closest<HTMLElement>("[data-gallery-open]");
-        if (opener)
-          openGalleryImage(
-            item,
-            item.gallery[Number(opener.dataset.galleryOpen)]!,
-            opener,
-          );
-      }
       scheduleGalleryAutoplay();
       return;
     }
@@ -492,6 +416,39 @@ document.addEventListener("click", (event) => {
   );
   if (item) openCase(item);
 });
+document.addEventListener(
+  "wheel",
+  (event) => {
+    const gallery = (event.target as HTMLElement).closest<HTMLElement>(
+      "[data-gallery]",
+    );
+    if (!gallery) return;
+    event.preventDefault();
+    if (galleryWheelTimer !== undefined) window.clearTimeout(galleryWheelTimer);
+    galleryWheelTimer = window.setTimeout(() => {
+      galleryWheelLocked = false;
+      galleryWheelTimer = undefined;
+      scheduleGalleryAutoplay();
+    }, 900);
+    if (galleryWheelLocked) return;
+    const delta =
+      Math.abs(event.deltaY) >= Math.abs(event.deltaX)
+        ? event.deltaY
+        : event.deltaX;
+    if (Math.abs(delta) < 2) return;
+    const item = getItems("projects").find(
+      (entry) => entry.id === gallery.dataset.gallery,
+    );
+    if (!item?.gallery?.length) return;
+    galleryWheelLocked = true;
+    updateGallery(
+      item,
+      (galleryIndexes.get(item.id) ?? 0) + (delta > 0 ? 1 : -1),
+    );
+    clearGalleryTimer();
+  },
+  { passive: false, capture: true },
+);
 document.addEventListener("pointerdown", (event) => {
   const gallery = (event.target as HTMLElement).closest<HTMLElement>(
     "[data-gallery]",
@@ -540,18 +497,8 @@ document.addEventListener("pointercancel", (event) => {
   galleryDrag = undefined;
   scheduleGalleryAutoplay();
 });
-mediaDialogClose?.addEventListener("click", () => mediaDialog?.close());
-mediaDialog?.addEventListener("click", (event) => {
-  if (event.target === mediaDialog) mediaDialog.close();
-});
-mediaDialog?.addEventListener("close", () => {
-  mediaDialogImage?.removeAttribute("src");
-  mediaDialogTrigger?.focus();
-  mediaDialogTrigger = null;
-  scheduleGalleryAutoplay();
-});
 document.addEventListener("keydown", (event) => {
-  if (dialog?.open || mediaDialog?.open) return;
+  if (dialog?.open) return;
   const item = getActiveGalleryItem();
   const gallery = item
     ? document.querySelector<HTMLElement>(`[data-gallery="${item.id}"]`)
@@ -569,6 +516,7 @@ document.addEventListener("keydown", (event) => {
       (galleryIndexes.get(item.id) ?? 0) +
         (event.key === "ArrowRight" ? 1 : -1),
     );
+    clearGalleryTimer();
     scheduleGalleryAutoplay();
     return;
   }
