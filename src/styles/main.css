@@ -773,6 +773,12 @@ a {
   background: #e7ebdf;
   box-shadow: 8px 8px 0 var(--mustard);
   touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.case-gallery.is-dragging {
+  cursor: grabbing;
 }
 
 .gallery-viewport {
@@ -795,7 +801,7 @@ a {
   overflow: hidden;
   border: 0;
   background: #eef5ef;
-  cursor: zoom-in;
+  cursor: inherit;
 }
 
 .gallery-slide img {
@@ -817,32 +823,6 @@ a {
   font-weight: 750;
   letter-spacing: 0.04em;
   text-align: left;
-}
-
-.gallery-arrow {
-  position: absolute;
-  z-index: 2;
-  top: calc(50% - 32px);
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--forest);
-  color: var(--forest);
-  background: rgb(244 240 230 / 94%);
-  cursor: pointer;
-}
-
-.gallery-arrow:hover,
-.gallery-arrow:focus-visible {
-  color: var(--paper);
-  background: var(--forest);
-}
-
-.gallery-previous {
-  left: 12px;
-}
-
-.gallery-next {
-  right: 12px;
 }
 
 .gallery-footer {

@@ -58,7 +58,9 @@ const mediaDialogCaption = document.querySelector<HTMLElement>(
 );
 const galleryIndexes = new Map<string, number>();
 let galleryTimer: number | undefined;
-let galleryTouchStart: number | undefined;
+let galleryDrag:
+  { gallery: HTMLElement; pointerId: number; startX: number } | undefined;
+let suppressGalleryClick = false;
 let mediaDialogTrigger: HTMLElement | null = null;
 let videoObserver: IntersectionObserver | undefined;
 
@@ -99,8 +101,6 @@ function renderGallery(item: PortfolioItem): string {
   return `
     <div class="case-gallery" data-gallery="${escapeHtml(item.id)}" aria-roledescription="轮播图" aria-label="${escapeHtml(item.title)}项目图片">
       <div class="gallery-viewport"><div class="gallery-track">${slides}</div></div>
-      <button class="gallery-arrow gallery-previous" type="button" data-gallery-previous aria-label="上一张图片">←</button>
-      <button class="gallery-arrow gallery-next" type="button" data-gallery-next aria-label="下一张图片">→</button>
       <div class="gallery-footer"><div class="gallery-dots">${dots}</div><span data-gallery-count>01 / ${twoDigits(item.gallery.length)}</span></div>
     </div>`;
 }
@@ -411,6 +411,10 @@ document.addEventListener("click", (event) => {
   const target = event.target as HTMLElement;
   const gallery = target.closest<HTMLElement>("[data-gallery]");
   if (gallery) {
+    if (suppressGalleryClick) {
+      suppressGalleryClick = false;
+      return;
+    }
     const item = getItems("projects").find(
       (entry) => entry.id === gallery.dataset.gallery,
     );
@@ -418,10 +422,6 @@ document.addEventListener("click", (event) => {
       const current = galleryIndexes.get(item.id) ?? 0;
       const dot = target.closest<HTMLButtonElement>("[data-gallery-dot]");
       if (dot) updateGallery(item, Number(dot.dataset.galleryDot));
-      else if (target.closest("[data-gallery-previous]"))
-        updateGallery(item, current - 1);
-      else if (target.closest("[data-gallery-next]"))
-        updateGallery(item, current + 1);
       else {
         const opener = target.closest<HTMLElement>("[data-gallery-open]");
         if (opener)
@@ -443,17 +443,33 @@ document.addEventListener("click", (event) => {
   if (item) openCase(item);
 });
 document.addEventListener("pointerdown", (event) => {
-  if ((event.target as HTMLElement).closest("[data-gallery]"))
-    galleryTouchStart = event.clientX;
-});
-document.addEventListener("pointerup", (event) => {
   const gallery = (event.target as HTMLElement).closest<HTMLElement>(
     "[data-gallery]",
   );
-  if (!gallery || galleryTouchStart === undefined) return;
-  const delta = event.clientX - galleryTouchStart;
-  galleryTouchStart = undefined;
-  if (Math.abs(delta) < 45) return;
+  if (!gallery || (event.target as HTMLElement).closest("[data-gallery-dot]"))
+    return;
+  galleryDrag = {
+    gallery,
+    pointerId: event.pointerId,
+    startX: event.clientX,
+  };
+  gallery.setPointerCapture(event.pointerId);
+  gallery.classList.add("is-dragging");
+  clearGalleryTimer();
+});
+document.addEventListener("pointerup", (event) => {
+  if (!galleryDrag || galleryDrag.pointerId !== event.pointerId) return;
+  const { gallery, startX } = galleryDrag;
+  const delta = event.clientX - startX;
+  galleryDrag = undefined;
+  gallery.classList.remove("is-dragging");
+  if (gallery.hasPointerCapture(event.pointerId))
+    gallery.releasePointerCapture(event.pointerId);
+  if (Math.abs(delta) < 45) {
+    scheduleGalleryAutoplay();
+    return;
+  }
+  suppressGalleryClick = true;
   const item = getItems("projects").find(
     (entry) => entry.id === gallery.dataset.gallery,
   );
@@ -462,6 +478,12 @@ document.addEventListener("pointerup", (event) => {
     item,
     (galleryIndexes.get(item.id) ?? 0) + (delta < 0 ? 1 : -1),
   );
+  scheduleGalleryAutoplay();
+});
+document.addEventListener("pointercancel", (event) => {
+  if (!galleryDrag || galleryDrag.pointerId !== event.pointerId) return;
+  galleryDrag.gallery.classList.remove("is-dragging");
+  galleryDrag = undefined;
   scheduleGalleryAutoplay();
 });
 mediaDialogClose?.addEventListener("click", () => mediaDialog?.close());

@@ -37,10 +37,12 @@ describe("presentation website structure", () => {
     expect(script).toContain("caseDetails");
   });
 
-  it("supports a media lightbox and accessible gallery controls", () => {
+  it("supports a media lightbox and unobstructed drag gallery", () => {
     expect(home).toContain("data-media-dialog");
-    expect(script).toContain("data-gallery-previous");
-    expect(script).toContain("data-gallery-next");
+    expect(script).not.toContain("data-gallery-previous");
+    expect(script).not.toContain("data-gallery-next");
+    expect(script).toContain("setPointerCapture");
+    expect(script).toContain("is-dragging");
     expect(script).toContain("data-gallery-dot");
     expect(script).toContain("5000");
     expect(script).toContain("prefers-reduced-motion: reduce");
