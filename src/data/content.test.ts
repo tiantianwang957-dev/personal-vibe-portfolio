@@ -66,4 +66,25 @@ describe("portfolio content", () => {
       .filter((media) => typeof media === "object");
     expect(videos).toHaveLength(3);
   });
+
+  it("presents the AIGC project as a complete design-to-delivery case", () => {
+    const aigc = getItem("aigc");
+    expect(aigc?.title).toContain("AI 全维创意平台");
+    expect(aigc?.gallery).toHaveLength(5);
+    expect(aigc?.metrics).toEqual([
+      "MVP 原型",
+      "AR 展示验证",
+      "10+ 款实体产品",
+    ]);
+    expect(aigc?.story.map((entry) => entry.title)).toEqual([
+      "用户问题",
+      "核心判断",
+      "我的核心动作",
+      "作品价值",
+    ]);
+    const videos = caseDetails.aigc?.sections
+      .map((entry) => entry.media)
+      .filter((media) => typeof media === "object");
+    expect(videos).toHaveLength(2);
+  });
 });
