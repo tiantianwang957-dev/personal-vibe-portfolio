@@ -378,7 +378,7 @@ function openCase(item: PortfolioItem): void {
     .join("");
   const stories = detail.sections.map(renderSection).join("");
   dialogContent.innerHTML = `
-    <div class="case-study" style="--item-accent:${item.accent}">
+    <div class="case-study case-study-${escapeHtml(item.id)}" style="--item-accent:${item.accent}">
     <header class="dialog-header">
       <p class="eyebrow">${escapeHtml(item.eyebrow)}</p>
       <h2>${escapeHtml(item.title)}</h2>
