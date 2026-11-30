@@ -61,6 +61,8 @@ let galleryTimer: number | undefined;
 let galleryDrag:
   { gallery: HTMLElement; pointerId: number; startX: number } | undefined;
 let suppressGalleryClick = false;
+let galleryWheelLocked = false;
+let galleryWheelTimer: number | undefined;
 let mediaDialogTrigger: HTMLElement | null = null;
 let videoObserver: IntersectionObserver | undefined;
 
@@ -81,13 +83,25 @@ function twoDigits(value: number): string {
   return String(value).padStart(2, "0");
 }
 
+function renderStoryBody(entry: PortfolioItem["story"][number]): string {
+  let body = escapeHtml(entry.body);
+  entry.emphasis?.forEach(({ text, tone }) => {
+    const safeText = escapeHtml(text);
+    body = body.replaceAll(
+      safeText,
+      `<mark class="story-keyword is-${tone}">${safeText}</mark>`,
+    );
+  });
+  return body;
+}
+
 function renderGallery(item: PortfolioItem): string {
   if (!item.gallery?.length) return "";
   const slides = item.gallery
     .map(
       (image, index) => `
         <button class="gallery-slide${index === 0 ? " is-current" : ""}" type="button" data-gallery-open="${index}" aria-label="放大查看：${escapeHtml(image.caption)}" aria-hidden="${index !== 0}">
-          <img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" loading="${index === 0 ? "eager" : "lazy"}" />
+          <img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" loading="${index === 0 ? "eager" : "lazy"}" draggable="false" />
           <span>${escapeHtml(image.caption)}</span>
         </button>`,
     )
@@ -99,7 +113,7 @@ function renderGallery(item: PortfolioItem): string {
     )
     .join("");
   return `
-    <div class="case-gallery" data-gallery="${escapeHtml(item.id)}" aria-roledescription="轮播图" aria-label="${escapeHtml(item.title)}项目图片">
+    <div class="case-gallery" data-gallery="${escapeHtml(item.id)}" tabindex="0" aria-roledescription="轮播图" aria-label="${escapeHtml(item.title)}项目图片；使用鼠标滚轮或键盘左右方向键切换">
       <div class="gallery-viewport"><div class="gallery-track">${slides}</div></div>
       <div class="gallery-footer"><div class="gallery-dots">${dots}</div><span data-gallery-count>01 / ${twoDigits(item.gallery.length)}</span></div>
     </div>`;
@@ -130,9 +144,9 @@ function renderCase(
     .slice(0, item.id === "hisense" ? 4 : 3)
     .map(
       (entry) => `
-        <li>
+        <li class="${entry.title === "我的核心动作" ? "is-core-action" : ""}">
           <strong>${escapeHtml(entry.title)}</strong>
-          <span>${escapeHtml(entry.body)}</span>
+          <span>${renderStoryBody(entry)}</span>
         </li>`,
     )
     .join("");
@@ -237,6 +251,30 @@ function setupActiveGallery(): void {
   gallery?.addEventListener("mouseleave", scheduleGalleryAutoplay);
   gallery?.addEventListener("focusin", clearGalleryTimer);
   gallery?.addEventListener("focusout", scheduleGalleryAutoplay);
+  gallery?.addEventListener(
+    "wheel",
+    (event) => {
+      event.preventDefault();
+      if (galleryWheelTimer !== undefined)
+        window.clearTimeout(galleryWheelTimer);
+      galleryWheelTimer = window.setTimeout(() => {
+        galleryWheelLocked = false;
+        galleryWheelTimer = undefined;
+      }, 900);
+      if (galleryWheelLocked) return;
+      const delta =
+        Math.abs(event.deltaY) >= Math.abs(event.deltaX)
+          ? event.deltaY
+          : event.deltaX;
+      if (Math.abs(delta) < 2) return;
+      galleryWheelLocked = true;
+      updateGallery(
+        item,
+        (galleryIndexes.get(item.id) ?? 0) + (delta > 0 ? 1 : -1),
+      );
+    },
+    { passive: false },
+  );
   scheduleGalleryAutoplay();
 }
 
@@ -458,7 +496,11 @@ document.addEventListener("pointerdown", (event) => {
   const gallery = (event.target as HTMLElement).closest<HTMLElement>(
     "[data-gallery]",
   );
-  if (!gallery || (event.target as HTMLElement).closest("[data-gallery-dot]"))
+  if (
+    event.pointerType === "mouse" ||
+    !gallery ||
+    (event.target as HTMLElement).closest("[data-gallery-dot]")
+  )
     return;
   galleryDrag = {
     gallery,
@@ -510,6 +552,26 @@ mediaDialog?.addEventListener("close", () => {
 });
 document.addEventListener("keydown", (event) => {
   if (dialog?.open || mediaDialog?.open) return;
+  const item = getActiveGalleryItem();
+  const gallery = item
+    ? document.querySelector<HTMLElement>(`[data-gallery="${item.id}"]`)
+    : null;
+  if (
+    item?.gallery?.length &&
+    gallery &&
+    (gallery.matches(":hover") || gallery.contains(document.activeElement)) &&
+    (event.key === "ArrowLeft" || event.key === "ArrowRight")
+  ) {
+    event.preventDefault();
+    event.stopPropagation();
+    updateGallery(
+      item,
+      (galleryIndexes.get(item.id) ?? 0) +
+        (event.key === "ArrowRight" ? 1 : -1),
+    );
+    scheduleGalleryAutoplay();
+    return;
+  }
   if (event.key === "ArrowLeft") moveCase(-1);
   if (event.key === "ArrowRight") moveCase(1);
 });

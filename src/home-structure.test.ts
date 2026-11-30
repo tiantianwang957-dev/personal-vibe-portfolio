@@ -48,6 +48,14 @@ describe("presentation website structure", () => {
     expect(script).toContain("prefers-reduced-motion: reduce");
   });
 
+  it("switches the gallery with the mouse wheel and arrow keys", () => {
+    expect(script).toContain('addEventListener(\n    "wheel"');
+    expect(script).toContain("galleryWheelLocked");
+    expect(script).toContain('gallery.matches(":hover")');
+    expect(script).toContain('event.key === "ArrowRight"');
+    expect(script).toContain('draggable="false"');
+  });
+
   it("autoplays visible case demos without requiring controls", () => {
     expect(script).toContain("data-video-toggle aria-label=");
     expect(script).toContain('preload="metadata"');

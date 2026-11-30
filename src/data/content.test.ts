@@ -50,9 +50,14 @@ describe("portfolio content", () => {
     expect(hisense?.story.slice(0, 4).map((entry) => entry.title)).toEqual([
       "业务问题",
       "核心判断",
-      "五项功能闭环",
-      "我的贡献",
+      "我的核心动作",
+      "作品价值",
     ]);
+    expect(hisense?.story[2]?.body).toContain("状态流转");
+    expect(hisense?.story[2]?.body).toContain("Demo 流程");
+    expect(
+      hisense?.story.flatMap((entry) => entry.emphasis ?? []).length,
+    ).toBeGreaterThanOrEqual(10);
   });
 
   it("adds three Hisense demo videos to the full case", () => {
