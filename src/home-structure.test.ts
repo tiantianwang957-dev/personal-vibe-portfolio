@@ -50,10 +50,9 @@ describe("presentation website structure", () => {
 
   it("switches the gallery with the mouse wheel and arrow keys", () => {
     expect(script).toContain("handleGalleryWheel");
-    expect(script).toContain("wheelBoundGalleries");
-    expect(script).toContain('gallery.addEventListener(\n      "wheel"');
+    expect(script).toContain('window.addEventListener(\n  "wheel"');
     expect(script).toContain("galleryWheelLocked");
-    expect(script).toContain('gallery.matches(":hover")');
+    expect(script).not.toContain('gallery.matches(":hover")');
     expect(script).toContain('event.key === "ArrowRight"');
     expect(script).toContain('draggable="false"');
     expect(script).toContain("capture: true");

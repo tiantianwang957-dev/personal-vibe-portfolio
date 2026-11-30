@@ -40,7 +40,6 @@ const dialogClose = document.querySelector<HTMLButtonElement>(
   "[data-dialog-close]",
 );
 const galleryIndexes = new Map<string, number>();
-const wheelBoundGalleries = new WeakSet<HTMLElement>();
 let galleryTimer: number | undefined;
 let galleryDrag:
   { gallery: HTMLElement; pointerId: number; startX: number } | undefined;
@@ -244,17 +243,6 @@ function setupActiveGallery(): void {
   const item = getActiveGalleryItem();
   if (!item?.gallery?.length) return;
   updateGallery(item, galleryIndexes.get(item.id) ?? 0);
-  const gallery = document.querySelector<HTMLElement>(
-    `[data-gallery="${item.id}"]`,
-  );
-  if (gallery && !wheelBoundGalleries.has(gallery)) {
-    gallery.addEventListener(
-      "wheel",
-      (event) => handleGalleryWheel(event, item),
-      { passive: false, capture: true },
-    );
-    wheelBoundGalleries.add(gallery);
-  }
   scheduleGalleryAutoplay();
 }
 
@@ -448,6 +436,16 @@ document.addEventListener("click", (event) => {
   );
   if (item) openCase(item);
 });
+window.addEventListener(
+  "wheel",
+  (event) => {
+    if (dialog?.open || window.matchMedia("(max-width: 850px)").matches) return;
+    const item = getActiveGalleryItem();
+    if (!item?.gallery?.length) return;
+    handleGalleryWheel(event, item);
+  },
+  { passive: false, capture: true },
+);
 document.addEventListener("pointerdown", (event) => {
   const gallery = (event.target as HTMLElement).closest<HTMLElement>(
     "[data-gallery]",
@@ -499,13 +497,8 @@ document.addEventListener("pointercancel", (event) => {
 document.addEventListener("keydown", (event) => {
   if (dialog?.open) return;
   const item = getActiveGalleryItem();
-  const gallery = item
-    ? document.querySelector<HTMLElement>(`[data-gallery="${item.id}"]`)
-    : null;
   if (
     item?.gallery?.length &&
-    gallery &&
-    (gallery.matches(":hover") || gallery.contains(document.activeElement)) &&
     (event.key === "ArrowLeft" || event.key === "ArrowRight")
   ) {
     event.preventDefault();
