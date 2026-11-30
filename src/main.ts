@@ -133,7 +133,7 @@ function renderCase(
     .join("");
 
   return `
-    <article class="experience-page" style="--item-accent:${item.accent}">
+    <article class="experience-page case-${escapeHtml(item.id)}" style="--item-accent:${item.accent}">
       <div class="experience-copy">
         <div class="case-kicker"><span>CASE ${twoDigits(index + 1)}</span><p class="eyebrow">${escapeHtml(item.eyebrow)}</p></div>
         <h2>${escapeHtml(item.title)}</h2>

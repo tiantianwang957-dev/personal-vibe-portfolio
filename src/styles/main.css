@@ -644,6 +644,10 @@ a {
   letter-spacing: -0.045em;
 }
 
+.case-aigc .experience-copy h2 {
+  font-size: clamp(32px, 3.5vw, 50px);
+}
+
 .experience-copy .slide-highlights li {
   min-height: 94px;
   border-radius: 0;
@@ -766,12 +770,12 @@ a {
   position: relative;
   display: grid;
   grid-template-rows: 1fr auto;
-  height: min(100%, 560px);
+  height: min(100%, 590px);
   min-height: 390px;
-  overflow: hidden;
-  border: 1px solid var(--forest);
-  background: #e7ebdf;
-  box-shadow: 8px 8px 0 var(--mustard);
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
   touch-action: pan-y;
   overscroll-behavior: contain;
   cursor: grab;
@@ -785,6 +789,7 @@ a {
 .gallery-viewport {
   min-height: 0;
   overflow: hidden;
+  background: transparent;
 }
 
 .gallery-track {
@@ -801,7 +806,7 @@ a {
   padding: 0;
   overflow: hidden;
   border: 0;
-  background: #eef5ef;
+  background: transparent;
   cursor: default;
 }
 
@@ -817,11 +822,11 @@ a {
   grid-template-columns: minmax(72px, auto) minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
-  min-height: 46px;
-  padding: 0 14px;
-  border-top: 1px solid var(--forest);
+  min-height: 34px;
+  padding: 7px 2px 0;
+  border: 0;
   color: var(--forest);
-  background: var(--paper);
+  background: transparent;
   font-family: Georgia, serif;
   font-size: 11px;
   font-weight: 700;
@@ -844,8 +849,8 @@ a {
 }
 
 .gallery-dot {
-  width: 9px;
-  height: 9px;
+  width: 7px;
+  height: 7px;
   padding: 0;
   border: 1px solid var(--forest);
   border-radius: 50%;
@@ -905,6 +910,11 @@ a {
 }
 
 @media (max-width: 850px) {
+  .experience-page:has(.case-gallery) {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
   .case-gallery {
     order: -1;
     width: 100%;
@@ -1365,6 +1375,11 @@ a {
   background: #ffffffd9;
   box-shadow: 0 24px 70px #5368ff14;
   overflow: hidden;
+}
+
+.experience-page:has(.case-gallery) {
+  grid-template-columns: minmax(0, 1.08fr) minmax(420px, 0.92fr);
+  gap: clamp(20px, 2.8vw, 42px);
 }
 
 .experience-copy {
