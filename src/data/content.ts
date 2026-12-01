@@ -24,6 +24,7 @@ export interface PortfolioItem {
   story: Array<{
     title: string;
     body: string;
+    overview?: string;
     emphasis?: Array<{
       text: string;
       tone: "forest" | "orange" | "mustard";
@@ -77,6 +78,8 @@ export const portfolioItems: PortfolioItem[] = [
       {
         title: "业务问题",
         body: "家电售后横跨设备、客服、工程师、备件、质检与回访，信息在多系统和多角色之间反复丢失。用户需要重复描述故障、等待转派，工程师也可能因诊断或备件不足多次上门。",
+        overview:
+          "设备、客服、工程师与备件数据割裂，用户反复描述，工程师也可能多次上门。",
         emphasis: [
           { text: "多系统和多角色", tone: "forest" },
           { text: "重复描述故障", tone: "orange" },
@@ -86,6 +89,8 @@ export const portfolioItems: PortfolioItem[] = [
       {
         title: "核心判断",
         body: "我将项目目标从“完成一次 AI 问答”转向“用户确认问题真正解决”。AI 负责理解与推荐，业务系统负责执行，关键节点由人工确认；服务结果继续反哺诊断知识和调度规则。",
+        overview:
+          "终点不是工单关闭，而是用户确认解决；AI 建议、系统执行、人工确认。",
         emphasis: [
           { text: "用户确认问题真正解决", tone: "mustard" },
           { text: "AI 负责理解与推荐", tone: "forest" },
@@ -95,6 +100,8 @@ export const portfolioItems: PortfolioItem[] = [
       {
         title: "我的核心动作",
         body: "我首先梳理家庭用户、客服、工程师和工长的任务与决策点，再将服务链路拆成智能预诊、VOC 诊断、协同调度、AI 工牌和闭环回访五个模块。我继续补齐模块间的状态流转、异常续办、人工审核与证据留痕，并统一产品方案、Demo 流程、测试口径和路演叙事。",
+        overview:
+          "梳理四类角色任务，拆解五模块闭环，补齐异常续办与证据留痕，并统筹 Demo、测试和路演。",
         emphasis: [
           { text: "梳理", tone: "orange" },
           { text: "拆成", tone: "orange" },
@@ -106,6 +113,8 @@ export const portfolioItems: PortfolioItem[] = [
       {
         title: "作品价值",
         body: "这不是一个只回答问题的 AI 客服，而是覆盖故障发现、问题理解、资源准备、上门履约、用户确认与知识反哺的 AI 服务闭环。作品重点展示了我如何将服务设计、AI 责任边界、异常处理和跨团队交付组织成可演示、可验证的完整方案。",
+        overview:
+          "把服务设计、AI 责任边界与异常处理组织成可演示、可验证的完整服务闭环。",
         emphasis: [
           {
             text: "不是一个只回答问题的 AI 客服",

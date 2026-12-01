@@ -3152,6 +3152,66 @@ body.presentation-site {
   }
 }
 
+/* Desktop project stage: keep the copy and evidence together in one frame. */
+@media (min-width: 851px) {
+  .experience-page:has(.case-gallery) {
+    grid-template-columns: minmax(360px, 0.72fr) minmax(0, 1.28fr);
+    gap: clamp(20px, 2vw, 34px);
+    padding: clamp(18px, 2vw, 30px);
+  }
+
+  .experience-page:has(.case-gallery) .experience-copy {
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .experience-page:has(.case-gallery) .experience-copy h2 {
+    margin: 5px 0 8px;
+    font-size: clamp(28px, 2.65vw, 44px);
+  }
+
+  .experience-page:has(.case-gallery) .experience-copy .slide-summary {
+    font-size: clamp(12px, 0.9vw, 15px);
+    line-height: 1.45;
+  }
+
+  .experience-page:has(.case-gallery) .experience-copy .meta {
+    margin: 8px 0;
+  }
+
+  .experience-page:has(.case-gallery) .experience-copy .metric-list {
+    margin-bottom: 8px;
+  }
+
+  .experience-page:has(.case-gallery) .experience-copy .slide-highlights {
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+
+  .experience-page:has(.case-gallery)
+    .experience-copy
+    .slide-highlights.is-expanded
+    li {
+    padding: 8px 10px;
+    font-size: clamp(11px, 0.72vw, 13px);
+    line-height: 1.38;
+  }
+
+  .experience-page:has(.case-gallery) .case-actions {
+    margin-top: 6px;
+  }
+
+  .experience-page:has(.case-gallery) .case-gallery {
+    width: 100%;
+    align-self: center;
+  }
+
+  .experience-page:has(.case-gallery) .gallery-viewport {
+    width: 100%;
+  }
+}
+
 .experience-visual {
   border: 1px solid var(--forest);
   border-radius: 0;

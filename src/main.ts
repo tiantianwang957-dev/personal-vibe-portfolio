@@ -66,7 +66,7 @@ function twoDigits(value: number): string {
 }
 
 function renderStoryBody(entry: PortfolioItem["story"][number]): string {
-  let body = escapeHtml(entry.body);
+  let body = escapeHtml(entry.overview ?? entry.body);
   entry.emphasis?.forEach(({ text, tone }) => {
     const safeText = escapeHtml(text);
     body = body.replaceAll(
