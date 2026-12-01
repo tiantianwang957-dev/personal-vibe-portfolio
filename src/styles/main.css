@@ -408,6 +408,29 @@ a {
 .case-visual p {
   color: var(--muted);
 }
+.case-visual-gallery {
+  width: 100%;
+  display: grid;
+  gap: 20px;
+}
+.case-visual-gallery figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--item-accent) 24%, var(--line));
+}
+.case-visual-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.case-visual-gallery figcaption {
+  padding: 14px 18px 16px;
+  color: var(--muted);
+  text-align: left;
+  font-size: 14px;
+}
 .story-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

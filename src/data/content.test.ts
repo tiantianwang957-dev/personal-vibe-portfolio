@@ -45,6 +45,17 @@ describe("portfolio content", () => {
     );
   });
 
+  it("shows verified evidence for the Weibo operations case", () => {
+    const weibo = getItem("weibo");
+    expect(weibo?.gallery).toHaveLength(3);
+    expect(weibo?.metrics).toEqual([
+      "话题阅读 2000万+",
+      "热搜第 3 位",
+      "28 位头部博主",
+    ]);
+    expect(weibo?.story.map((item) => item.title)).toContain("我的核心动作");
+  });
+
   it("provides the confirmed Hisense gallery and external demo", () => {
     const hisense = getItem("hisense");
     expect(hisense?.gallery).toHaveLength(5);

@@ -9,6 +9,19 @@ if (!root || !item) {
 } else {
   document.title = `${item.title}｜王湉甜作品集`;
   root.style.setProperty("--item-accent", item.accent);
+  const visualMarkup = item.gallery?.length
+    ? `<div class="case-visual-gallery">
+        ${item.gallery
+          .map(
+            (media) => `
+              <figure>
+                <img src=".${media.src}" alt="${media.alt}" />
+                <figcaption>${media.caption}</figcaption>
+              </figure>`,
+          )
+          .join("")}
+      </div>`
+    : `<div><span>MEDIA PLACEHOLDER</span><strong>${item.visualLabel}</strong><p>后续可直接替换为照片、截图、GIF 或视频，不改变页面结构。</p></div>`;
   root.innerHTML = `
     <header class="case-hero">
       <a class="back-link" href="../index.html">← 返回作品集</a>
@@ -18,11 +31,11 @@ if (!root || !item) {
       <div class="meta"><span>${item.role}</span><span>${item.period}</span></div>
       <ul class="metric-list">${item.metrics.map((metric) => `<li>${metric}</li>`).join("")}</ul>
     </header>
-    <section class="case-visual" aria-label="项目素材占位">
-      <div><span>MEDIA PLACEHOLDER</span><strong>${item.visualLabel}</strong><p>后续可直接替换为照片、截图、GIF 或视频，不改变页面结构。</p></div>
+    <section class="case-visual" aria-label="${item.title}案例素材">
+      ${visualMarkup}
     </section>
     <section class="story-grid">
       ${item.story.map((entry, index) => `<article><span>0${index + 1}</span><h2>${entry.title}</h2><p>${entry.body}</p></article>`).join("")}
     </section>
-    <aside class="next-step"><p>这份案例仍在持续补充真实素材。</p><a href="../index.html#work">查看其他项目 →</a></aside>`;
+    <aside class="next-step"><p>${item.gallery?.length ? "以上素材来自项目成果与路演材料。" : "这份案例仍在持续补充真实素材。"}</p><a href="../index.html#work">查看其他项目 →</a></aside>`;
 }
