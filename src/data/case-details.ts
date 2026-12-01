@@ -596,10 +596,11 @@ export const caseDetails: Record<string, CaseDetail> = {
         {
           media: {
             type: "image",
-            src: "./media/weibo/quiz-card.jpg",
-            alt: "线上普法答题挑战赛答题弹窗",
-            title: "活动参与界面",
-            description: "展示用户从内容触达到进入答题的实际活动产品界面。",
+            src: "./media/weibo/case-highlight.webp",
+            alt: "法之光话题数据与本人网络普法联盟活动现场",
+            title: "传播结果与现场参与",
+            description:
+              "将话题热搜结果与本人参与的线下普法活动放在同一条证据线上。",
           },
         },
       ),
@@ -618,10 +619,10 @@ export const caseDetails: Record<string, CaseDetail> = {
           ],
           media: {
             type: "image",
-            src: "./media/weibo/campaign-poster.jpg",
-            alt: "全国青少年学法用法网上知识竞赛活动主视觉",
-            title: "法律活动主视觉",
-            description: "体现法律知识活动的视觉包装、联合指导单位与参与入口。",
+            src: "./media/weibo/campaign-alliance.webp",
+            alt: "少年田野未检普法追剧计划领域联动活动",
+            title: "跨领域联合普法活动",
+            description: "展示与媒体、教育及法律账号共同组织的内容联动机制。",
           },
         },
       ),
@@ -639,11 +640,10 @@ export const caseDetails: Record<string, CaseDetail> = {
           ],
           media: {
             type: "image",
-            src: "./media/weibo/law-topic-page.jpg",
-            alt: "律师说法微博话题聚合页和内容入口",
-            title: "话题页与内容入口",
-            description:
-              "把热点普法、以案说法、看剧说法和博主推荐组织为可参与的内容入口。",
+            src: "./media/weibo/content-strategy.webp",
+            alt: "法律账号内容策略、原创内容和数据表现",
+            title: "内容策略制定与执行",
+            description: "展示原创内容产出、账号内容结构与话题数据反馈。",
           },
         },
       ),
@@ -661,10 +661,11 @@ export const caseDetails: Record<string, CaseDetail> = {
           ],
           media: {
             type: "image",
-            src: "./media/weibo/media-partners.jpg",
-            alt: "微博法律合作媒体列表",
-            title: "媒体合作资源",
-            description: "展示内容协同中实际对接与联动的媒体资源。",
+            src: "./media/weibo/creator-growth.webp",
+            alt: "优质法律内容创作者与账号拓展成果",
+            title: "创作者拓展与生态建设",
+            description:
+              "展示精准拓新、100+ 位外部创作者维护和 120 个活跃创作者资源池。",
           },
         },
       ),
@@ -681,6 +682,13 @@ export const caseDetails: Record<string, CaseDetail> = {
             "跟踪用户行为",
             "复盘沉淀资产",
           ],
+          media: {
+            type: "image",
+            src: "./media/weibo/offline-events.webp",
+            alt: "法治内容活动和网络普法联盟活动现场",
+            title: "线上内容与线下活动协同",
+            description: "把内容策划、合作资源与线下活动组织成完整传播闭环。",
+          },
         },
       ),
       section(
@@ -697,7 +705,7 @@ export const caseDetails: Record<string, CaseDetail> = {
           ],
           media: {
             type: "image",
-            src: "./media/weibo/topic-data.jpg",
+            src: "./media/weibo/topic-performance.webp",
             alt: "律师说法话题数据详情",
             title: "话题数据与内容供给",
             description:
