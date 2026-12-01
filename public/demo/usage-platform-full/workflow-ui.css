@@ -1,0 +1,162 @@
+.wf-kicker{display:block;color:#526aa3;font-size:11px;letter-spacing:1.6px;font-weight:700;margin-bottom:8px}.wf-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}.wf-stat{padding:22px;background:#fff;border:1px solid #e2e7ef;border-radius:14px;display:flex;flex-direction:column;gap:8px}.wf-stat span{font-size:13px;color:#566276}.wf-stat strong{font-size:32px;font-variant-numeric:tabular-nums}.wf-stat small{font-size:11px;color:#97a0ae}.wf-record{display:flex;align-items:center;gap:18px;width:100%;border:0;border-bottom:1px solid #edf0f5;background:#fff;text-align:left;padding:24px;cursor:pointer;color:#202c40;transition:background .15s}.wf-record:hover{background:#f7f9fd}.wf-record-icon{font-size:23px;background:#edf2fc;color:#456cbb;border-radius:12px;padding:13px}.wf-record-main{display:flex;flex:1;flex-direction:column;gap:7px;min-width:0}.wf-record-main strong{font-size:16px}.wf-record-main span,.wf-record-main small{font-size:12px;color:#7b8798}.wf-record-end{font-size:12px;color:#486cb0}.wf-pagination{display:flex;justify-content:flex-end;gap:14px;align-items:center;padding:18px;font-size:12px;color:#7b8798}.wf-dialog{width:min(850px,calc(100vw - 24px));max-height:90vh;border:1px solid #dee4ef;border-radius:18px;padding:0;box-shadow:0 30px 90px #19274333;color:#233148}.wf-dialog::backdrop{background:#16233966;backdrop-filter:blur(3px)}.wf-dialog-bar{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:#fff;border-bottom:1px solid #e8edf3;position:sticky;top:0;z-index:2}.wf-detail-title{padding:24px 0 12px}.wf-detail-title h2{font-size:24px;margin:8px 0}.wf-detail-title p{color:#788497;font-size:13px}#wfDetailBody,#wfConfigBody{padding:0 28px 28px}.wf-info{background:#f0f4fc;border:1px solid #e0e8f7;padding:14px 16px;font-size:12px;color:#58709a;border-radius:10px;line-height:1.8;margin:18px 0}.wf-item{padding:24px 0;border-bottom:1px solid #e5eaf2}.wf-item header{display:flex;justify-content:space-between;align-items:center;gap:12px}.wf-item h3{margin:6px 0;font-size:17px}.wf-item small{color:#7a889c;font-size:12px}.wf-badge{display:inline-flex;font-size:11px;padding:5px 9px;border-radius:6px;background:#f0f3f7;color:#697789;white-space:nowrap}.wf-review,.wf-resolved{background:#edf3ff;color:#3863b7}.wf-returned,.wf-disputed,.wf-fill{background:#fff3e5;color:#a4671c}.wf-approved,.wf-confirmed{background:#eaf5ef;color:#39795b}.wf-metric-value{font-size:32px;font-weight:650;margin-top:18px;font-variant-numeric:tabular-nums}.wf-metric-value small{font-size:16px}.wf-metric-value span{font-size:12px;font-weight:400;margin-left:15px;color:#8b734f}.wf-rule{font-size:12px;color:#7a889c}.wf-definition{font-size:12px;color:#8190a3;margin:12px 0}.wf-definition summary,.wf-timeline summary{cursor:pointer}.wf-definition p{line-height:1.8}.wf-plan{background:#f8f9fc;border-radius:12px;padding:20px;margin:18px 0}.wf-plan span{font-size:11px;color:#8190a3}.wf-plan p,.wf-callout p{font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 14px}.wf-callout{border-left:3px solid #cfddf5;padding:10px 16px;margin:18px 0;background:#fafbfe;font-size:12px}.wf-action-form{background:#fff;border:1px solid #dce6f6;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px}.wf-action-form label{display:flex;flex-direction:column;gap:8px;font-size:12px}.wf-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.wf-actions [role=status]{font-size:12px;color:#a24c43}.wf-readonly{font-size:12px;color:#8b96a5;line-height:1.8}.wf-timeline{margin:18px 0;font-size:12px;color:#8390a3}.wf-timeline>div{border-left:2px solid #e8edf6;padding:12px 0 10px 18px;margin-left:4px}.wf-timeline small{display:block;margin:5px 0}.wf-timeline p{white-space:pre-wrap;line-height:1.8}.wf-config-dialog{width:min(1050px,calc(100vw - 24px))}#wfConfigBody h3{font-size:16px;margin:28px 0 14px}#wfConfigBody>p{font-size:12px;color:#7b8797;line-height:1.8}.wf-rule-table{width:100%;border-collapse:collapse;font-size:12px}.wf-rule-table td,.wf-rule-table th{text-align:left;border-bottom:1px solid #e9edf4;padding:10px}.wf-rule-table small{display:block;font-size:var(--fs-xs);line-height:1.6;margin-top:5px;color:#8591a2}.wf-rule-table .control{width:100%;min-width:100px}.wf-person-row{display:flex;gap:12px;align-items:center;margin-bottom:10px}.wf-person-row input{flex:1;min-width:0}.wf-person-row span{color:#95a4bb}.wf-product{display:flex;gap:18px;align-items:center;margin:10px 0;font-size:12px}.wf-product b{width:160px;font-weight:500}.wf-product input{flex:1}.wf-config-footer{position:sticky;bottom:0;background:#fff;box-shadow:0 -6px 18px #24365208;border-top:1px solid #e6ebf4;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:15px}.wf-config-footer p{font-size:12px;color:#52705d}.wf-card-preview{background:#fff;border:1px solid #e0e7f2;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px #273e6810;max-width:440px;margin:auto}.wf-card-cover{background:#edf3ff;border-top:4px solid #4774bd;padding:24px}.wf-card-cover small{font-size:11px;color:#5874a2;letter-spacing:1px}.wf-card-cover h3{font-size:22px;margin:12px 0 9px;color:#263e65}.wf-card-cover span{font-size:11px;color:#7188ac}.wf-card-content{padding:0 24px}.wf-preview-item{padding:22px 0;border-bottom:1px solid #e9eef5}.wf-preview-item>small{font-size:11px;color:#8d99aa}.wf-preview-item h4{font-size:15px;margin:7px 0 14px}.wf-preview-value{font-size:28px;font-weight:650;font-variant-numeric:tabular-nums}.wf-preview-value small{font-size:14px;color:#95a1b1;margin-left:3px}.wf-preview-value span{font-size:var(--fs-xs);background:#f8f1e5;border-radius:4px;padding:4px 7px;color:#967333;margin-left:12px;font-weight:400}.wf-preview-item p{font-size:11px;color:#8390a5;margin:6px 0 18px}.wf-preview-input{border:1px solid #dfe6f0;border-radius:7px;padding:12px;font-size:11px;color:#a0aab9;margin:8px 0;background:#fcfdff}.wf-preview-buttons{display:flex;gap:8px;margin:15px 0}.wf-preview-buttons span{font-size:var(--fs-xs);padding:8px;border:1px solid #d7e2f3;border-radius:5px;color:#4d73ad}.wf-preview-buttons span:first-child{background:#4874be;color:white;border-color:#4874be}.wf-card-note{font-size:var(--fs-xs);line-height:1.7;color:#8b98aa;padding:12px 0}.error{color:#ad554a}button:disabled{opacity:.5;cursor:not-allowed}@media(max-width:700px){.wf-summary{grid-template-columns:repeat(2,1fr);gap:10px}.wf-stat{padding:16px}.wf-record{padding:18px 12px;gap:10px}.wf-record-end{display:none}#wfDetailBody,#wfConfigBody{padding:0 16px 20px}.wf-person-row{flex-wrap:wrap}.wf-person-row input{width:40%}.wf-product{align-items:flex-start;flex-direction:column;gap:6px}.wf-product input{width:100%}.wf-config-footer{padding:12px 16px}.wf-dialog{max-height:94vh}}
+/* 数据与行动：两张等宽大卡片导航（tablist），选中蓝底，窄屏上下排列。 */
+.wf-subnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:14px;margin:18px 0 22px}
+.wf-subnav-card{display:flex;align-items:center;justify-content:center;gap:16px;padding:20px 22px;border:1px solid #dfe5ef;border-radius:16px;background:#fff;text-align:center;cursor:pointer;font:inherit;color:#202c40;transition:box-shadow .15s,border-color .15s,background .15s}
+.wf-subnav-card:hover{border-color:#b9cdec;box-shadow:0 8px 24px #2b4a7d14}
+.wf-subnav-card:focus-visible{outline:3px solid #9fc0ef;outline-offset:2px}
+.wf-subnav-card.active{border-color:#4774bd;background:#edf3ff;box-shadow:0 10px 26px #35599c1f}
+.wf-subnav-icon{font-size:26px;background:#f1f4fa;border-radius:14px;padding:12px 14px;line-height:1}
+.wf-subnav-card.active .wf-subnav-icon{background:#dbe7fb}
+.wf-subnav-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.wf-subnav-body strong{font-size:17px}
+.wf-subnav-body small{font-size:12px;color:#68788c;line-height:1.6}
+.wf-subnav-card.active .wf-subnav-body strong{color:#274b86}
+[data-wf-panel][hidden]{display:none}
+[data-wf-panel]:focus{outline:none}
+/* 整改追踪顶部状态条（v89）：改善／下降／持平／缺数／已登记方案压到一行，卡片变小、不占半屏。 */
+.wf-summary.is-strip{grid-template-columns:repeat(6,minmax(112px,1fr));gap:8px;margin:10px 0 14px}
+.wf-stat.is-strip{padding:8px 11px;gap:2px;border-radius:10px;flex-direction:row;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.wf-stat.is-strip span{font-size:12px;color:#68788c}
+.wf-stat.is-strip strong{font-size:17px;line-height:1.3}
+.wf-stat.is-strip small{display:none}
+.rectify-summary-card{border:1px solid #dbe6f4;border-radius:14px;background:linear-gradient(145deg,#fff,#f7faff);padding:12px 14px;min-height:76px;display:grid;align-content:center;gap:5px;box-shadow:0 5px 18px rgba(34,73,122,.07)}
+.rectify-summary-card span{font-size:15px;font-weight:750;color:#38506f}.rectify-summary-card strong{font-size:17px;line-height:1.35;color:#233d60;overflow-wrap:anywhere}.rectify-summary-card.is-good{border-color:#bfe8d7;background:#f1fbf7}.rectify-summary-card.is-good strong{color:#137457}.rectify-summary-card.is-info{border-color:#cbdcf6;background:#f2f7ff}.rectify-summary-card.is-info strong{color:#245eaa}.rectify-summary-card.is-muted strong{color:#758298}
+.rectify-section-tabs{margin:0 0 12px;width:max-content}.wf-task-summary-card{padding:16px}.wf-task-meta{margin:10px 0;color:#52667f}.wf-task-metrics{display:flex;flex-wrap:wrap;gap:8px}.wf-task-metrics>span{display:flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #dbe6f4;border-radius:10px;background:#f7faff}
+@media(max-width:1100px){.wf-summary.is-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.wf-summary.is-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.wf-stat.is-strip{padding:7px 9px}}
+@media(max-width:700px){.wf-subnav{grid-template-columns:1fr;gap:12px}.wf-subnav-card{padding:16px}}
+
+.managed-group-form{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:16px;border:1px solid var(--line,#e5e7eb);border-radius:12px;padding:20px;margin:16px 0;background:var(--surface,#fafbfc)}
+.managed-group-form>label:first-child{display:grid;gap:8px}.managed-group-consent{grid-column:1/-1;display:flex;gap:8px;align-items:flex-start;font-size:13px}.managed-group-form>button{grid-column:2;grid-row:1;align-self:end}.managed-group{display:flex;gap:16px;align-items:center;padding:20px 0;border-top:1px solid var(--line,#e5e7eb)}.managed-group>div:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.managed-group h4{margin:0 0 8px}.managed-group p{margin:0 0 6px}.managed-group-actions{display:flex;gap:8px}.managed-group small{color:#64748b}.managed-group-list{margin-top:20px}.managed-group .badge.good{color:#15803d;background:#f0fdf4}
+@media(max-width:700px){.managed-group-form{grid-template-columns:1fr}.managed-group-form>button{grid-column:1;grid-row:auto}.managed-group{align-items:flex-start;flex-wrap:wrap}.managed-group-actions{width:100%}}
+
+#actionFilters{flex-wrap:wrap}#actionSearch{display:flex;gap:8px;flex-wrap:wrap}#actionSearch input{width:240px;max-width:100%}
+/* 步骤 14.7（需求 20）：环比看板首屏骨架。只占位、不写任何数字，避免「正在读取」被误读成结论；
+   骨架带 aria-busy，筛选控件在骨架出现前就已经渲染好了（只依赖本地 DATA，不等接口）。 */
+.rectify-skeleton{display:grid;gap:10px;padding:14px;border:1px solid var(--line,#e5e6eb);border-radius:10px;background:#fff}
+.rectify-skeleton-strip,.rectify-skeleton-grid span{display:block;border-radius:8px;background:linear-gradient(90deg,#eef1f6 25%,#f6f8fb 37%,#eef1f6 63%);background-size:400% 100%;animation:rectify-skeleton-shimmer 1.2s ease-in-out infinite}
+.rectify-skeleton-strip{height:44px}
+.rectify-skeleton-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px}
+.rectify-skeleton-grid span{height:96px}
+.rectify-skeleton .refresh-note{margin:0}
+@media (prefers-reduced-motion:reduce){.rectify-skeleton-strip,.rectify-skeleton-grid span{animation:none}}
+@keyframes rectify-skeleton-shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+// refresh-action-filter-css-v1
+.wf-stat-button{font:inherit;text-align:left;cursor:pointer;width:100%}.wf-stat-button:hover{border-color:#8db4e8;box-shadow:0 6px 18px rgba(39,94,160,.1)}
+.wf-stat-dialog .modal-card{width:min(920px,calc(100vw - 32px));max-height:86vh;overflow:auto}.wf-stat-item{border:1px solid #e4eaf2;border-radius:10px;padding:14px;margin:10px 0;background:#fff}.wf-stat-item header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.wf-stat-item header small{display:block;margin-top:4px;color:#6a788a}.wf-stat-item dl{display:grid;grid-template-columns:90px minmax(0,1fr);gap:6px 12px;margin:12px 0}.wf-stat-item dt{color:#6a788a}.wf-stat-item dd{margin:0;white-space:pre-wrap}.wf-stat-review{border-top:1px solid #edf1f6;padding-top:10px}.wf-stat-review label{display:grid;gap:6px}
+.wf-reject-fields{display:grid;grid-template-columns:minmax(180px,.75fr) minmax(260px,1.25fr);gap:10px;margin-top:10px}.wf-reject-fields label{display:grid;gap:5px;font-size:12px;color:#52657c}.wf-reject-fields textarea{min-height:54px;resize:vertical}@media(max-width:760px){.wf-reject-fields{grid-template-columns:1fr}}
+
+/* 全量与审批：只有「待我审阅／已隐藏记录」在列表内展开（accordion）；其它子 Tab 是紧凑记录行 + 查看详情。
+   见《最终交互与使用监控收口任务》§1.1 / 执行手册 §1.1。 */
+.wf-record-card{border:1px solid #e3e9f2;border-radius:12px;background:#fff;margin:0 0 12px;overflow:hidden}
+.wf-record-head{width:100%;display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:none;background:transparent;text-align:left;cursor:pointer}
+.wf-record-head:hover{background:#f7f9fc}
+.wf-record-caret{font-size:12px;color:#245bd7;white-space:nowrap}
+.wf-record-flag{font-style:normal;font-size:12px;color:#b06a00;margin-right:8px}
+.wf-record-body{padding:0 12px 10px;border-top:1px solid #eef2f8}
+/* v3.5.71 隐藏原因正式弹窗（固定原因单选 + 「其他」必填说明），取代原 prompt()/alert() */
+.wf-hide-lead{font-size:13px;color:#52657c;line-height:1.6;margin:0 0 12px}
+.wf-hide-reasons{display:grid;gap:8px;border:none;margin:0 0 12px;padding:0}
+.wf-hide-reasons label{display:flex;align-items:center;gap:8px;font-size:13px;color:#1f3350}
+.wf-hide-note{display:grid;gap:6px;font-size:13px;color:#52657c;margin:0 0 12px}
+/* 《最终交互与使用监控收口任务》§1.1（执行手册 §1.1）：只有「待我审阅／已隐藏记录」在列表内展开；
+   其它子 Tab 用紧凑记录行 + 「查看详情」；「隐藏此整改任务」固定在记录行上，不进详情弹窗。 */
+.wf-review-summary .wf-review-fields{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 14px;margin:14px 0}
+.wf-review-summary .wf-review-fields dt{color:var(--muted);font-size:13px}
+.wf-review-summary .wf-review-fields dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wf-review-detail-action{display:flex;justify-content:flex-end;margin:8px 0 12px}
+@media(max-width:700px){.wf-review-summary .wf-review-fields{grid-template-columns:1fr;gap:4px}.wf-review-summary .wf-review-fields dd{margin-bottom:8px}}
+.wf-record-compact{padding-bottom:12px}
+.wf-record-head-static{cursor:default}
+.wf-record-head-static:hover{background:transparent}
+.wf-record-rowactions{display:flex;gap:10px;flex-wrap:wrap;padding:12px 16px 0;border-top:1px solid #eef2f8}
+/* 隐藏弹窗的指标清单：一条记录可能含多个指标，勾选后一次提交所选条目（不影响其它指标与历史记录）。 */
+.wf-hide-items{display:grid;gap:8px;border:1px solid #e3e9f2;border-radius:10px;padding:12px;margin:0 0 14px;max-height:280px;overflow:auto}
+.wf-hide-pick{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#1f3350;padding:8px 10px;border-radius:8px;background:#f8fafd;cursor:pointer}
+.wf-hide-pick:hover{background:#eef4fd}
+.wf-hide-pick input{margin-top:2px;flex:none}
+.wf-hide-pick span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.wf-hide-pick small{color:#6a788a;font-size:12px}
+@media(max-width:700px){.wf-record-rowactions{padding:12px 16px 0}.wf-hide-items{max-height:220px}}
+
+/* 执行手册 §9.2.6（步骤 13.6）：**只给「全量与审批」的记录列表**加固定表头。
+   约束与做法：
+     ① 表头是列表容器内的普通兄弟行 —— 列表容器本身**不加** height/overflow，
+        因此不会产生第二层纵向滚动条（滚动仍然只有页面这一层）；
+     ② 顶栏 .topbar 自身也是 sticky:top:0（z-index:10），所以表头 top 取实测顶栏高度
+        （--wf-list-head-top 由 workflow-ui.js 的 syncWfListHeadOffset() 写回，narrow 屏顶栏变高也自动跟上），
+        z-index 取 6 < 10：任何情况下都不会遮挡顶栏；
+     ③ 只作用于本子 Tab 的 #wfList，不影响「整改追踪」等其它页面。 */
+.wf-list-head{position:sticky;top:var(--wf-list-head-top,76px);z-index:6;display:flex;align-items:center;gap:12px;padding:9px 16px;margin:0 0 10px;border:1px solid #dfe6f1;border-radius:10px;background:#eef3fa;color:#52657c;font-size:12px;line-height:1.4}
+.wf-list-head-main{flex:1;min-width:0}
+.wf-list-head-time{flex:none;white-space:nowrap}
+.wf-list-head-state{flex:none;white-space:nowrap}
+.wf-list-head-actions{flex:none;min-width:150px;text-align:right}
+.wf-record-time{font-size:12px;color:#4d5d72}
+@media(max-width:760px){.wf-list-head-actions{display:none}}
+
+/* 步骤16 第3—5条：批量选择条（筛选区下方右侧）+ 每条记录复选框 + 批量隐藏弹窗的分组清单。 */
+.wf-batch-selbar{position:sticky;top:76px;z-index:12;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin:0 0 12px;padding:10px 14px;border:1px solid #d8e3f1;border-radius:10px;background:#f8fafd;box-shadow:0 8px 20px rgba(35,58,92,.08)}
+.wf-sel-pill{font-size:13px;color:#52657c}
+.wf-sel-pill b{color:#1f3350;font-size:15px}
+.wf-batch-selbar button{flex:none}
+/* 复选框必须始终位于同行的可点区域之上：inline 子 Tab 里记录头是一个撑满的 <button>，
+   若不抬升层级，点击可能被按钮吃掉（表现为「复选框点了没反应 → 隐藏所选一直是灰的」）。 */
+.wf-record-check{position:relative;z-index:2;display:flex;align-items:center;padding:0 12px 0 14px;flex:none;cursor:pointer}
+.wf-record-check input{width:16px;height:16px;margin:0;cursor:pointer}
+.wf-record-headrow{display:flex;align-items:stretch}
+.wf-record-headrow .wf-record-head{flex:1;min-width:0}
+.wf-hide-groups{display:grid;gap:12px;margin:0 0 14px;max-height:46vh;overflow:auto}
+.wf-hide-group{border:1px solid #e3e9f2;border-radius:10px;padding:10px 12px 12px;margin:0;min-width:0}
+.wf-hide-group legend{font-size:13px;color:#1f3350;padding:0 6px}
+.wf-hide-group legend small{display:block;color:#6a788a;font-size:12px;font-weight:400}
+.wf-hide-group-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+.wf-hide-group-actions [data-wf-hide-group-count]{font-size:12px;color:#52657c}
+.wf-hide-group .wf-hide-items{max-height:220px;margin:0}
+.wf-hide-group-empty{opacity:.55}
+@media(max-width:700px){.wf-batch-selbar{justify-content:flex-start}.wf-hide-groups{max-height:none}.wf-hide-group .wf-hide-items{max-height:200px}}
+
+/* v3.5.81 §四：待我审阅记录卡压缩并美化。
+   三层结构（记录头 / 指标正文 / 操作区）+ 语义底色：待审浅橙、原因浅灰蓝、计划浅青、审阅意见浅紫、
+   通过按钮绿、退回按钮红、查看详情蓝。压缩内边距与间距，宽屏原因／计划两列、窄屏单列；
+   正文对比度按普通显示器可读，不使用过浅灰字。内容仍全部直接展示，不做摘要／抽屉／详情弹窗。 */
+.wf-review-summary{padding:8px 10px;margin:8px 0 0;border:1px solid #dfe7f2;border-left:3px solid #e8a33d;border-radius:8px;background:#fffdf8}
+.wf-review-summary[data-state="approved"]{border-left-color:#159a63;background:#f6fcf9}.wf-review-summary[data-state="returned"]{border-left-color:#d9534f;background:#fff8f7}
+.wf-review-summary header.wf-review-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 8px}
+.wf-review-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
+.wf-review-title small{color:#5f6b7a;font-size:12px}
+.wf-review-title h3{margin:0;font-size:15px;color:#1f3350;overflow-wrap:anywhere}
+.wf-review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 6px}
+.wf-review-cell{margin:0;padding:6px 8px;border-radius:6px;background:#eaf1fa;min-width:0}
+.wf-review-cell.wf-review-plan{background:#e8f6f2}
+.wf-review-label{display:block;font-size:12px;color:#4d5d72;margin:0 0 3px}
+.wf-review-text{margin:0;font-size:13px;line-height:1.6;color:#1f3350;white-space:pre-wrap;overflow-wrap:anywhere}
+.wf-review-meta{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 8px}
+.wf-review-meta>div{display:flex;gap:6px;font-size:12px;min-width:0}
+.wf-review-meta dt{color:#5f6b7a;white-space:nowrap}
+.wf-review-meta dd{margin:0;color:#1f3350;overflow-wrap:anywhere}
+.wf-review-comment{margin:0 0 6px;padding:6px 8px;border-radius:6px;background:#f0ecfb}
+.wf-review-comment .wf-review-text{color:#382c63}
+.wf-review-comment.wf-review-comment-empty{background:#f2f4f8}
+.wf-review-comment.wf-review-comment-empty .wf-review-text{color:#4d5d72}
+.wf-review-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;justify-content:flex-end;border-top:1px dashed #dfe5ed;padding-top:6px}
+.wf-rereject-form textarea{min-height:54px}
+.wf-review-actions .wf-action-form{flex:1;min-width:min(380px,100%);display:grid;gap:6px;margin:0}
+.wf-review-input{display:grid;gap:4px;font-size:12px;color:#4d5d72}
+.wf-btn-approve{background:#159a63;border-color:#159a63;color:#fff}
+.wf-btn-return{background:#fff;border-color:#d9534f;color:#b7302c}
+.wf-btn-detail{color:#245bd7}
+.wf-record-stats{color:#4d5d72;font-size:12px}
+.wf-summary.is-strip .wf-stat{min-height:126px;padding:17px 19px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}.wf-summary.is-strip .wf-stat strong{font-size:29px}.wf-summary.is-strip .wf-stat strong i{font-size:12px;font-style:normal;font-weight:650;color:#607087}.wf-summary.is-strip .wf-stat span{font-size:15px;font-weight:750}.wf-summary.is-strip .wf-stat small{display:block;font-size:11px;line-height:1.45;color:#607087}
+.wf-record-main .wf-record-period{color:#64758a;font-size:12px}.wf-recipient{display:flex!important;align-items:center;gap:7px;margin-top:4px;font-size:13px!important}.wf-recipient-label{display:inline-flex;align-items:center;padding:4px 9px;border-radius:7px;background:#fff1d9;color:#9a4d00!important;font-weight:800;box-shadow:inset 0 0 0 1px #ffd39b}.wf-recipient b{font-size:13px}.wf-recipient-kind{display:inline-flex;align-items:center;border-radius:999px;padding:3px 9px;font-style:normal;font-size:11px;font-weight:800;line-height:1.4}.wf-recipient-kind.is-person{background:#e7f1ff;color:#175caa}.wf-recipient-kind.is-group{background:#e8f8ef;color:#147548}
+@media(max-width:700px){.wf-review-grid{grid-template-columns:minmax(0,1fr)}.wf-review-actions{justify-content:flex-start}}
+
+/* v3.5.109：全量与审批每条任务的状态与三段时间。状态标签和筛选器共用 workflow state；
+   发送／提交／审核时间来自服务端事实层，缺失时明确显示未提交／未审核，不用当前时间补造。 */
+.wf-record-side{margin-left:auto;display:grid;grid-template-columns:auto minmax(240px,auto) auto;align-items:center;gap:12px;flex:none;text-align:left}
+.wf-record-status .wf-badge{font-size:12px;font-weight:750;padding:6px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px currentColor}
+.wf-record-stage-times{display:grid;gap:3px;min-width:240px;font-size:11px;color:#52657c;font-variant-numeric:tabular-nums}
+.wf-record-stage-times span{display:grid;grid-template-columns:34px minmax(0,1fr);gap:6px;white-space:nowrap}
+.wf-record-stage-times b{font-weight:700;color:#1f3350}
+@media(max-width:1000px){.wf-record-side{grid-template-columns:auto auto}.wf-record-stage-times{grid-column:1/-1;min-width:0}.wf-record-stage-times span{white-space:normal}}
+@media(max-width:700px){.wf-record-head{flex-wrap:wrap}.wf-record-side{width:100%;margin-left:46px;grid-template-columns:auto 1fr}.wf-record-stage-times{grid-column:1/-1}}
+.wf-multi-field{display:grid;gap:6px;min-width:150px;font-size:12px;color:#64748b}.wf-multi-filter{position:relative;min-width:0}.wf-multi-filter>summary{list-style:none;display:flex;align-items:center;min-height:42px;padding:0 36px 0 12px;border:1px solid #dce4ef;border-radius:8px;background:#fff;cursor:pointer;font-size:14px;color:#163150;position:relative}.wf-multi-filter>summary::after{content:'⌄';position:absolute;right:12px;top:50%;transform:translateY(-55%);font-size:16px;color:#60748f}.wf-multi-filter[open]>summary::after{transform:translateY(-35%) rotate(180deg)}.wf-multi-filter>summary::-webkit-details-marker{display:none}.wf-multi-filter>summary span{color:inherit}.wf-multi-options{position:absolute;z-index:20;top:calc(100% + 4px);left:0;width:100%;min-width:0;max-height:280px;overflow:auto;box-sizing:border-box;padding:4px;background:#fff;border:1px solid #dce4ef;border-radius:8px;box-shadow:0 10px 24px #20385c20}.action-filter-grid .wf-multi-options label{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;width:100%;box-sizing:border-box;padding:8px;white-space:normal;font-size:13px;color:#334155;cursor:pointer}.action-filter-grid .wf-multi-options label input[type=checkbox]{width:14px;height:14px;min-width:14px;margin:0;flex:0 0 14px}.wf-multi-options label:hover{background:#f3f6fb;border-radius:5px}

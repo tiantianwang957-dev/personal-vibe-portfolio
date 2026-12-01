@@ -1,0 +1,102 @@
+/* Single blue detail surface; organization facts remain readable at narrow widths. */
+#rankDetail .detail-hero{padding:24px;border-radius:18px;background:linear-gradient(135deg,#173b7d,#245db8);color:#fff;overflow:hidden}
+#rankDetail .detail-hero h3{margin:10px 0 20px;line-height:1.4;overflow-wrap:anywhere}
+#rankDetail .detail-hero .score{font-variant-numeric:tabular-nums}
+#rankDetail .detail-hero .detail-belong{margin:22px 0 0;padding:18px 0 0;border:0;border-top:1px solid #ffffff30;background:transparent;color:inherit}
+#rankDetail .detail-hero .detail-belong h4{margin:0 0 14px;font-size:13px;letter-spacing:.08em;color:#e3edff}
+#rankDetail .detail-hero .organization-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+#rankDetail .detail-hero .organization-fields>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;padding:0;background:transparent;border:0}
+#rankDetail .detail-hero .organization-fields small{font-size:12px;color:#cadaf5;line-height:1.5}
+#rankDetail .detail-hero .organization-fields b{font-size:14px;line-height:1.55;color:#fff;overflow-wrap:anywhere}
+#rankDetail .detail-hero .organization-note{font-size:11px;line-height:1.7;color:#cadaf5;margin:16px 0 0}
+#rankDetail .push-object-btn{margin-top:20px;width:100%}
+.push-form [hidden],.automatic-schedule [hidden]{display:none!important}
+.push-form .push-period-field .control{height:38px;min-height:38px;padding-top:6px;padding-bottom:6px}
+.push-group-field{grid-column:1/-1!important;min-width:0}
+.push-group-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.push-group-toolbar .ghost-btn{white-space:nowrap;min-height:38px;padding:7px 12px}
+#pushModeHelp{grid-column:1/-1;margin:0;padding:12px 14px;background:#f0f5fc;color:#42618a;border-radius:10px;line-height:1.7;font-size:13px}
+.ranking-object{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;margin:8px 0;padding:12px;border-radius:10px;font-size:13px}
+.ranking-object span{overflow-wrap:anywhere}.ranking-object small{grid-column:1/-1;color:#68758a}
+.rank-praise{background:#eff9f3}.rank-action{background:#fff3f1}.praise-title{color:#24794b}.action-title{color:#b44d3b}
+.card-neutral{color:#738096;font-size:12px}.rank-feedback-section{margin-bottom:24px}.rank-feedback-section>h4{padding-bottom:10px;border-bottom:1px solid #e4eaf3}
+@media(max-width:420px){#rankDetail .detail-hero{padding:18px}.ranking-object{grid-template-columns:1fr}}
+
+/* Isolated preview scrolling and restrained blue/white surfaces. */
+.people-heading,.people-toolbar,.people-card header,.people-card footer,.people-editor header,.people-editor footer{display:flex;align-items:center;justify-content:space-between;gap:14px}.people-heading small{font-size:var(--fs-xs);letter-spacing:.15em;color:#3b6cc8}.people-heading h3{font-size:24px;margin:6px 0}.people-heading p,.people-toolbar p,.people-hint,.people-window p{font-size:12px;line-height:1.8;color:#68788d}.people-count{background:#edf3ff;color:#315dba;border-radius:20px;padding:7px 12px;white-space:nowrap}.people-flow{display:flex;flex-wrap:wrap;gap:10px;background:#f4f7fc;border:1px solid #e8eef7;border-radius:12px;padding:14px;margin:18px 0 10px;font-size:12px;color:#496079}.people-flow span+span:before{content:'→';margin-right:10px;color:#9aacbf}.people-toolbar{margin:26px 0 12px}.people-toolbar h4{margin:0}.people-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}.people-card{border:1px solid #e3eaf4;border-radius:14px;background:#fff;overflow:hidden;min-width:0}.people-card header{justify-content:flex-start;padding:18px 18px 8px}.people-avatar{height:38px;width:38px;background:#edf3ff;color:#3265c7;border-radius:12px;display:grid;place-items:center;flex-shrink:0;font-weight:700}.people-card h4{font-size:15px;overflow-wrap:anywhere;margin:0 0 4px}.people-card small{color:#8190a3;font-size:11px}.people-card dl{margin:8px 18px 16px}.people-card dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:12px}.people-card dt{color:#75839a;flex-shrink:0}.people-card dd{margin:0;text-align:right;overflow-wrap:anywhere;color:#263b55}.people-card footer{justify-content:flex-end;border-top:1px solid #f0f3f8;padding:8px 12px;background:#fbfcfe}.people-card .ghost-btn{font-size:12px;padding:6px 10px}.people-muted{color:#9ba6b5}.people-warning{color:#b36b17;font-size:11px}.people-danger{color:#ad5561!important}.people-tags{display:flex;flex-wrap:wrap;gap:6px;min-height:66px;padding:8px 18px 14px}.people-tags span{background:#f2f5fa;padding:5px 8px;border-radius:5px;color:#5d6c83;font-size:11px;align-self:start}.people-empty{padding:24px;color:#8b98aa;border:1px dashed #d6e0ee;border-radius:12px;font-size:13px}.people-window{margin-top:26px;background:#f7f9fc;padding:18px;border-radius:12px}.people-window h4{margin:0}.people-window fieldset{border:0;padding:0;display:flex;gap:12px;align-items:end;flex-wrap:wrap}.people-window label{display:grid;gap:8px;font-size:12px}.people-editor{width:min(650px,92vw);max-height:85vh;overflow:auto;border:1px solid #e2e8f0;border-radius:18px;padding:24px;box-shadow:0 24px 90px #233b6333}.people-editor::backdrop{background:#162c4855;backdrop-filter:blur(3px)}.people-editor header{margin-bottom:18px}.people-editor footer{justify-content:flex-end;margin-top:20px;border-top:1px solid #edf1f7;padding-top:16px}.people-editor [data-editor-status],.people-status{font-size:13px;color:#315fa8;min-height:20px}.people-editor .permission-checks{max-height:38vh;overflow:auto;overscroll-behavior:contain}.people-editor input{min-width:0}.people-editor [data-editor-fields]>label{display:grid;gap:8px;margin-bottom:12px}
+@media(min-width:1000px){.push-grid{align-items:start!important}.push-grid>aside{position:sticky;top:18px;display:flex;flex-direction:column;max-height:calc(100dvh - 40px);min-height:0}.push-grid>aside .panel-head{flex:none}.push-grid #cardPreview{position:static;flex:1 1 auto;overflow:auto;max-height:calc(100dvh - 115px);overscroll-behavior-y:contain;scrollbar-gutter:stable;min-height:0}}
+#cardPreview{overscroll-behavior:contain;scroll-behavior:auto}#cardPreview .wf-card-preview{margin:0;border-radius:16px;overflow:hidden;border:1px solid #e1e8f4;box-shadow:0 6px 24px #233f7010}#cardPreview .wf-card-cover{padding:22px;background:linear-gradient(125deg,#224b97,#4679ca);color:white}#cardPreview .wf-card-cover h3{font-size:22px;line-height:1.4;margin:10px 0}#cardPreview .wf-card-content{padding:16px}.compact-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.compact-metrics .wf-preview-item{padding:12px;border:1px solid #e6edf6;border-radius:10px;margin:0}.compact-metrics h4{font-size:12px;line-height:1.6;margin:5px 0;min-height:38px}.compact-metrics .wf-preview-value{font-size:24px;margin:6px 0}.compact-metrics p{font-size:11px;color:#7c8ba0;margin:0}.summary-stats{display:flex;gap:8px;padding:12px;background:#f1f5fc;border-radius:10px;color:#496383;font-size:12px;margin-bottom:14px}.summary-metric{border:1px solid #e6ecf4;border-radius:12px;margin:10px 0;overflow:hidden}.summary-metric>summary{cursor:pointer;padding:13px;list-style:none;display:flex;align-items:center;gap:8px;font-size:12px}.summary-metric>summary:after{content:'展开 ＋';color:#3c68b9;font-size:11px;margin-left:auto;white-space:nowrap}.summary-metric[open]>summary:after{content:'收起 −'}.summary-metric>summary b{min-width:0;overflow-wrap:anywhere}.summary-metric>div{padding:0 13px 13px}.summary-metric .wf-preview-item{border:0;margin:0;padding:10px 0}.ranking-columns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ranking-columns .ranking-object{display:flex;flex-direction:column;align-items:flex-start;padding:8px;background:#f7f9fc;border-radius:8px;font-size:11px}.ranking-columns h5{margin:6px 0}.deadline-pill{background:#fff8e8;border:1px solid #f3e4bc;padding:10px;border-radius:9px;color:#927034;font-size:12px}.summary-form label{display:grid;gap:6px;margin:8px 0;font-size:12px}.summary-form textarea,.summary-form input{width:100%;padding:9px;border:1px solid #dbe4f1;border-radius:7px;font:inherit;resize:vertical}.summary-form .wf-preview-buttons span{display:block}.summary-top-item{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #edf2f8;font-size:12px}.summary-top-item strong{color:#3e795f;white-space:nowrap}.summary-form .wf-preview-input{background:#f7f9fc}
+@media(max-width:999px){.push-grid>aside{max-width:100%;position:static}#cardPreview{max-height:70dvh;overflow:auto}.people-flow{display:grid;grid-template-columns:1fr 1fr}.people-flow span+span:before{display:none}}@media(max-width:430px){.ranking-columns{grid-template-columns:1fr}.people-editor .admin-form-grid{grid-template-columns:1fr}.people-card dl div{display:grid;gap:4px}.people-card dd{text-align:left}}
+
+/* Keep cover text legible over the blue surface, overriding legacy card colors. */
+#cardPreview .wf-card-cover h3{color:#fff}#cardPreview .wf-card-cover small,#cardPreview .wf-card-cover span{color:#e0ebff}
+.matched-recipient-list button{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0 2px}.matched-recipient-list .excluded{opacity:.65;text-decoration:line-through}
+
+/* v3.5.53（步骤 11）：负责人「可搜索 + 多选 + 默认收起」下拉组件（手动推送与自动推送共用）。 */
+.owner-select{position:relative;display:block;max-width:520px}
+.owner-select-trigger{display:flex;align-items:center;gap:8px;width:100%;min-height:34px;padding:4px 8px;border:1px solid var(--line,#d7dbe3);border-radius:6px;background:#fff;cursor:pointer;text-align:left;font:inherit}
+.owner-select-trigger:hover{border-color:#5b8def}
+.owner-tags{display:flex;flex-wrap:wrap;gap:4px;flex:1;min-width:0}
+.owner-placeholder{color:#8a93a3;font-size:12px}
+.owner-tag{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:10px;background:#eef2fb;color:#2f4b8f;font-size:12px;line-height:18px}
+.owner-tag-x{border:0;background:transparent;color:#2f4b8f;cursor:pointer;font:inherit;line-height:1;padding:0 2px}
+.owner-caret{color:#8a93a3;font-size:12px}
+/* 步骤 14.5（需求 13）：负责人下拉必须是**浮层**。原来它留在文档流里（只有 margin-top），
+   一展开就把下面的内容整体顶下去，用户看到的是「打开下拉页面就跳一下」。
+   现在绝对定位脱离文档流 + z-index 抬到内容之上，父容器 .owner-select 已是 position:relative。 */
+.owner-select-panel{position:absolute;left:0;right:0;top:100%;z-index:40;margin-top:4px;padding:8px;border:1px solid var(--line,#d7dbe3);border-radius:6px;background:#fff;box-shadow:0 8px 24px rgba(15,35,95,.16)}
+.owner-select-head{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.owner-select-head .control{flex:1}
+.owner-select-list{max-height:240px;overflow:auto;display:grid;gap:2px}
+/* 步骤 14.5（需求 14）：复选框与文字必须同一行、垂直居中（原来是 flex-start，多行文案会错位）。 */
+.owner-option{display:flex;gap:6px;align-items:center;font-size:13px;line-height:1.5;padding:2px 0;cursor:pointer}
+/* 长文案省略号，悬停由 title 显示完整内容（见 owner-multiselect.js）。 */
+.owner-option>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.owner-empty{color:#8a93a3;font-size:12px}
+.owner-select-note{display:block;margin-top:6px;color:#8a93a3;font-size:11px;line-height:16px}
+.permission-checks [data-auto-owner-values]{display:none}
+
+/* v3.5.55（步骤 13 · 用户反馈）：排名通报卡的群聊多选（与手填 ERP 可同时使用）。
+   每个群是一张独立的选项卡：勾选框 + 群名（主）+ 群号（次）+ 核验标签，不再是「名称 / 号码 · 已核验」一句话。 */
+.ranking-group-select{display:grid;gap:6px;margin:6px 0 2px;}
+.ranking-group-select[hidden]{display:none!important}
+#pushGroupLabel .ranking-group-select{grid-column:1/-1;width:100%;margin-top:2px}
+.ranking-group-select details{position:relative;border:1px solid var(--line,#e5e6eb);border-radius:8px;background:#fff;overflow:visible}
+.ranking-group-select summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;padding:7px 10px;cursor:pointer;color:#26374d;font-weight:600;list-style:none}
+.ranking-group-select summary::-webkit-details-marker{display:none}.ranking-group-select summary:after{content:'展开选择';font-size:12px;color:#4b6fa9;font-weight:400}.ranking-group-select details[open] summary:after{content:'收起'}
+.ranking-group-select .permission-checks{position:absolute;left:0;top:calc(100% + 6px);z-index:80;width:min(520px,calc(100vw - 64px));display:grid;grid-template-columns:1fr;gap:4px;max-height:320px;overflow:auto;padding:8px;border:1px solid var(--line,#e5e6eb);border-radius:10px;background:#fff;box-shadow:0 18px 44px rgba(12,43,76,.2);}
+.ranking-group-select .permission-checks label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"box name badge" "box number badge";align-items:center;gap:1px 8px;margin:0;padding:6px 8px;border:1px solid transparent;border-radius:7px;background:#fff;font-weight:400;cursor:pointer;}
+.ranking-group-select .permission-checks label:has(input:checked){border-color:#3b6cc8;background:#f4f8ff;}
+.ranking-group-select input[type=checkbox]{grid-area:box;margin:0;flex-shrink:0;}
+.ranking-group-select .ranking-group-name{grid-area:name;color:#26374d;font-weight:600;line-height:20px;overflow-wrap:anywhere;}
+.ranking-group-select .ranking-group-number{grid-area:number;color:#86909c;font-size:12px;line-height:16px;letter-spacing:.02em;}
+.ranking-group-select .ranking-group-badge{grid-area:badge;color:#1d7a4d;background:#e8f6ee;border-radius:999px;padding:2px 8px;font-size:12px;line-height:16px;white-space:nowrap;}
+.ranking-group-select .ranking-group-badge.pending{color:#8a6a1f;background:#fdf3e0;}
+.ranking-group-select small{display:block;color:var(--muted,#86909c);line-height:18px;}
+.auto-select{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:13px;color:#516071}.auto-select input{margin:0}.wf-delivery-stats{grid-column:1/-1;width:100%;display:grid;gap:10px}.wf-delivery-stats>h3{margin:0}.wf-delivery-group{border:1px solid #dce5ef;border-radius:10px;background:#fff;padding:10px 12px}.wf-delivery-group summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}.wf-delivery-group summary span{font-size:12px;color:#52657a}.wf-delivery-people{display:grid;gap:6px;margin-top:10px}.wf-delivery-people>div{display:flex;justify-content:space-between;gap:12px;padding:8px;background:#f6f9fc;border-radius:8px}.wf-delivery-people span{font-size:12px;color:#52657a}
+@media(max-width:700px){.push-group-toolbar{grid-template-columns:1fr}.push-group-toolbar .ghost-btn{width:100%}}
+
+/* v3.5.81（执行手册 §八）：负责人选择改为**居中宽弹窗**多选器。
+   表单里只留紧凑入口（已选人数 + 已选标签 + 「选择负责人」）；弹窗 position:fixed 且挂到 body，
+   不撑高、不推动自动推送 Tab 页面；列表内部滚动；底部固定「取消 / 确认选择」。 */
+.owner-select-cta{font-size:12px;color:#245bd7;white-space:nowrap}
+.owner-count{font-size:12px;color:#52657c;white-space:nowrap}
+.owner-modal-mask{position:fixed;inset:0;z-index:80;background:rgba(15,28,48,.38)}
+.owner-modal-mask[hidden]{display:none}
+.owner-select-panel.owner-modal{position:fixed;left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(760px,calc(100vw - 32px));max-height:75vh;margin:0;padding:16px;z-index:81;display:flex;flex-direction:column;gap:10px;border-radius:12px;overflow:hidden}
+.owner-select-panel.owner-modal:not([open]){display:none}
+.owner-select-panel.owner-modal{margin:0;border:1px solid #d9e2ef}
+.owner-select-panel.owner-modal::backdrop{background:rgba(15,28,48,.38)}
+.owner-modal-head{display:grid;gap:8px}
+.owner-modal-head h3{margin:0;font-size:15px;color:#1f3350}
+.owner-modal-desc{margin:0;font-size:12px;color:#7a8ba3;line-height:1.6}
+.owner-modal-selected{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;padding:6px 8px;border-radius:8px;background:#f6f9ff}
+.owner-modal-count{font-size:12px;color:#52657c;white-space:nowrap}
+.owner-modal-count b{color:#245bd7}
+.owner-modal .owner-select-list{max-height:none;flex:1;min-height:0;overflow:auto}
+.owner-modal-foot{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #e3e9f2;padding-top:10px}
+.owner-modal-foot .owner-select-note{margin:0;flex:1;min-width:180px}
+.owner-modal-actions{display:flex;gap:8px}
+.owner-option:hover{background:#f6f9ff;border-radius:6px}
+body.owner-modal-open{overflow:hidden}
+@media(max-width:640px){.owner-select-panel.owner-modal{max-height:82vh;padding:12px}}

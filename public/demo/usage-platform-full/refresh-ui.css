@@ -1,0 +1,29 @@
+.refresh-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 0}.refresh-note{font-size:12px;color:#68788c;line-height:1.7}.refresh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}.refresh-tile{background:#fff;border:1px solid #e4eaf2;border-radius:16px;padding:20px;min-width:0}.refresh-tile header,.refresh-tile footer{display:flex;align-items:center;justify-content:space-between;gap:12px}.refresh-tile h3{font-size:16px;margin:0 0 6px;overflow-wrap:anywhere}.refresh-tile small{color:#738198}.refresh-tile p{font-size:13px;line-height:1.7}.refresh-tile footer{border-top:1px solid #edf0f6;margin-top:16px;padding-top:12px}.refresh-dialog{padding:24px;border:1px solid #e1e8f4;border-radius:20px;width:min(740px,calc(100vw - 32px));max-height:86dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 70px #1d355b2b}.refresh-dialog::backdrop{background:#16283d66}.refresh-dialog header,.refresh-dialog footer{display:flex;align-items:center;justify-content:space-between;gap:12px}.refresh-dialog header{margin-bottom:18px}.refresh-dialog footer{margin-top:20px;justify-content:flex-end}.refresh-dialog h3{margin:0}.refresh-dialog .control{width:100%;box-sizing:border-box}.refresh-dialog [role=status]{color:#b5443f}.refresh-settings{padding:22px;margin:16px 0}.refresh-settings p{font-size:13px;line-height:1.8;color:#65768d}.people-heading{margin-bottom:12px!important}.people-heading p{display:none}.people-toolbar{margin:14px 0!important}.people-card{padding:16px!important}.people-card dl{margin:10px 0!important}.people-card dl>div{padding:5px 0!important}.people-product .people-tags{margin:10px 0}.people-help-button{font-size:12px;white-space:nowrap}.people-count{display:flex;gap:10px;align-items:center}.refresh-settings label{display:flex;flex-direction:column;gap:8px}.refresh-toolbar .seg{overflow-x:auto;max-width:100%}#accessRefreshBody pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:640px){.refresh-toolbar{align-items:stretch;flex-direction:column}.refresh-grid{grid-template-columns:minmax(0,1fr)}.refresh-dialog{padding:18px}.refresh-dialog .admin-form-grid{grid-template-columns:minmax(0,1fr)}.refresh-tile header{align-items:flex-start}}
+
+.people-region-recipients{grid-column:1/-1;border:1px solid #dbe8f7;border-radius:10px;padding:12px 14px;background:#f5f9ff;text-align:left}.people-region-recipients[hidden]{display:none}.people-region-recipients p{font-size:13px;line-height:1.65;overflow-wrap:anywhere;margin:6px 0}.people-workbench [data-choice-label][hidden]{display:none}.people-workbench .permission-checks{max-height:260px;overflow:auto}.people-workbench details{font-size:12px}.people-workbench .people-toolbar p{max-width:700px;font-size:12px;line-height:1.6}
+.application-permission-group{grid-column:1/-1;border:1px solid #dfe7f2;border-radius:12px;padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.application-permission-group legend{padding:0 6px;font-weight:700;color:#354b68}.application-permission-group label{display:flex;gap:8px;align-items:flex-start;padding:9px;border-radius:8px;background:#f7f9fc;font-size:13px;line-height:1.5}.application-permission-note{grid-column:1/-1;color:#68788c;font-size:12px;line-height:1.7}@media(max-width:700px){.application-permission-group{grid-template-columns:1fr}}
+.issue-images{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.issue-images img{width:112px;height:80px;object-fit:cover;border:1px solid #e5e7eb;border-radius:8px}.issue-images span{font-size:12px;color:#8a919b}.role-form fieldset{border:1px solid #e5e7eb;border-radius:8px;padding:12px}.role-form .permission-checks>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.role-form .permission-checks label{display:flex;align-items:flex-start;gap:8px;border:1px solid #e5e7eb;border-radius:9px;padding:10px;background:#fff}@media(max-width:1024px){.role-form .permission-checks>div{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.role-form .permission-checks>div{grid-template-columns:1fr}}
+
+/* v90 步骤4：权限管理页面铺满可用宽度。
+   原来改造后仍留了两处收缩：专属设置卡 max-width:860px、子 Tab 只占内容宽度、卡片操作区不换行；
+   窄屏时编辑/删除按钮会挤在一起。这里只调布局，不动任何权限判定与接口。 */
+#view-access,#view-access #accessRefresh{width:100%;max-width:none}
+#view-access .refresh-toolbar{flex-wrap:wrap;align-items:center;gap:12px}
+#view-access .refresh-toolbar>.seg{flex:1 1 340px;min-width:0;max-width:none;overflow-x:auto}
+#view-access .refresh-toolbar>.seg button{flex:1 1 auto;text-align:center;white-space:nowrap}
+#view-access .refresh-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#view-access .refresh-tile{display:flex;flex-direction:column;gap:10px}
+#view-access .refresh-tile header{flex-wrap:wrap;align-items:flex-start}
+#view-access .refresh-tile footer{margin-top:auto;flex-wrap:wrap;align-items:center;gap:8px}
+#view-access .refresh-tile footer .ghost-btn,#view-access .refresh-tile footer .primary-btn{padding:5px 10px;font-size:12px;line-height:1.25;border-radius:7px;white-space:nowrap}
+#view-access .refresh-settings{max-width:none;width:100%}
+#view-access .audit-entry,#view-access .refresh-dialog form{width:100%}
+#view-access .refresh-dialog{width:min(880px,calc(100vw - 32px))}
+#view-access .admin-form-grid{padding:0}
+@media(max-width:700px){
+ #view-access .refresh-toolbar{flex-direction:column;align-items:stretch}
+ #view-access .refresh-toolbar>.seg{flex:1 1 auto;width:100%}
+ #view-access .refresh-grid{grid-template-columns:minmax(0,1fr)}
+ #view-access .refresh-tile footer{justify-content:flex-start}
+ #view-access .refresh-tile footer small{width:100%}
+}

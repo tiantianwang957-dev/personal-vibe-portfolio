@@ -1,0 +1,40 @@
+#openUserManual { display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; }
+#openUserManual svg { flex: 0 0 auto; }
+#openUserManual:hover { border-color: var(--blue); color: var(--navy2); background: #f4f8fc; }
+#userManualDialog {
+  width: min(1440px, calc(100vw - 48px)); max-width: none;
+  height: min(960px, calc(100vh - 48px)); height: min(960px, calc(100dvh - 48px));
+  max-height: none; margin: auto; padding: 0; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 16px; color: var(--ink);
+  background: #fff; box-shadow: 0 24px 90px rgba(9, 35, 63, .25);
+}
+#userManualDialog[open] { display: flex; flex-direction: column; }
+#userManualDialog::backdrop { background: rgba(7, 28, 50, .48); }
+.user-manual-bar { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--line); background: #fff; }
+.user-manual-title { min-width: 0; }
+#userManualTitle { margin: 0; font-size: 16px; }
+#userManualDescription { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+.user-manual-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.user-manual-actions a { text-decoration: none; }
+.user-manual-body { position: relative; flex: 1; min-height: 0; background: #f4f7fb; }
+#userManualFrame { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+#userManualLoading { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; text-align: center; padding: 24px; background: #f4f7fb; color: var(--muted); }
+#userManualLoading[hidden], #userManualRetry[hidden] { display: none; }
+#userManualRetry { cursor: pointer; }
+#userManualDialog :is(button, a):focus-visible, #openUserManual:focus-visible { outline: 3px solid #79acd4; outline-offset: 3px; }
+html.user-manual-open, html.user-manual-open body { overflow: hidden; }
+@media (max-width: 1050px) {
+  .topbar { height: auto; min-height: 76px; flex-wrap: wrap; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+  .topbar .controls { flex-direction: row; flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  #userManualDialog { width: 100vw; height: 100vh; height: 100dvh; border: 0; border-radius: 0; }
+  .user-manual-bar { padding: 12px; gap: 8px; }
+  #userManualDescription { display: none; }
+  .user-manual-actions { gap: 6px; }
+  .user-manual-actions .ghost-btn { padding: 8px; font-size: 12px; }
+  .topbar .controls { width: 100%; }
+}
+@media print {
+  #openUserManual { display: none; }
+}

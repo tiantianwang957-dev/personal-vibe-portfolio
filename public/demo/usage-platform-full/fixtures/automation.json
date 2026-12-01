@@ -1,0 +1,70 @@
+{
+  "revision": 0,
+  "data": {
+    "groups": [],
+    "schedules": [],
+    "audit": []
+  },
+  "cardTypes": [
+    {
+      "id": "bulletin",
+      "name": "数据通报卡",
+      "trigger": "定时",
+      "destination": "个人 / 群聊"
+    },
+    {
+      "id": "ranking_bulletin",
+      "name": "排名通报卡",
+      "trigger": "定时",
+      "destination": "个人 / 群聊，单表分页通报"
+    },
+    {
+      "id": "feedback",
+      "name": "私聊整改反馈卡",
+      "trigger": "定时",
+      "destination": "仅个人，独立提交"
+    },
+    {
+      "id": "product_feedback",
+      "name": "产品指标整改卡",
+      "trigger": "定时",
+      "destination": "仅产品本人，指标切换填写"
+    },
+    {
+      "id": "business_feedback",
+      "name": "业务指标整改卡",
+      "trigger": "定时",
+      "destination": "仅业务指标负责人本人，指标切换填写"
+    },
+    {
+      "id": "rectify_followup",
+      "name": "整改跟进自动通晒",
+      "trigger": "定时",
+      "destination": "按人员配置实时解析（战区 / 指标负责人 / C3·C2），不接受手填"
+    },
+    {
+      "id": "daily_usage_rectify_broadcast",
+      "name": "每日使用与整改通晒",
+      "trigger": "定时",
+      "destination": "个人 / 群聊，每天定时、按角色分页；仅管理员可用"
+    },
+    {
+      "id": "approved_result",
+      "name": "审核结果卡",
+      "trigger": "对应管理员审核通过",
+      "destination": "已配置C3 / C2"
+    }
+  ],
+  "readiness": {
+    "schedulerConfigured": true,
+    "groupReady": false,
+    "groupSendEnabled": false,
+    "reason": "在群管理填写群号并核验添加，成功后成为授权目标；实际发送仍需群总开关、推送权限与发送前复核。自动安排必须另行确认启用。",
+    "schedulerReady": true,
+    "schedulerState": "running",
+    "schedulerMessage": "应用内自动调度运行中；会按北京时间检查并发送已启用安排。",
+    "lastTickAt": "2026-12-01T10:25:26.748Z",
+    "lastProbeAt": null
+  },
+  "canRunNow": true
+}

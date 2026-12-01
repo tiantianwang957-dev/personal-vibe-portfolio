@@ -1,0 +1,2074 @@
+{
+  "actor": "demo.owner",
+  "admin": true,
+  "scopeRole": "owner",
+  "scopeNotice": "你有权查看全部正式记录",
+  "canViewAll": true,
+  "canGovern": true,
+  "reviewRejectReasons": [
+    {
+      "value": "reason_unclear",
+      "label": "原因不具体"
+    },
+    {
+      "value": "plan_unclear",
+      "label": "整改措施不明确"
+    },
+    {
+      "value": "owner_missing",
+      "label": "缺少责任人"
+    },
+    {
+      "value": "deadline_missing",
+      "label": "缺少完成时间"
+    },
+    {
+      "value": "data_definition",
+      "label": "数据口径有误"
+    },
+    {
+      "value": "other",
+      "label": "其他"
+    }
+  ],
+  "stats": [
+    {
+      "key": "pending_submission",
+      "label": "待提交",
+      "value": 5,
+      "recipientCount": 4,
+      "metricCount": 10,
+      "overdueTaskCount": 0,
+      "latestAt": "2026-11-30T03:00:00.000Z"
+    },
+    {
+      "key": "review",
+      "label": "待审核",
+      "value": 1,
+      "recipientCount": 1,
+      "metricCount": 5,
+      "overdueTaskCount": 0,
+      "latestAt": "2026-11-30T03:00:00.000Z"
+    },
+    {
+      "key": "returned",
+      "label": "已退回",
+      "value": 2,
+      "recipientCount": 2,
+      "metricCount": 6,
+      "overdueTaskCount": 0,
+      "latestAt": "2026-11-30T04:00:00.000Z"
+    },
+    {
+      "key": "approved",
+      "label": "审核通过",
+      "value": 0,
+      "recipientCount": 0,
+      "metricCount": 0,
+      "overdueTaskCount": 0,
+      "latestAt": ""
+    },
+    {
+      "key": "submitted",
+      "label": "已提交，无需审核",
+      "value": 0,
+      "recipientCount": 0,
+      "metricCount": 0,
+      "overdueTaskCount": 0,
+      "latestAt": ""
+    },
+    {
+      "key": "disputed",
+      "label": "异议处理中",
+      "value": 0,
+      "recipientCount": 0,
+      "metricCount": 0,
+      "overdueTaskCount": 0,
+      "latestAt": ""
+    }
+  ],
+  "tabs": [
+    "all",
+    "mine",
+    "review",
+    "dispute",
+    "hidden"
+  ],
+  "counts": {
+    "review": 12,
+    "approved": 10,
+    "fill": 11,
+    "returned": 5
+  },
+  "rangeCounts": {
+    "review": 12,
+    "approved": 10,
+    "fill": 11,
+    "returned": 5
+  },
+  "taskRangeCounts": {
+    "review": 1,
+    "pending_submission": 5,
+    "returned": 2
+  },
+  "total": 8,
+  "offset": 0,
+  "limit": 50,
+  "roles": [],
+  "cardTypes": [],
+  "levels": [],
+  "metricIds": [],
+  "states": [],
+  "recipients": [],
+  "recipientOptions": [
+    "demo.business",
+    "demo.multi",
+    "demo.product",
+    "demo.region"
+  ],
+  "cardTypeOptions": [
+    {
+      "value": "all",
+      "label": "全部卡片类型"
+    },
+    {
+      "value": "bulletin",
+      "label": "数据通报卡"
+    },
+    {
+      "value": "ranking_bulletin",
+      "label": "排名通报卡"
+    },
+    {
+      "value": "feedback",
+      "label": "私聊整改反馈卡"
+    },
+    {
+      "value": "product_feedback",
+      "label": "产品指标整改卡"
+    },
+    {
+      "value": "business_feedback",
+      "label": "业务指标整改卡"
+    }
+  ],
+  "batches": [
+    {
+      "id": "57f7a79e-787d-4d69-b5c8-f4ae7e01e316",
+      "revision": 1,
+      "data": {
+        "schema": 3,
+        "cardType": "business_feedback",
+        "routingVersion": 6,
+        "objectLevel": "region",
+        "objectId": "region-13",
+        "objectName": "海棠战区 08",
+        "recipient": "demo.multi",
+        "period": "2026-10-12 至 2026-10-18 · 周度",
+        "periodType": "week",
+        "periodKey": "2026-10-12_2026-10-18",
+        "reviewRequired": true,
+        "delivery": "sent",
+        "cardMsgId": "offline-57f7a79e-787d-4d69-b5c8-f4ae7e01e316",
+        "createdAt": "2026-11-23T01:00:00.000Z",
+        "items": [
+          {
+            "id": "m0",
+            "metricId": "coupon",
+            "name": "门店券使用率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.42,
+            "state": "review",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 23,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.multi"
+            },
+            "product": "demo.product",
+            "requester": "demo.multi",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "57f7a79e-787d-4d69-b5c8-f4ae7e01e316",
+            "time": {
+              "firstDeliveredAt": "2026-11-23T01:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "",
+              "displayTimeType": "fill",
+              "displayTime": "2026-11-29T08:00:00.000Z"
+            }
+          },
+          {
+            "id": "m1",
+            "metricId": "inspection",
+            "name": "应查尽查率（项目）",
+            "system": "门店产品",
+            "unit": "%",
+            "value": 0.445,
+            "state": "approved",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 24,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.multi"
+            },
+            "review": {
+              "action": "approve",
+              "comment": "审核通过",
+              "at": "2026-11-30T03:00:00.000Z",
+              "by": "demo.reviewer"
+            },
+            "product": "demo.product",
+            "requester": "demo.multi",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "57f7a79e-787d-4d69-b5c8-f4ae7e01e316",
+            "time": {
+              "firstDeliveredAt": "2026-11-23T01:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "2026-11-30T03:00:00.000Z",
+              "displayTimeType": "review",
+              "displayTime": "2026-11-30T03:00:00.000Z"
+            }
+          },
+          {
+            "id": "m2",
+            "metricId": "abnormal",
+            "name": "查车异常率",
+            "system": "门店产品",
+            "unit": "%",
+            "value": 0.47,
+            "state": "review",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 25,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.multi"
+            },
+            "product": "demo.product",
+            "requester": "demo.multi",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "57f7a79e-787d-4d69-b5c8-f4ae7e01e316",
+            "time": {
+              "firstDeliveredAt": "2026-11-23T01:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "",
+              "displayTimeType": "fill",
+              "displayTime": "2026-11-29T08:00:00.000Z"
+            }
+          },
+          {
+            "id": "m3",
+            "metricId": "conversion",
+            "name": "异常转化率（含车均转化数）",
+            "system": "门店产品",
+            "unit": "%",
+            "value": 0.495,
+            "state": "approved",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 23,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.multi"
+            },
+            "review": {
+              "action": "approve",
+              "comment": "审核通过",
+              "at": "2026-11-30T03:00:00.000Z",
+              "by": "demo.reviewer"
+            },
+            "product": "demo.product",
+            "requester": "demo.multi",
+            "reviewer": "",
+            "reviewers": [],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "57f7a79e-787d-4d69-b5c8-f4ae7e01e316",
+            "time": {
+              "firstDeliveredAt": "2026-11-23T01:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "2026-11-30T03:00:00.000Z",
+              "displayTimeType": "review",
+              "displayTime": "2026-11-30T03:00:00.000Z"
+            }
+          },
+          {
+            "id": "m4",
+            "metricId": "fitQuote",
+            "name": "适配报价使用率（轮胎+非轮胎）",
+            "system": "门店产品",
+            "unit": "%",
+            "value": 0.52,
+            "state": "review",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 24,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.multi"
+            },
+            "product": "demo.product",
+            "requester": "demo.multi",
+            "reviewer": "",
+            "reviewers": [],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "57f7a79e-787d-4d69-b5c8-f4ae7e01e316",
+            "time": {
+              "firstDeliveredAt": "2026-11-23T01:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "",
+              "displayTimeType": "fill",
+              "displayTime": "2026-11-29T08:00:00.000Z"
+            }
+          }
+        ],
+        "reviewers": [
+          "demo.reviewer"
+        ],
+        "reviewer": "demo.reviewer",
+        "partIndex": 0,
+        "partTotal": 1,
+        "recipientRoles": [
+          "product_owner",
+          "business_owner"
+        ]
+      },
+      "_originalItemCount": 5,
+      "batchIds": [
+        "57f7a79e-787d-4d69-b5c8-f4ae7e01e316"
+      ],
+      "summary": "5项负责指标 · 0项需整改 · 0项待审核 · 0项通过",
+      "progress": {
+        "total": 5,
+        "finished": 2,
+        "completed": false,
+        "waitingRecipient": 0,
+        "review": 3,
+        "disputed": 0,
+        "counts": {
+          "review": 3,
+          "approved": 2
+        },
+        "summary": "5项负责指标 · 0项需整改 · 0项待审核 · 0项通过"
+      },
+      "firstDeliveredAt": "2026-11-23T01:00:00.000Z",
+      "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+      "latestReviewedAt": "2026-11-30T03:00:00.000Z",
+      "displayTimeType": "push",
+      "displayTime": "2026-11-23T01:00:00.000Z"
+    },
+    {
+      "id": "7fef1fa0-ef80-4d7a-a7ef-6c44612d24a7",
+      "revision": 1,
+      "data": {
+        "schema": 3,
+        "cardType": "product_feedback",
+        "routingVersion": 6,
+        "objectLevel": "region",
+        "objectId": "region-12",
+        "objectName": "临川战区 07",
+        "recipient": "demo.multi",
+        "period": "2026-10-12 至 2026-10-18 · 周度",
+        "periodType": "week",
+        "periodKey": "2026-10-12_2026-10-18",
+        "reviewRequired": true,
+        "delivery": "sent",
+        "cardMsgId": "offline-7fef1fa0-ef80-4d7a-a7ef-6c44612d24a7",
+        "createdAt": "2026-11-24T07:00:00.000Z",
+        "items": [
+          {
+            "id": "m0",
+            "metricId": "coupon",
+            "name": "门店券使用率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.42,
+            "state": "fill",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 23,
+              "total": 25
+            },
+            "version": 1,
+            "product": "demo.multi",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "7fef1fa0-ef80-4d7a-a7ef-6c44612d24a7",
+            "time": {
+              "firstDeliveredAt": "2026-11-24T07:00:00.000Z",
+              "latestSubmittedAt": "",
+              "latestReviewedAt": "",
+              "displayTimeType": "push",
+              "displayTime": "2026-11-24T07:00:00.000Z"
+            }
+          },
+          {
+            "id": "m1",
+            "metricId": "inspection",
+            "name": "应查尽查率（项目）",
+            "system": "门店产品",
+            "unit": "%",
+            "value": 0.445,
+            "state": "approved",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 24,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.multi"
+            },
+            "review": {
+              "action": "approve",
+              "comment": "审核通过",
+              "at": "2026-11-30T03:00:00.000Z",
+              "by": "demo.reviewer"
+            },
+            "product": "demo.multi",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "7fef1fa0-ef80-4d7a-a7ef-6c44612d24a7",
+            "time": {
+              "firstDeliveredAt": "2026-11-24T07:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "2026-11-30T03:00:00.000Z",
+              "displayTimeType": "review",
+              "displayTime": "2026-11-30T03:00:00.000Z"
+            }
+          },
+          {
+            "id": "m2",
+            "metricId": "abnormal",
+            "name": "查车异常率",
+            "system": "门店产品",
+            "unit": "%",
+            "value": 0.47,
+            "state": "fill",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 25,
+              "total": 25
+            },
+            "version": 1,
+            "product": "demo.multi",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "7fef1fa0-ef80-4d7a-a7ef-6c44612d24a7",
+            "time": {
+              "firstDeliveredAt": "2026-11-24T07:00:00.000Z",
+              "latestSubmittedAt": "",
+              "latestReviewedAt": "",
+              "displayTimeType": "push",
+              "displayTime": "2026-11-24T07:00:00.000Z"
+            }
+          },
+          {
+            "id": "m3",
+            "metricId": "conversion",
+            "name": "异常转化率（含车均转化数）",
+            "system": "门店产品",
+            "unit": "%",
+            "value": 0.495,
+            "state": "approved",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 23,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.multi"
+            },
+            "review": {
+              "action": "approve",
+              "comment": "审核通过",
+              "at": "2026-11-30T03:00:00.000Z",
+              "by": "demo.reviewer"
+            },
+            "product": "demo.multi",
+            "requester": "demo.business",
+            "reviewer": "",
+            "reviewers": [],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "7fef1fa0-ef80-4d7a-a7ef-6c44612d24a7",
+            "time": {
+              "firstDeliveredAt": "2026-11-24T07:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "2026-11-30T03:00:00.000Z",
+              "displayTimeType": "review",
+              "displayTime": "2026-11-30T03:00:00.000Z"
+            }
+          }
+        ],
+        "reviewers": [
+          "demo.reviewer"
+        ],
+        "reviewer": "demo.reviewer",
+        "partIndex": 0,
+        "partTotal": 1,
+        "recipientRoles": [
+          "product_owner",
+          "business_owner"
+        ]
+      },
+      "_originalItemCount": 4,
+      "batchIds": [
+        "7fef1fa0-ef80-4d7a-a7ef-6c44612d24a7"
+      ],
+      "summary": "4项负责指标 · 0项需整改 · 0项待审核 · 0项通过",
+      "progress": {
+        "total": 4,
+        "finished": 2,
+        "completed": false,
+        "waitingRecipient": 2,
+        "review": 0,
+        "disputed": 0,
+        "counts": {
+          "fill": 2,
+          "approved": 2
+        },
+        "summary": "4项负责指标 · 0项需整改 · 0项待审核 · 0项通过"
+      },
+      "firstDeliveredAt": "2026-11-24T07:00:00.000Z",
+      "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+      "latestReviewedAt": "2026-11-30T03:00:00.000Z",
+      "displayTimeType": "push",
+      "displayTime": "2026-11-24T07:00:00.000Z"
+    },
+    {
+      "id": "d993a0f5-0aa6-4aba-96f5-51dfe5aead8a",
+      "revision": 1,
+      "data": {
+        "schema": 3,
+        "cardType": "business_feedback",
+        "routingVersion": 6,
+        "objectLevel": "region",
+        "objectId": "region-11",
+        "objectName": "青岚战区 06",
+        "recipient": "demo.business",
+        "period": "2026-10-12 至 2026-10-18 · 周度",
+        "periodType": "week",
+        "periodKey": "2026-10-12_2026-10-18",
+        "reviewRequired": true,
+        "delivery": "sent",
+        "cardMsgId": "offline-d993a0f5-0aa6-4aba-96f5-51dfe5aead8a",
+        "createdAt": "2026-11-25T06:00:00.000Z",
+        "items": [
+          {
+            "id": "m0",
+            "metricId": "vehicleReport",
+            "name": "车况报告使用率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.42,
+            "state": "review",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 23,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.business"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "d993a0f5-0aa6-4aba-96f5-51dfe5aead8a",
+            "time": {
+              "firstDeliveredAt": "2026-11-25T06:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "",
+              "displayTimeType": "fill",
+              "displayTime": "2026-11-29T08:00:00.000Z"
+            }
+          },
+          {
+            "id": "m1",
+            "metricId": "followup",
+            "name": "回访率（召回复购）",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.445,
+            "state": "returned",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 24,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.business"
+            },
+            "review": {
+              "action": "return",
+              "comment": "整改措施需要进一步量化",
+              "at": "2026-11-30T04:00:00.000Z",
+              "by": "demo.reviewer"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "d993a0f5-0aa6-4aba-96f5-51dfe5aead8a",
+            "time": {
+              "firstDeliveredAt": "2026-11-25T06:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "2026-11-30T04:00:00.000Z",
+              "displayTimeType": "review",
+              "displayTime": "2026-11-30T04:00:00.000Z"
+            }
+          },
+          {
+            "id": "m2",
+            "metricId": "coupon",
+            "name": "门店券使用率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.47,
+            "state": "review",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 25,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.business"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "",
+            "reviewers": [],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "d993a0f5-0aa6-4aba-96f5-51dfe5aead8a",
+            "time": {
+              "firstDeliveredAt": "2026-11-25T06:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "",
+              "displayTimeType": "fill",
+              "displayTime": "2026-11-29T08:00:00.000Z"
+            }
+          },
+          {
+            "id": "m3",
+            "metricId": "inspection",
+            "name": "应查尽查率（项目）",
+            "system": "门店产品",
+            "unit": "%",
+            "value": 0.495,
+            "state": "returned",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 23,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.business"
+            },
+            "review": {
+              "action": "return",
+              "comment": "整改措施需要进一步量化",
+              "at": "2026-11-30T04:00:00.000Z",
+              "by": "demo.reviewer"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "",
+            "reviewers": [],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "d993a0f5-0aa6-4aba-96f5-51dfe5aead8a",
+            "time": {
+              "firstDeliveredAt": "2026-11-25T06:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "2026-11-30T04:00:00.000Z",
+              "displayTimeType": "review",
+              "displayTime": "2026-11-30T04:00:00.000Z"
+            }
+          },
+          {
+            "id": "m4",
+            "metricId": "abnormal",
+            "name": "查车异常率",
+            "system": "门店产品",
+            "unit": "%",
+            "value": 0.52,
+            "state": "review",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 24,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.business"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "",
+            "reviewers": [],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "d993a0f5-0aa6-4aba-96f5-51dfe5aead8a",
+            "time": {
+              "firstDeliveredAt": "2026-11-25T06:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "",
+              "displayTimeType": "fill",
+              "displayTime": "2026-11-29T08:00:00.000Z"
+            }
+          }
+        ],
+        "reviewers": [
+          "demo.reviewer"
+        ],
+        "reviewer": "demo.reviewer",
+        "partIndex": 0,
+        "partTotal": 1,
+        "recipientRoles": [
+          "business_owner"
+        ]
+      },
+      "_originalItemCount": 5,
+      "batchIds": [
+        "d993a0f5-0aa6-4aba-96f5-51dfe5aead8a"
+      ],
+      "summary": "5项负责指标 · 0项需整改 · 0项待审核 · 0项通过",
+      "progress": {
+        "total": 5,
+        "finished": 0,
+        "completed": false,
+        "waitingRecipient": 2,
+        "review": 3,
+        "disputed": 0,
+        "counts": {
+          "review": 3,
+          "returned": 2
+        },
+        "summary": "5项负责指标 · 0项需整改 · 0项待审核 · 0项通过"
+      },
+      "firstDeliveredAt": "2026-11-25T06:00:00.000Z",
+      "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+      "latestReviewedAt": "2026-11-30T04:00:00.000Z",
+      "displayTimeType": "push",
+      "displayTime": "2026-11-25T06:00:00.000Z"
+    },
+    {
+      "id": "b79a1659-fc96-401a-b3f0-b444981e9173",
+      "revision": 1,
+      "data": {
+        "schema": 3,
+        "cardType": "business_feedback",
+        "routingVersion": 6,
+        "objectLevel": "region",
+        "objectId": "region-10",
+        "objectName": "南屿战区 05",
+        "recipient": "demo.business",
+        "period": "2026-10-12 至 2026-10-18 · 周度",
+        "periodType": "week",
+        "periodKey": "2026-10-12_2026-10-18",
+        "reviewRequired": true,
+        "delivery": "sent",
+        "cardMsgId": "offline-b79a1659-fc96-401a-b3f0-b444981e9173",
+        "createdAt": "2026-11-26T05:00:00.000Z",
+        "items": [
+          {
+            "id": "m0",
+            "metricId": "appointment",
+            "name": "预约邀约率（扣除自主到店的）",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.42,
+            "state": "fill",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 23,
+              "total": 25
+            },
+            "version": 1,
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "b79a1659-fc96-401a-b3f0-b444981e9173",
+            "time": {
+              "firstDeliveredAt": "2026-11-26T05:00:00.000Z",
+              "latestSubmittedAt": "",
+              "latestReviewedAt": "",
+              "displayTimeType": "push",
+              "displayTime": "2026-11-26T05:00:00.000Z"
+            }
+          },
+          {
+            "id": "m1",
+            "metricId": "scanQueue",
+            "name": "扫码排队率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.445,
+            "state": "review",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 24,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.business"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "b79a1659-fc96-401a-b3f0-b444981e9173",
+            "time": {
+              "firstDeliveredAt": "2026-11-26T05:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "",
+              "displayTimeType": "fill",
+              "displayTime": "2026-11-29T08:00:00.000Z"
+            }
+          },
+          {
+            "id": "m2",
+            "metricId": "oneClick",
+            "name": "一键迎客率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.47,
+            "state": "approved",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 25,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.business"
+            },
+            "review": {
+              "action": "approve",
+              "comment": "审核通过",
+              "at": "2026-11-30T03:00:00.000Z",
+              "by": "demo.reviewer"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "b79a1659-fc96-401a-b3f0-b444981e9173",
+            "time": {
+              "firstDeliveredAt": "2026-11-26T05:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "2026-11-30T03:00:00.000Z",
+              "displayTimeType": "review",
+              "displayTime": "2026-11-30T03:00:00.000Z"
+            }
+          },
+          {
+            "id": "m3",
+            "metricId": "quoteConfirm",
+            "name": "电子报价单确认率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.495,
+            "state": "fill",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 23,
+              "total": 25
+            },
+            "version": 1,
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "b79a1659-fc96-401a-b3f0-b444981e9173",
+            "time": {
+              "firstDeliveredAt": "2026-11-26T05:00:00.000Z",
+              "latestSubmittedAt": "",
+              "latestReviewedAt": "",
+              "displayTimeType": "push",
+              "displayTime": "2026-11-26T05:00:00.000Z"
+            }
+          },
+          {
+            "id": "m4",
+            "metricId": "vehicleReport",
+            "name": "车况报告使用率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.52,
+            "state": "review",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 24,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.business"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "b79a1659-fc96-401a-b3f0-b444981e9173",
+            "time": {
+              "firstDeliveredAt": "2026-11-26T05:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "",
+              "displayTimeType": "fill",
+              "displayTime": "2026-11-29T08:00:00.000Z"
+            }
+          }
+        ],
+        "reviewers": [
+          "demo.reviewer"
+        ],
+        "reviewer": "demo.reviewer",
+        "partIndex": 0,
+        "partTotal": 1,
+        "recipientRoles": [
+          "business_owner"
+        ]
+      },
+      "_originalItemCount": 5,
+      "batchIds": [
+        "b79a1659-fc96-401a-b3f0-b444981e9173"
+      ],
+      "summary": "5项负责指标 · 0项需整改 · 0项待审核 · 0项通过",
+      "progress": {
+        "total": 5,
+        "finished": 1,
+        "completed": false,
+        "waitingRecipient": 2,
+        "review": 2,
+        "disputed": 0,
+        "counts": {
+          "fill": 2,
+          "review": 2,
+          "approved": 1
+        },
+        "summary": "5项负责指标 · 0项需整改 · 0项待审核 · 0项通过"
+      },
+      "firstDeliveredAt": "2026-11-26T05:00:00.000Z",
+      "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+      "latestReviewedAt": "2026-11-30T03:00:00.000Z",
+      "displayTimeType": "push",
+      "displayTime": "2026-11-26T05:00:00.000Z"
+    },
+    {
+      "id": "c8cf4050-cc7b-49c9-9f69-aebc98f5ff8f",
+      "revision": 1,
+      "data": {
+        "schema": 3,
+        "cardType": "product_feedback",
+        "routingVersion": 6,
+        "objectLevel": "region",
+        "objectId": "region-9",
+        "objectName": "东岸战区 04",
+        "recipient": "demo.product",
+        "period": "2026-10-12 至 2026-10-18 · 周度",
+        "periodType": "week",
+        "periodKey": "2026-10-12_2026-10-18",
+        "reviewRequired": true,
+        "delivery": "sent",
+        "cardMsgId": "offline-c8cf4050-cc7b-49c9-9f69-aebc98f5ff8f",
+        "createdAt": "2026-11-27T04:00:00.000Z",
+        "items": [
+          {
+            "id": "m0",
+            "metricId": "quoteConfirm",
+            "name": "电子报价单确认率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.42,
+            "state": "returned",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 23,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.product"
+            },
+            "review": {
+              "action": "return",
+              "comment": "整改措施需要进一步量化",
+              "at": "2026-11-30T04:00:00.000Z",
+              "by": "demo.reviewer"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "c8cf4050-cc7b-49c9-9f69-aebc98f5ff8f",
+            "time": {
+              "firstDeliveredAt": "2026-11-27T04:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "2026-11-30T04:00:00.000Z",
+              "displayTimeType": "review",
+              "displayTime": "2026-11-30T04:00:00.000Z"
+            }
+          },
+          {
+            "id": "m1",
+            "metricId": "vehicleReport",
+            "name": "车况报告使用率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.445,
+            "state": "approved",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 24,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.product"
+            },
+            "review": {
+              "action": "approve",
+              "comment": "审核通过",
+              "at": "2026-11-30T03:00:00.000Z",
+              "by": "demo.reviewer"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "c8cf4050-cc7b-49c9-9f69-aebc98f5ff8f",
+            "time": {
+              "firstDeliveredAt": "2026-11-27T04:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "2026-11-30T03:00:00.000Z",
+              "displayTimeType": "review",
+              "displayTime": "2026-11-30T03:00:00.000Z"
+            }
+          },
+          {
+            "id": "m2",
+            "metricId": "followup",
+            "name": "回访率（召回复购）",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.47,
+            "state": "returned",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 25,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.product"
+            },
+            "review": {
+              "action": "return",
+              "comment": "整改措施需要进一步量化",
+              "at": "2026-11-30T04:00:00.000Z",
+              "by": "demo.reviewer"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "c8cf4050-cc7b-49c9-9f69-aebc98f5ff8f",
+            "time": {
+              "firstDeliveredAt": "2026-11-27T04:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "2026-11-30T04:00:00.000Z",
+              "displayTimeType": "review",
+              "displayTime": "2026-11-30T04:00:00.000Z"
+            }
+          },
+          {
+            "id": "m3",
+            "metricId": "coupon",
+            "name": "门店券使用率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.495,
+            "state": "approved",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 23,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.product"
+            },
+            "review": {
+              "action": "approve",
+              "comment": "审核通过",
+              "at": "2026-11-30T03:00:00.000Z",
+              "by": "demo.reviewer"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "",
+            "reviewers": [],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "c8cf4050-cc7b-49c9-9f69-aebc98f5ff8f",
+            "time": {
+              "firstDeliveredAt": "2026-11-27T04:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "2026-11-30T03:00:00.000Z",
+              "displayTimeType": "review",
+              "displayTime": "2026-11-30T03:00:00.000Z"
+            }
+          },
+          {
+            "id": "m4",
+            "metricId": "inspection",
+            "name": "应查尽查率（项目）",
+            "system": "门店产品",
+            "unit": "%",
+            "value": 0.52,
+            "state": "returned",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 24,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.product"
+            },
+            "review": {
+              "action": "return",
+              "comment": "整改措施需要进一步量化",
+              "at": "2026-11-30T04:00:00.000Z",
+              "by": "demo.reviewer"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "",
+            "reviewers": [],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "c8cf4050-cc7b-49c9-9f69-aebc98f5ff8f",
+            "time": {
+              "firstDeliveredAt": "2026-11-27T04:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "2026-11-30T04:00:00.000Z",
+              "displayTimeType": "review",
+              "displayTime": "2026-11-30T04:00:00.000Z"
+            }
+          }
+        ],
+        "reviewers": [
+          "demo.reviewer"
+        ],
+        "reviewer": "demo.reviewer",
+        "partIndex": 0,
+        "partTotal": 1,
+        "recipientRoles": [
+          "product_owner"
+        ]
+      },
+      "_originalItemCount": 5,
+      "batchIds": [
+        "c8cf4050-cc7b-49c9-9f69-aebc98f5ff8f"
+      ],
+      "summary": "5项负责指标 · 0项需整改 · 0项待审核 · 0项通过",
+      "progress": {
+        "total": 5,
+        "finished": 2,
+        "completed": false,
+        "waitingRecipient": 3,
+        "review": 0,
+        "disputed": 0,
+        "counts": {
+          "returned": 3,
+          "approved": 2
+        },
+        "summary": "5项负责指标 · 0项需整改 · 0项待审核 · 0项通过"
+      },
+      "firstDeliveredAt": "2026-11-27T04:00:00.000Z",
+      "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+      "latestReviewedAt": "2026-11-30T04:00:00.000Z",
+      "displayTimeType": "push",
+      "displayTime": "2026-11-27T04:00:00.000Z"
+    },
+    {
+      "id": "0634966c-f141-4cf0-ab6e-2f4c9e4aa7f1",
+      "revision": 1,
+      "data": {
+        "schema": 3,
+        "cardType": "product_feedback",
+        "routingVersion": 6,
+        "objectLevel": "region",
+        "objectId": "region-8",
+        "objectName": "云岭战区 03",
+        "recipient": "demo.product",
+        "period": "2026-10-12 至 2026-10-18 · 周度",
+        "periodType": "week",
+        "periodKey": "2026-10-12_2026-10-18",
+        "reviewRequired": true,
+        "delivery": "sent",
+        "cardMsgId": "offline-0634966c-f141-4cf0-ab6e-2f4c9e4aa7f1",
+        "createdAt": "2026-11-28T03:00:00.000Z",
+        "items": [
+          {
+            "id": "m0",
+            "metricId": "appointment",
+            "name": "预约邀约率（扣除自主到店的）",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.42,
+            "state": "review",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 23,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.product"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "0634966c-f141-4cf0-ab6e-2f4c9e4aa7f1",
+            "time": {
+              "firstDeliveredAt": "2026-11-28T03:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "",
+              "displayTimeType": "fill",
+              "displayTime": "2026-11-29T08:00:00.000Z"
+            }
+          },
+          {
+            "id": "m1",
+            "metricId": "scanQueue",
+            "name": "扫码排队率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.445,
+            "state": "approved",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 24,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.product"
+            },
+            "review": {
+              "action": "approve",
+              "comment": "审核通过",
+              "at": "2026-11-30T03:00:00.000Z",
+              "by": "demo.reviewer"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "0634966c-f141-4cf0-ab6e-2f4c9e4aa7f1",
+            "time": {
+              "firstDeliveredAt": "2026-11-28T03:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "2026-11-30T03:00:00.000Z",
+              "displayTimeType": "review",
+              "displayTime": "2026-11-30T03:00:00.000Z"
+            }
+          },
+          {
+            "id": "m2",
+            "metricId": "oneClick",
+            "name": "一键迎客率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.47,
+            "state": "fill",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 25,
+              "total": 25
+            },
+            "version": 1,
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "0634966c-f141-4cf0-ab6e-2f4c9e4aa7f1",
+            "time": {
+              "firstDeliveredAt": "2026-11-28T03:00:00.000Z",
+              "latestSubmittedAt": "",
+              "latestReviewedAt": "",
+              "displayTimeType": "push",
+              "displayTime": "2026-11-28T03:00:00.000Z"
+            }
+          },
+          {
+            "id": "m3",
+            "metricId": "quoteConfirm",
+            "name": "电子报价单确认率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.495,
+            "state": "review",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 23,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.product"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "0634966c-f141-4cf0-ab6e-2f4c9e4aa7f1",
+            "time": {
+              "firstDeliveredAt": "2026-11-28T03:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "",
+              "displayTimeType": "fill",
+              "displayTime": "2026-11-29T08:00:00.000Z"
+            }
+          },
+          {
+            "id": "m4",
+            "metricId": "vehicleReport",
+            "name": "车况报告使用率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.52,
+            "state": "approved",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 24,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.product"
+            },
+            "review": {
+              "action": "approve",
+              "comment": "审核通过",
+              "at": "2026-11-30T03:00:00.000Z",
+              "by": "demo.reviewer"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.reviewer",
+            "reviewers": [
+              "demo.reviewer"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "0634966c-f141-4cf0-ab6e-2f4c9e4aa7f1",
+            "time": {
+              "firstDeliveredAt": "2026-11-28T03:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "2026-11-30T03:00:00.000Z",
+              "displayTimeType": "review",
+              "displayTime": "2026-11-30T03:00:00.000Z"
+            }
+          }
+        ],
+        "reviewers": [
+          "demo.reviewer"
+        ],
+        "reviewer": "demo.reviewer",
+        "partIndex": 0,
+        "partTotal": 1,
+        "recipientRoles": [
+          "product_owner"
+        ]
+      },
+      "_originalItemCount": 5,
+      "batchIds": [
+        "0634966c-f141-4cf0-ab6e-2f4c9e4aa7f1"
+      ],
+      "summary": "5项负责指标 · 0项需整改 · 0项待审核 · 0项通过",
+      "progress": {
+        "total": 5,
+        "finished": 2,
+        "completed": false,
+        "waitingRecipient": 1,
+        "review": 2,
+        "disputed": 0,
+        "counts": {
+          "review": 2,
+          "approved": 2,
+          "fill": 1
+        },
+        "summary": "5项负责指标 · 0项需整改 · 0项待审核 · 0项通过"
+      },
+      "firstDeliveredAt": "2026-11-28T03:00:00.000Z",
+      "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+      "latestReviewedAt": "2026-11-30T03:00:00.000Z",
+      "displayTimeType": "push",
+      "displayTime": "2026-11-28T03:00:00.000Z"
+    },
+    {
+      "id": "09e727fd-b763-478d-9076-5fdb44580d04",
+      "revision": 1,
+      "data": {
+        "schema": 3,
+        "cardType": "feedback",
+        "routingVersion": 6,
+        "objectLevel": "region",
+        "objectId": "region-7",
+        "objectName": "北辰战区 02",
+        "recipient": "demo.region",
+        "period": "2026-10-12 至 2026-10-18 · 周度",
+        "periodType": "week",
+        "periodKey": "2026-10-12_2026-10-18",
+        "reviewRequired": true,
+        "delivery": "sent",
+        "cardMsgId": "offline-09e727fd-b763-478d-9076-5fdb44580d04",
+        "createdAt": "2026-11-29T02:00:00.000Z",
+        "items": [
+          {
+            "id": "m0",
+            "metricId": "oneClick",
+            "name": "一键迎客率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.42,
+            "state": "fill",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 23,
+              "total": 25
+            },
+            "version": 1,
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.business",
+            "reviewers": [
+              "demo.business"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "09e727fd-b763-478d-9076-5fdb44580d04",
+            "time": {
+              "firstDeliveredAt": "2026-11-29T02:00:00.000Z",
+              "latestSubmittedAt": "",
+              "latestReviewedAt": "",
+              "displayTimeType": "push",
+              "displayTime": "2026-11-29T02:00:00.000Z"
+            }
+          },
+          {
+            "id": "m1",
+            "metricId": "quoteConfirm",
+            "name": "电子报价单确认率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.445,
+            "state": "fill",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 24,
+              "total": 25
+            },
+            "version": 1,
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.business",
+            "reviewers": [
+              "demo.business"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "09e727fd-b763-478d-9076-5fdb44580d04",
+            "time": {
+              "firstDeliveredAt": "2026-11-29T02:00:00.000Z",
+              "latestSubmittedAt": "",
+              "latestReviewedAt": "",
+              "displayTimeType": "push",
+              "displayTime": "2026-11-29T02:00:00.000Z"
+            }
+          },
+          {
+            "id": "m2",
+            "metricId": "vehicleReport",
+            "name": "车况报告使用率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.47,
+            "state": "review",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 25,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.region"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.business",
+            "reviewers": [
+              "demo.business"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "09e727fd-b763-478d-9076-5fdb44580d04",
+            "time": {
+              "firstDeliveredAt": "2026-11-29T02:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "",
+              "displayTimeType": "fill",
+              "displayTime": "2026-11-29T08:00:00.000Z"
+            }
+          },
+          {
+            "id": "m3",
+            "metricId": "followup",
+            "name": "回访率（召回复购）",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.495,
+            "state": "fill",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 23,
+              "total": 25
+            },
+            "version": 1,
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.business",
+            "reviewers": [
+              "demo.business"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "09e727fd-b763-478d-9076-5fdb44580d04",
+            "time": {
+              "firstDeliveredAt": "2026-11-29T02:00:00.000Z",
+              "latestSubmittedAt": "",
+              "latestReviewedAt": "",
+              "displayTimeType": "push",
+              "displayTime": "2026-11-29T02:00:00.000Z"
+            }
+          },
+          {
+            "id": "m4",
+            "metricId": "coupon",
+            "name": "门店券使用率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.52,
+            "state": "fill",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 24,
+              "total": 25
+            },
+            "version": 1,
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.multi",
+            "reviewers": [
+              "demo.multi"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "09e727fd-b763-478d-9076-5fdb44580d04",
+            "time": {
+              "firstDeliveredAt": "2026-11-29T02:00:00.000Z",
+              "latestSubmittedAt": "",
+              "latestReviewedAt": "",
+              "displayTimeType": "push",
+              "displayTime": "2026-11-29T02:00:00.000Z"
+            }
+          }
+        ],
+        "reviewers": [
+          "demo.business",
+          "demo.multi"
+        ],
+        "reviewer": "demo.business",
+        "partIndex": 0,
+        "partTotal": 1,
+        "recipientRoles": [
+          "region_owner"
+        ]
+      },
+      "_originalItemCount": 5,
+      "batchIds": [
+        "09e727fd-b763-478d-9076-5fdb44580d04"
+      ],
+      "summary": "4项待填写 · 1项待管理员审核",
+      "progress": {
+        "total": 5,
+        "finished": 0,
+        "completed": false,
+        "waitingRecipient": 4,
+        "review": 1,
+        "disputed": 0,
+        "counts": {
+          "fill": 4,
+          "review": 1
+        },
+        "summary": "4项待填写 · 1项待管理员审核"
+      },
+      "firstDeliveredAt": "2026-11-29T02:00:00.000Z",
+      "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+      "latestReviewedAt": "",
+      "displayTimeType": "push",
+      "displayTime": "2026-11-29T02:00:00.000Z"
+    },
+    {
+      "id": "63c5aa8d-b3df-4551-a54d-6e599858a0d7",
+      "revision": 1,
+      "data": {
+        "schema": 3,
+        "cardType": "feedback",
+        "routingVersion": 6,
+        "objectLevel": "region",
+        "objectId": "region-6",
+        "objectName": "星河战区 01",
+        "recipient": "demo.region",
+        "period": "2026-10-12 至 2026-10-18 · 周度",
+        "periodType": "week",
+        "periodKey": "2026-10-12_2026-10-18",
+        "reviewRequired": true,
+        "delivery": "sent",
+        "cardMsgId": "offline-63c5aa8d-b3df-4551-a54d-6e599858a0d7",
+        "createdAt": "2026-11-30T01:00:00.000Z",
+        "items": [
+          {
+            "id": "m0",
+            "metricId": "appointment",
+            "name": "预约邀约率（扣除自主到店的）",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.42,
+            "state": "fill",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 23,
+              "total": 25
+            },
+            "version": 1,
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.business",
+            "reviewers": [
+              "demo.business"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "63c5aa8d-b3df-4551-a54d-6e599858a0d7",
+            "time": {
+              "firstDeliveredAt": "2026-11-30T01:00:00.000Z",
+              "latestSubmittedAt": "",
+              "latestReviewedAt": "",
+              "displayTimeType": "push",
+              "displayTime": "2026-11-30T01:00:00.000Z"
+            }
+          },
+          {
+            "id": "m1",
+            "metricId": "scanQueue",
+            "name": "扫码排队率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.445,
+            "state": "review",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 24,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.region"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.business",
+            "reviewers": [
+              "demo.business"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "63c5aa8d-b3df-4551-a54d-6e599858a0d7",
+            "time": {
+              "firstDeliveredAt": "2026-11-30T01:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "",
+              "displayTimeType": "fill",
+              "displayTime": "2026-11-29T08:00:00.000Z"
+            }
+          },
+          {
+            "id": "m2",
+            "metricId": "oneClick",
+            "name": "一键迎客率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.47,
+            "state": "approved",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 25,
+              "total": 25
+            },
+            "version": 1,
+            "plan": {
+              "reason": "示例原因：当前流程执行覆盖不足，需要继续跟进。",
+              "plan": "示例整改方式：明确负责人并按周复盘执行结果。",
+              "expectedAt": "2026-12-15",
+              "submittedAt": "2026-11-29T08:00:00.000Z",
+              "submittedBy": "demo.region"
+            },
+            "review": {
+              "action": "approve",
+              "comment": "审核通过",
+              "at": "2026-11-30T03:00:00.000Z",
+              "by": "demo.reviewer"
+            },
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.business",
+            "reviewers": [
+              "demo.business"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "63c5aa8d-b3df-4551-a54d-6e599858a0d7",
+            "time": {
+              "firstDeliveredAt": "2026-11-30T01:00:00.000Z",
+              "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+              "latestReviewedAt": "2026-11-30T03:00:00.000Z",
+              "displayTimeType": "review",
+              "displayTime": "2026-11-30T03:00:00.000Z"
+            }
+          },
+          {
+            "id": "m3",
+            "metricId": "quoteConfirm",
+            "name": "电子报价单确认率",
+            "system": "车主产品",
+            "unit": "%",
+            "value": 0.495,
+            "state": "fill",
+            "history": [],
+            "assessment": {
+              "kind": "fail",
+              "label": "需整改",
+              "rank": 23,
+              "total": 25
+            },
+            "version": 1,
+            "product": "demo.product",
+            "requester": "demo.business",
+            "reviewer": "demo.business",
+            "reviewers": [
+              "demo.business"
+            ],
+            "currentReviewerRouting": true,
+            "sourceBatchId": "63c5aa8d-b3df-4551-a54d-6e599858a0d7",
+            "time": {
+              "firstDeliveredAt": "2026-11-30T01:00:00.000Z",
+              "latestSubmittedAt": "",
+              "latestReviewedAt": "",
+              "displayTimeType": "push",
+              "displayTime": "2026-11-30T01:00:00.000Z"
+            }
+          }
+        ],
+        "reviewers": [
+          "demo.business"
+        ],
+        "reviewer": "demo.business",
+        "partIndex": 0,
+        "partTotal": 1,
+        "recipientRoles": [
+          "region_owner"
+        ]
+      },
+      "_originalItemCount": 4,
+      "batchIds": [
+        "63c5aa8d-b3df-4551-a54d-6e599858a0d7"
+      ],
+      "summary": "2项待填写 · 1项待管理员审核 · 1项计划审阅通过",
+      "progress": {
+        "total": 4,
+        "finished": 1,
+        "completed": false,
+        "waitingRecipient": 2,
+        "review": 1,
+        "disputed": 0,
+        "counts": {
+          "fill": 2,
+          "review": 1,
+          "approved": 1
+        },
+        "summary": "2项待填写 · 1项待管理员审核 · 1项计划审阅通过"
+      },
+      "firstDeliveredAt": "2026-11-30T01:00:00.000Z",
+      "latestSubmittedAt": "2026-11-29T08:00:00.000Z",
+      "latestReviewedAt": "2026-11-30T03:00:00.000Z",
+      "displayTimeType": "push",
+      "displayTime": "2026-11-30T01:00:00.000Z"
+    }
+  ]
+}

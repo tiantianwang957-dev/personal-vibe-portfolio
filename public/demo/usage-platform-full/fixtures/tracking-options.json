@@ -1,0 +1,358 @@
+{
+  "view": "metric",
+  "level": "region",
+  "catalogLevel": "region",
+  "levelLabel": "战区",
+  "nationwide": false,
+  "periodType": "month",
+  "periodKey": "2026-07",
+  "periodLabel": "2026年7月月度",
+  "hasData": true,
+  "dataNotice": "模拟数据 · 仅供测试",
+  "metrics": [
+    {
+      "id": "appointment",
+      "name": "预约邀约率（扣除自主到店的）",
+      "system": "车主产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "（门店呼出数+车主预约数）/总待邀约数",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": "截止T-1状态数据"
+    },
+    {
+      "id": "scanQueue",
+      "name": "扫码排队率",
+      "system": "车主产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "扫码排队用户数/进店用户数",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "oneClick",
+      "name": "一键迎客率",
+      "system": "车主产品",
+      "unit": "%",
+      "direction": "负向",
+      "lowerIsBetter": true,
+      "definition": "1-扫码排队率",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "quoteConfirm",
+      "name": "电子报价单确认率",
+      "system": "车主产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "车主在线确认的有效电子报价单数 ÷ 已发送给车主的有效电子报价单数【口径需拉齐】",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "vehicleReport",
+      "name": "车况报告使用率",
+      "system": "车主产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "1）到店用户打开率（周维度）：分母为到店用户数，分子为到店且访问C端用户车况报告页面用户数\n2）总打开率（周维度）：分母为到店用户数，分子为C端用户车况报告页面访问用户数（含未到店）",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "followup",
+      "name": "回访率（召回复购）",
+      "system": "车主产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "回访率 = 已回访用户数 / 可回访用户数\n分子：提醒中心已外呼接通手机号去重计数 + 近30天企微领券用户 + 近30天AI短信触达用户数/5\n分母：提醒中心当前待回访用户数（保养提醒、查车异常提醒、流失用户提醒、平台策略）",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": "截止T-1状态数据"
+    },
+    {
+      "id": "coupon",
+      "name": "门店券使用率",
+      "system": "车主产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "发券门店/报名门店",
+      "level": "战区/督导",
+      "valueBasisLabel": "截止T-1状态数据"
+    },
+    {
+      "id": "inspection",
+      "name": "应查尽查率（项目）",
+      "system": "门店产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "总已查项数 ÷ 总应查项数",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "abnormal",
+      "name": "查车异常率",
+      "system": "门店产品",
+      "unit": "%",
+      "direction": "正向观察",
+      "lowerIsBetter": false,
+      "definition": "总查项异常数 ÷ 总已查项数",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "conversion",
+      "name": "异常转化率（含车均转化数）",
+      "system": "门店产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "项目转化率=总查项转化数÷总查项异常数；车均转化数=总查项转化数÷总已查车次",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "fitQuote",
+      "name": "适配报价使用率（轮胎+非轮胎）",
+      "system": "门店产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "使用适配报价的有效工单数 ÷ 应报价工单数；【需埋点区分轮胎报价和标准配件】",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "standardStock",
+      "name": "采购入库标准率",
+      "system": "门店产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "人工创建标准的配件ID数量去重（配件使用翼龙标准品牌+标准三级分类，且分类、品牌不含其他） /人工创建自定义配件总ID去重",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": "截止T-1状态数据 · 待补数"
+    },
+    {
+      "id": "onlinePay",
+      "name": "线上支付覆盖率",
+      "system": "门店产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "门店=养车连锁加盟店+直营店\n工单状态=已结清\n收款方式=线下收款\n线上支付比=1-线下收款的实收/全量工单金额",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "performance",
+      "name": "技师绩效使用率（配置且观看月活）",
+      "system": "门店产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "月配置绩效门店/总门店数",
+      "level": "战区/督导",
+      "valueBasisLabel": "截止T-1状态数据"
+    },
+    {
+      "id": "aiQa",
+      "name": "AI技师问答使用率",
+      "system": "门店产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "使用的门店数/总门店数\n注：使用的门店数：提问技师所属门店去重后的门店数",
+      "level": "战区/督导",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "diagnosisRead",
+      "name": "诊断报告阅读率",
+      "system": "经营转化诊断",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "已阅读诊断报告的门店数 ÷ 已生成诊断报告的门店数（周维度）",
+      "level": "战区/督导",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "taskComplete",
+      "name": "门店任务完成率",
+      "system": "经营转化诊断",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "门店任务完成率=任务截至完成时间已完成任务数/任务截至完成时间的任务数",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    }
+  ],
+  "objects": [
+    {
+      "id": "nationwide",
+      "name": "全国",
+      "kind": "nationwide",
+      "region": "",
+      "supervisor": ""
+    },
+    {
+      "id": "region-6",
+      "name": "星河战区 01",
+      "region": "星河战区 01",
+      "supervisor": ""
+    },
+    {
+      "id": "region-7",
+      "name": "北辰战区 02",
+      "region": "北辰战区 02",
+      "supervisor": ""
+    },
+    {
+      "id": "region-8",
+      "name": "云岭战区 03",
+      "region": "云岭战区 03",
+      "supervisor": ""
+    },
+    {
+      "id": "region-9",
+      "name": "东岸战区 04",
+      "region": "东岸战区 04",
+      "supervisor": ""
+    },
+    {
+      "id": "region-10",
+      "name": "南屿战区 05",
+      "region": "南屿战区 05",
+      "supervisor": ""
+    },
+    {
+      "id": "region-11",
+      "name": "青岚战区 06",
+      "region": "青岚战区 06",
+      "supervisor": ""
+    },
+    {
+      "id": "region-12",
+      "name": "临川战区 07",
+      "region": "临川战区 07",
+      "supervisor": ""
+    },
+    {
+      "id": "region-13",
+      "name": "海棠战区 08",
+      "region": "海棠战区 08",
+      "supervisor": ""
+    },
+    {
+      "id": "region-14",
+      "name": "长风战区 09",
+      "region": "长风战区 09",
+      "supervisor": ""
+    },
+    {
+      "id": "region-15",
+      "name": "澄湾战区 10",
+      "region": "澄湾战区 10",
+      "supervisor": ""
+    },
+    {
+      "id": "region-16",
+      "name": "松涧战区 11",
+      "region": "松涧战区 11",
+      "supervisor": ""
+    },
+    {
+      "id": "region-17",
+      "name": "晴川战区 12",
+      "region": "晴川战区 12",
+      "supervisor": ""
+    },
+    {
+      "id": "region-18",
+      "name": "星河战区 13",
+      "region": "星河战区 13",
+      "supervisor": ""
+    },
+    {
+      "id": "region-19",
+      "name": "北辰战区 14",
+      "region": "北辰战区 14",
+      "supervisor": ""
+    },
+    {
+      "id": "region-20",
+      "name": "云岭战区 15",
+      "region": "云岭战区 15",
+      "supervisor": ""
+    },
+    {
+      "id": "region-21",
+      "name": "东岸战区 16",
+      "region": "东岸战区 16",
+      "supervisor": ""
+    },
+    {
+      "id": "region-22",
+      "name": "南屿战区 17",
+      "region": "南屿战区 17",
+      "supervisor": ""
+    },
+    {
+      "id": "region-23",
+      "name": "青岚战区 18",
+      "region": "青岚战区 18",
+      "supervisor": ""
+    },
+    {
+      "id": "region-24",
+      "name": "临川战区 19",
+      "region": "临川战区 19",
+      "supervisor": ""
+    },
+    {
+      "id": "region-25",
+      "name": "海棠战区 20",
+      "region": "海棠战区 20",
+      "supervisor": ""
+    },
+    {
+      "id": "region-26",
+      "name": "长风战区 21",
+      "region": "长风战区 21",
+      "supervisor": ""
+    },
+    {
+      "id": "region-27",
+      "name": "澄湾战区 22",
+      "region": "澄湾战区 22",
+      "supervisor": ""
+    },
+    {
+      "id": "region-28",
+      "name": "松涧战区 23",
+      "region": "松涧战区 23",
+      "supervisor": ""
+    },
+    {
+      "id": "region-29",
+      "name": "晴川战区 24",
+      "region": "晴川战区 24",
+      "supervisor": ""
+    }
+  ],
+  "scopeNotice": "",
+  "canComment": true,
+  "canGovern": true,
+  "scopeRole": "owner"
+}

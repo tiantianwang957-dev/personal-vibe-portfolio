@@ -1,0 +1,223 @@
+{
+  "revision": 1,
+  "data": {
+    "reviewers": [
+      {
+        "recipient": "demo.region",
+        "objectLevel": "region",
+        "objectIds": [
+          "region-6",
+          "region-7"
+        ],
+        "routingVersion": 6
+      }
+    ],
+    "products": [
+      {
+        "owner": "demo.product",
+        "reviewer": "demo.reviewer",
+        "metricIds": [
+          "appointment",
+          "scanQueue",
+          "oneClick",
+          "quoteConfirm",
+          "vehicleReport",
+          "followup"
+        ]
+      },
+      {
+        "owner": "demo.multi",
+        "reviewer": "demo.reviewer",
+        "metricIds": [
+          "coupon",
+          "inspection",
+          "abnormal"
+        ]
+      }
+    ],
+    "requesters": [
+      {
+        "requester": "demo.business",
+        "reviewer": "demo.reviewer",
+        "metricIds": [
+          "appointment",
+          "scanQueue",
+          "oneClick",
+          "quoteConfirm",
+          "vehicleReport",
+          "followup"
+        ]
+      },
+      {
+        "requester": "demo.multi",
+        "reviewer": "demo.reviewer",
+        "metricIds": [
+          "coupon",
+          "inspection",
+          "abnormal"
+        ]
+      }
+    ]
+  },
+  "catalog": [
+    {
+      "id": "appointment",
+      "name": "预约邀约率（扣除自主到店的）",
+      "system": "车主产品",
+      "definition": "（门店呼出数+车主预约数）/总待邀约数",
+      "direction": "正向",
+      "unit": "%",
+      "enabled": true
+    },
+    {
+      "id": "scanQueue",
+      "name": "扫码排队率",
+      "system": "车主产品",
+      "definition": "扫码排队用户数/进店用户数",
+      "direction": "正向",
+      "unit": "%",
+      "enabled": true
+    },
+    {
+      "id": "oneClick",
+      "name": "一键迎客率",
+      "system": "车主产品",
+      "definition": "1-扫码排队率",
+      "direction": "负向",
+      "unit": "%",
+      "enabled": true
+    },
+    {
+      "id": "quoteConfirm",
+      "name": "电子报价单确认率",
+      "system": "车主产品",
+      "definition": "车主在线确认的有效电子报价单数 ÷ 已发送给车主的有效电子报价单数【口径需拉齐】",
+      "direction": "正向",
+      "unit": "%",
+      "enabled": true
+    },
+    {
+      "id": "vehicleReport",
+      "name": "车况报告使用率",
+      "system": "车主产品",
+      "definition": "1）到店用户打开率（周维度）：分母为到店用户数，分子为到店且访问C端用户车况报告页面用户数\n2）总打开率（周维度）：分母为到店用户数，分子为C端用户车况报告页面访问用户数（含未到店）",
+      "direction": "正向",
+      "unit": "%",
+      "enabled": true
+    },
+    {
+      "id": "followup",
+      "name": "回访率（召回复购）",
+      "system": "车主产品",
+      "definition": "回访率 = 已回访用户数 / 可回访用户数\n分子：提醒中心已外呼接通手机号去重计数 + 近30天企微领券用户 + 近30天AI短信触达用户数/5\n分母：提醒中心当前待回访用户数（保养提醒、查车异常提醒、流失用户提醒、平台策略）",
+      "direction": "正向",
+      "unit": "%",
+      "enabled": true
+    },
+    {
+      "id": "coupon",
+      "name": "门店券使用率",
+      "system": "车主产品",
+      "definition": "发券门店/报名门店",
+      "direction": "正向",
+      "unit": "%",
+      "enabled": true
+    },
+    {
+      "id": "inspection",
+      "name": "应查尽查率（项目）",
+      "system": "门店产品",
+      "definition": "总已查项数 ÷ 总应查项数",
+      "direction": "正向",
+      "unit": "%",
+      "enabled": true
+    },
+    {
+      "id": "abnormal",
+      "name": "查车异常率",
+      "system": "门店产品",
+      "definition": "总查项异常数 ÷ 总已查项数",
+      "direction": "正向观察",
+      "unit": "%",
+      "enabled": true
+    },
+    {
+      "id": "conversion",
+      "name": "异常转化率（含车均转化数）",
+      "system": "门店产品",
+      "definition": "项目转化率=总查项转化数÷总查项异常数；车均转化数=总查项转化数÷总已查车次",
+      "direction": "正向",
+      "unit": "%",
+      "enabled": true
+    },
+    {
+      "id": "fitQuote",
+      "name": "适配报价使用率（轮胎+非轮胎）",
+      "system": "门店产品",
+      "definition": "使用适配报价的有效工单数 ÷ 应报价工单数；【需埋点区分轮胎报价和标准配件】",
+      "direction": "正向",
+      "unit": "%",
+      "enabled": true
+    },
+    {
+      "id": "standardStock",
+      "name": "采购入库标准率",
+      "system": "门店产品",
+      "definition": "人工创建标准的配件ID数量去重（配件使用翼龙标准品牌+标准三级分类，且分类、品牌不含其他） /人工创建自定义配件总ID去重",
+      "direction": "正向",
+      "unit": "%",
+      "enabled": true
+    },
+    {
+      "id": "onlinePay",
+      "name": "线上支付覆盖率",
+      "system": "门店产品",
+      "definition": "门店=养车连锁加盟店+直营店\n工单状态=已结清\n收款方式=线下收款\n线上支付比=1-线下收款的实收/全量工单金额",
+      "direction": "正向",
+      "unit": "%",
+      "enabled": true
+    },
+    {
+      "id": "performance",
+      "name": "技师绩效使用率（配置且观看月活）",
+      "system": "门店产品",
+      "definition": "月配置绩效门店/总门店数",
+      "direction": "正向",
+      "unit": "%",
+      "enabled": true
+    },
+    {
+      "id": "aiQa",
+      "name": "AI技师问答使用率",
+      "system": "门店产品",
+      "definition": "使用的门店数/总门店数\n注：使用的门店数：提问技师所属门店去重后的门店数",
+      "direction": "正向",
+      "unit": "%",
+      "enabled": true
+    },
+    {
+      "id": "diagnosisRead",
+      "name": "诊断报告阅读率",
+      "system": "经营转化诊断",
+      "definition": "已阅读诊断报告的门店数 ÷ 已生成诊断报告的门店数（周维度）",
+      "direction": "正向",
+      "unit": "%",
+      "enabled": true
+    },
+    {
+      "id": "taskComplete",
+      "name": "门店任务完成率",
+      "system": "经营转化诊断",
+      "definition": "门店任务完成率=任务截至完成时间已完成任务数/任务截至完成时间的任务数",
+      "direction": "正向",
+      "unit": "%",
+      "enabled": true
+    }
+  ],
+  "allowedRecipients": [
+    "demo.owner"
+  ],
+  "regions": [],
+  "supervisors": [],
+  "stores": []
+}

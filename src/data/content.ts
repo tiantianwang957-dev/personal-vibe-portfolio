@@ -224,7 +224,7 @@ export const portfolioItems: PortfolioItem[] = [
     period: "2026.09—2026.11",
     metrics: ["使用率 70% → 95%", "邀约率 54% → 69%", "三级指标体系"],
     href: "./cases/usage-platform.html",
-    externalUrl: "./demo/usage-platform.html",
+    externalUrl: "./demo/usage-platform-full/index.html",
     accent: "#1f5948",
     visualLabel: "脱敏重构演示 · 全部为虚构数据",
     gallery: [

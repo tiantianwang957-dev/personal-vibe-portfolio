@@ -1,0 +1,63 @@
+/* v3.5.97（执行手册 §2.8 / 步骤6）：机器人问答配置页样式。
+   只作用于 #botConfigPanel 内部，不改任何既有页面元素的布局与外观。 */
+#botConfigPanel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  font-size: 13px;
+  line-height: 1.5;
+}
+#botConfigPanel .bot-config-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid #d5dced;
+  border-radius: 999px;
+  background: #fff;
+  color: #23427a;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(23, 43, 77, 0.16);
+}
+#botConfigPanel .bot-config-fab:hover { background: #f3f6fd; }
+#botConfigPanel .bot-config-card {
+  width: min(420px, calc(100vw - 32px));
+  max-height: min(78vh, 720px);
+  overflow: auto;
+  margin-bottom: 10px;
+  padding: 14px 16px 12px;
+  border: 1px solid #dbe2f0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(23, 43, 77, 0.22);
+}
+#botConfigPanel .bot-config-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+#botConfigPanel .bot-config-head strong { font-size: 14px; color: #1c2b4a; }
+#botConfigPanel .bot-config-head span { color: #6b7a94; font-size: 12px; }
+#botConfigPanel .bot-config-form { display: grid; gap: 8px; }
+#botConfigPanel .bot-config-form label { display: grid; gap: 4px; color: #44546f; font-size: 12px; }
+#botConfigPanel .bot-config-form input,
+#botConfigPanel .bot-config-form select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid #d5dced;
+  border-radius: 8px;
+  background: #fff;
+  color: #1c2b4a;
+  font-size: 13px;
+}
+#botConfigPanel .bot-config-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+#botConfigPanel .bot-config-status { margin: 4px 0 0; min-height: 18px; color: #4a5b7a; font-size: 12px; overflow-wrap: anywhere; }
+#botConfigPanel .bot-config-meta { display: grid; gap: 4px; margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed #e2e8f4; }
+#botConfigPanel .bot-config-meta > div { display: flex; gap: 8px; }
+#botConfigPanel .bot-config-meta dt { flex: 0 0 96px; color: #6b7a94; }
+#botConfigPanel .bot-config-meta dd { margin: 0; min-width: 0; color: #1c2b4a; overflow-wrap: anywhere; }
+#botConfigPanel .bot-config-note { margin: 10px 0 0; color: #8391a8; font-size: 11px; line-height: 1.5; }
+@media (max-width: 700px) {
+  #botConfigPanel { right: 10px; bottom: 10px; }
+  #botConfigPanel .bot-config-meta dt { flex-basis: 78px; }
+}

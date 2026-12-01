@@ -39,7 +39,7 @@ describe("portfolio content", () => {
     expect(getItem("usage-platform")?.visualLabel).toContain("虚构数据");
     expect(getItem("usage-platform")?.gallery).toHaveLength(1);
     expect(getItem("usage-platform")?.externalUrl).toBe(
-      "./demo/usage-platform.html",
+      "./demo/usage-platform-full/index.html",
     );
   });
 

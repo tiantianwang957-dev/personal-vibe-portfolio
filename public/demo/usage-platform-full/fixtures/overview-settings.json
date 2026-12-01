@@ -1,0 +1,20 @@
+{
+  "revision": 0,
+  "data": {
+    "topN": 3,
+    "bottomN": 3,
+    "topColor": "#dcfce7",
+    "bottomColor": "#fde2e2",
+    "emphasisColor": "#ffe6bf",
+    "headerColor": "#dceaf7",
+    "fontSize": 14,
+    "showNationalRank": true,
+    "emphasisMetricIds": [
+      "appointment",
+      "scanQueue",
+      "abnormal",
+      "conversion",
+      "taskComplete"
+    ]
+  }
+}

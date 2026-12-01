@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="app-version" content="3.5.187">
+<title>汽车系统使用率数据平台 · 公开脱敏演示</title>
+<link rel="stylesheet" href="./public-demo.css?v=1"><script src="./static-demo.js?v=1"></script>
+<link rel="stylesheet" href="./styles.css?v=3.5.187"><link rel="stylesheet" href="./period-ui.css?v=3.5.187"><link rel="stylesheet" href="./overview.css?v=3.5.187"><link rel="stylesheet" href="./workflow-ui.css?v=3.5.187"><link rel="stylesheet" href="./role-ui.css?v=3.5.187"><link rel="stylesheet" href="./card-modes.css?v=3.5.187"><link rel="stylesheet" href="./refresh-ui.css?v=3.5.187"><link rel="stylesheet" href="./automation-refresh.css?v=3.5.187"><link rel="stylesheet" href="./native-card-preview.css?v=3.5.187"><link rel="stylesheet" href="./user-manual-dialog.css?v=3.5.187"><link rel="stylesheet" href="./issue-feedback.css?v=3.5.187"><link rel="stylesheet" href="./usage-monitor.css?v=3.5.187"><link rel="stylesheet" href="./usage-action-ui.css?v=3.5.187"><link rel="stylesheet" data-bot-config-css href="./bot-config.css?v=3.5.187"></head><body data-role="viewer" data-locked="true"><div class="app">
+<aside class="sidebar"><div class="brand"><strong>汽车系统使用率</strong><span>系统使用 × 经营转化 × 行动闭环</span></div><button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="收起侧栏" aria-expanded="true" title="收起侧栏"><span class="sidebar-toggle-icon" aria-hidden="true">«</span><span class="sidebar-toggle-text">收起侧栏</span></button><nav class="nav"><button class="active" data-view="overview">◉ <span>运营总览</span></button><button data-view="ranking">▥ <span>详细信息</span></button><button data-view="diagnosis" hidden>◇ <span>指标管理</span></button><button data-view="push" hidden>↗ <span>京ME推送管理</span></button><button data-view="workflow">✓ <span>数据与行动</span></button><button data-view="people" hidden>◈ <span>人员配置</span></button><button data-view="issues" hidden>⚑ <span>问题反馈</span></button><button data-view="usage" hidden>◫ <span>使用监控</span></button></nav><div class="side-note">正在读取数据周期…</div></aside>
+<main class="main"><header class="topbar"><div class="title"><h1 id="pageTitle">汽车系统使用率数据平台</h1><p id="pageSubtitle">运营总览 · 2026年7月月度</p></div><div class="controls"><button class="ghost-btn" id="openIssueFeedback" type="button">问题反馈</button><button class="ghost-btn" id="openUserManual" type="button" aria-haspopup="dialog" aria-controls="userManualDialog" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v15M3 4.5c3.5-.8 6.5-.1 9 1.5 2.5-1.6 5.5-2.3 9-1.5v14c-3.5-.8-6.5-.1-9 1.5-2.5-1.6-5.5-2.3-9-1.5z"/></svg><span>使用手册</span></button><button class="ghost-btn" id="openAccessApplication" type="button">申请角色</button><button class="ghost-btn" id="viewerLogout" type="button">退出登录</button><button class="ghost-btn" id="adminUnlock" type="button">管理员登录</button><button class="ghost-btn" id="adminPasswordChange" type="button" hidden>管理密码</button><button class="ghost-btn" id="adminLogout" type="button" hidden>退出管理</button><button class="primary-btn admin-only hidden" id="topPush" type="button">推送京ME</button></div></header>
+<div class="content"><div class="simulation-banner"><strong>正在加载数据…</strong><span>真实数据加载后显示当前周期来源说明。</span><span class="role-pill" id="rolePill">正在确认权限…</span></div>
+<section class="view active" id="view-overview">
+  <div class="section-head"><div><h2>运营总览</h2><p>先看前三 / 后三，再查看全量指标；点击对象进入明细和下钻。</p></div><div class="wf-actions"><button class="ghost-btn" id="toggleMissingMetrics" type="button">显示待补数指标</button><span class="badge history" id="matrixDataBadge">七月历史汇总</span></div></div>
+  <div class="notice" id="matrixNotice"></div>
+  <div class="panel overview-filter-panel"><div class="overview-filters"><label>时间口径<select class="control" id="periodType"></select></label><label>数据周期<select class="control" id="dataMonth"></select></label><label>对象层级<select class="control" id="globalLevel" aria-label="对象层级"><option value="region">战区</option><option value="supervisor">督导</option><option value="store">门店</option></select></label>
+    <label id="matrixRegionField">所属战区<select class="control" id="matrixRegion" aria-describedby="overviewFilterHint"></select></label>
+    <label id="matrixSupervisorField">负责督导<select class="control" id="matrixSupervisor" aria-describedby="overviewFilterHint"></select></label>
+    <label class="overview-search">搜索对象<input class="control" id="matrixSearch" placeholder="搜索战区 / 督导 / 门店"></label>
+  </div><p class="overview-filter-hint" id="overviewFilterHint"></p></div>
+  <section class="overview-rankings" aria-label="前三名与后三名">
+    <div class="overview-rank-heading"><div><h3>前三 / 后三</h3><p id="overviewScope" aria-live="polite"></p></div><div class="overview-rank-controls">
+      <label class="overview-metric-label">排名指标<select class="control" id="overviewMetric"></select></label><button type="button" class="ghost-btn" id="overviewFullRanking">查看完整排行 →</button>
+    </div></div><div class="overview-extremes" id="overviewExtremes"></div><p class="overview-rank-hint" id="overviewRankHint"></p>
+  </section>
+  <div class="panel matrix-detail-panel"><div class="panel-head matrix-detail-head"><h3>全量指标明细</h3><div class="group-toggles" id="groupToggles"></div></div><div class="matrix-period-row"><span id="matrixPeriodLabel">数据所属周期：正在读取</span></div><div id="matrixContent"></div></div>
+</section>
+<section class="view" id="view-ranking"><div class="section-head"><div><h2>详细信息</h2><p>选择维度和范围查看排名；督导可按战区筛选，门店可按战区和督导筛选。</p></div><span class="badge sim" id="rankDataBadge">正在读取周期</span></div><div class="toolbar detail-period-toolbar"><label>时间口径<select class="control" id="detailPeriodType"></select></label><label>数据周期<select class="control" id="detailPeriodKey"></select></label><div class="seg" id="levelTabs"><button class="active" data-level="region">战区</button><button data-level="supervisor">督导</button><button data-level="store">门店</button></div><label class="rank-scope-filter" id="rankRegionField" hidden>战区筛选<input class="control" id="rankRegionFilter" type="search" list="rankRegionOptions" placeholder="全部战区，可输入搜索" autocomplete="off"><datalist id="rankRegionOptions"></datalist></label><label class="rank-scope-filter" id="rankSupervisorField" hidden>督导筛选<input class="control" id="rankSupervisorFilter" type="search" list="rankSupervisorOptions" placeholder="全部督导，可输入搜索" autocomplete="off"><datalist id="rankSupervisorOptions"></datalist></label><select class="control" id="rankMetric"></select><span class="badge history">当前筛选范围内排名</span><div class="crumbs" id="crumbs"></div></div><div class="notice" id="rankNotice"></div><div class="ranking-layout ranking-layout-inline"><article class="panel ranking-main"><div class="panel-head"><h3 id="rankTitle">战区综合排名</h3><span id="rankCount"></span></div><div id="rankContent"></div></article><aside class="panel ranking-detail-panel" aria-labelledby="rankDetailTitle"><div class="panel-head"><h3 id="rankDetailTitle">对象详细信息</h3></div><div id="rankDetail" aria-live="polite"></div></aside></div></section>
+<section class="view" id="view-diagnosis">
+  <div class="section-head"><div><h2>指标管理</h2><p>诊断、统计口径和数据维护合并在这里；修改会更新当前看板，已发卡片保持原快照。</p></div><span class="badge history" id="diagnosisScope"></span></div>
+  <div class="subtabs management-tabs" id="managementTabs"></div>
+  <p class="form-message" id="managementMessage" role="status"></p>
+  <div data-management-panel="diagnosis"><div class="metric-tabs" id="domainTabs"></div><div class="metric-grid" id="metricGrid"></div></div>
+  <div data-management-panel="maintenance" hidden>
+    <div class="maintenance-layout">
+      <article class="panel maintenance-catalog"><div class="panel-head"><div><h3>选择维护指标</h3><small>先选择指标，再在右侧编辑定义或补录数据；两类修改分别保存并留痕。</small></div><button class="primary-btn" id="addMetric" type="button">＋ 新增指标</button></div><div id="metricAdminList" class="maintenance-metric-list"></div></article>
+      <div class="maintenance-main">
+        <article class="panel maintenance-definition"><div class="panel-head"><div><h3 id="selectedMetricTitle">指标定义</h3><small id="selectedMetricMeta"></small></div><span class="badge" id="selectedMetricStatus"></span></div><p id="selectedMetricDefinition" class="maintenance-definition-text"></p><div class="maintenance-definition-actions"><button class="ghost-btn" id="editSelectedMetric" type="button">编辑指标定义</button></div></article>
+        <article class="panel admin-data-panel"><div class="panel-head"><div><h3>数据补录 / 修正</h3><small id="dataAdminCounts"></small></div></div>
+          <form id="dataEditForm" class="admin-form-grid"><input type="hidden" id="dataRevision">
+            <label>时间口径<select class="control" id="dataEditPeriodType"><option value="week">周度</option><option value="month">月度</option><option value="snapshot">最近一天</option></select></label><label>周期标识<input class="control" id="dataEditPeriodKey" list="knownPeriods" required maxlength="32" placeholder="月份 YYYY-MM / 日期 YYYY-MM-DD / 周起止日期"><datalist id="knownPeriods"></datalist><small id="dataEditPeriodHint"></small></label><label>对象层级<select class="control" id="dataObjectLevel"><option value="store">门店</option><option value="supervisor">督导</option><option value="region">战区</option></select></label>
+            <label>对象<select class="control" id="dataObject" required></select></label><label>当前指标<select class="control" id="dataMetric" required></select><small>切换这里的指标，会同步左侧选中项和指标定义。</small></label>
+            <div class="full current-data"><span id="currentDataValue"></span><button class="ghost-btn" id="readCurrentMonth" type="button">读取该周期当前值</button></div>
+            <p class="full maintenance-data-status" id="dataMaintenanceStatus"></p>
+            <label>新数值<input class="control" type="number" min="0" step="any" id="dataEditValue" required><small id="dataValueHint"></small></label><label class="checkbox-label"><input type="checkbox" id="dataMissing">标记缺数（不参与评分）</label>
+            <label class="full">修改原因<textarea class="control" id="dataEditReason" rows="2" required maxlength="300" placeholder="必填：说明数据来源或修正原因"></textarea></label>
+            <div class="full"><button class="primary-btn" id="dataSaveButton" type="submit">确认保存数据修改</button><p class="form-message" id="dataEditMessage" role="status"></p></div>
+          </form>
+        </article>
+      </div>
+    </div>
+  </div>
+  <div data-management-panel="audit" hidden><article class="panel admin-data-panel"><div class="panel-head"><h3 id="auditTitle">指标修改记录</h3><small id="auditHint">保留指标定义、口径及启停配置变更</small></div><div class="admin-form-grid"><label id="auditTypeField">记录分类<select id="auditType" class="control"><option value="all">全部记录</option><option value="manual">手动改数</option><option value="automatic_import">自动导入</option><option value="metric">指标配置</option><option value="import">历史批量维护</option><option value="other">其他历史记录</option></select></label><p id="auditSummary" role="status"></p></div><div id="auditList"></div><div class="wf-pagination"><button class="ghost-btn" id="auditPrev">上一页</button><span id="auditPage"></span><button class="ghost-btn" id="auditNext">下一页</button></div></article></div>
+  <div data-management-panel="access" hidden>
+    <div class="access-layout">
+      <article class="panel admin-data-panel"><div class="panel-head"><div><h3>管理员名单</h3><small id="accessSummary">按公司ERP账号授权；名单外账号即使知道密码也无法解锁。</small></div><button class="primary-btn" id="newAdminMember" type="button">＋ 新增管理员</button></div><div id="accessMemberList"></div></article>
+      <article class="panel admin-data-panel"><div class="panel-head"><div><h3 id="accessFormTitle">新增管理员</h3><small>正常登录后 6 小时内无操作会自动退出；期间每次操作都会顺延 6 小时。撤销授权或停用账号后，下次请求立即按最新权限校验。</small></div></div><form id="accessMemberForm" class="admin-form-grid"><input type="hidden" id="accessRevision"><label>ERP账号<input class="control" id="accessErp" required maxlength="64" autocomplete="off" placeholder="例如 demo.member"></label><label>管理员级别<select class="control" id="accessLevel"></select></label><label>账号状态<select class="control" id="accessActive"><option value="true">启用</option><option value="false">停用</option></select></label><label class="full">变更原因<textarea class="control" id="accessReason" required minlength="2" maxlength="300" rows="3" placeholder="必填：说明新增、停用或调整权限的原因"></textarea></label><div class="full"><button class="primary-btn" type="submit">保存权限变更</button><p class="form-message" id="accessMessage" role="status"></p></div></form></article>
+    </div>
+    <article class="panel admin-data-panel"><div class="panel-head"><h3>权限变更记录</h3><small>仅最高权限管理员可查看，记录操作人、时间、原因和变更前后状态</small></div><div id="accessAuditList"></div><div class="wf-pagination"><button class="ghost-btn" id="accessAuditPrev">上一页</button><span id="accessAuditPage"></span><button class="ghost-btn" id="accessAuditNext">下一页</button></div></article>
+  </div>
+</section>
+<section class="view" id="view-workflow">
+  <div class="section-head"><div><span class="wf-kicker">SYSTEM USAGE / ACTIONS</span><h2>数据与行动</h2><p>整改追踪看环比与效果，全量与审批看全部记录与审阅。</p></div><div class="wf-actions"><button class="ghost-btn hidden" id="wfSettingsButton">规则与人员配置</button><button class="primary-btn" id="wfRefresh">刷新记录</button></div></div>
+  <nav class="wf-subnav" id="wfSubTabs" role="tablist" aria-label="数据与行动子页">
+    <button type="button" class="wf-subnav-card active" id="wfTabTracking" data-wf-subtab="tracking" role="tab" aria-selected="true" aria-controls="wfPanelTracking">
+      <span class="wf-subnav-icon" aria-hidden="true">📈</span>
+      <span class="wf-subnav-body"><strong>整改追踪</strong><small>查看指标／战区环比、整改动作与评论</small></span>
+    </button>
+    <button type="button" class="wf-subnav-card" id="wfTabWorkbench" data-wf-subtab="workbench" role="tab" aria-selected="false" aria-controls="wfPanelWorkbench">
+      <span class="wf-subnav-icon" aria-hidden="true">🗂️</span>
+      <span class="wf-subnav-body"><strong>全量与审批</strong><small>处理整改审核、退回与数据异议</small></span>
+    </button>
+  </nav>
+  <div data-wf-panel="tracking" id="wfPanelTracking" role="tabpanel" aria-labelledby="wfTabTracking" tabindex="0">
+    <nav class="seg rectify-section-tabs" id="rectifySectionTabs" aria-label="整改追踪内容">
+      <button type="button" class="active" data-rectify-section="board">整改追踪 · 可视化看板</button>
+      <button type="button" data-rectify-section="plans">整改方案与评论</button>
+    </nav>
+    <div data-rectify-section-panel="board">
+    <article class="panel rectify-filter-panel">
+      <div class="panel-head"><div><h3>整改追踪 · 可视化看板</h3><small id="rectifyScope">按当前账号职责展示</small></div><div class="seg" id="rectifyView"><button type="button" data-rectify-view="metric" class="active">指标视图</button><button type="button" data-rectify-view="region">战区视图</button></div></div>
+      <form id="rectifyFilterForm" class="rectify-filters">
+        <label>时间口径<select class="control" name="periodType" id="rectifyPeriodType"></select></label>
+        <label>数据周期<select class="control" name="periodKey" id="rectifyPeriodKey"></select></label>
+        <label id="rectifyMetricField">指标<select class="control" name="metricId" id="rectifyMetric"></select></label>
+        <label id="rectifyLevelField">对象层级<select class="control" name="level" id="rectifyLevel"><option value="region">战区</option><option value="supervisor">督导</option><option value="store">门店</option></select></label>
+        <label id="rectifyObjectField">具体对象<select class="control" name="objectId" id="rectifyObject"></select></label>
+        <div class="rectify-filter-actions"><button class="primary-btn" type="submit">查询</button><button class="ghost-btn" type="button" data-rectify-clear>重置</button></div>
+      </form>
+      <p class="refresh-note" id="rectifyNotice">环比向前寻找最近一个有数据的同口径周期；节假日缺数周期自动跳过，缺数不按 0 计算，周度不与月度混用。</p>
+    </article>
+    <div class="wf-summary" id="rectifySummary"></div>
+    <article class="panel"><div id="rectifyBoard"><div class="empty">正在读取环比数据…</div></div></article>
+    </div>
+    <div data-rectify-section-panel="plans" hidden>
+    <article class="panel rectify-plan-panel">
+      <div class="panel-head"><div><h3>整改方案与评论</h3><small id="rectifyPlanScope">按当前账号职责展示</small></div><small>上方「指标视图／战区视图」同时控制环比看板、筛选、方案与评论</small></div>
+      <form id="rectifyPlanFilterForm" class="rectify-filters">
+        <label>时间范围<select class="control" name="range" id="rectifyPlanRange"><option value="all">全部时间</option><option value="week">周度</option><option value="month">月度</option></select></label>
+        <label id="rectifyPlanPeriodField" hidden>具体周期<select class="control" name="periodKey" id="rectifyPlanPeriod"></select></label>
+        <label>指标<select class="control" name="metricId" id="rectifyPlanMetric"></select></label>
+        <label id="rectifyPlanRegionField" hidden>战区<select class="control" name="regionId" id="rectifyPlanRegion"></select></label>
+        <div class="rectify-filter-actions"><button class="primary-btn" type="submit">查询</button><button class="ghost-btn" type="button" data-rectify-plan-clear>重置</button><button class="ghost-btn" type="button" id="rectifyPlanRefresh">刷新</button></div>
+      </form>
+      <p class="refresh-note" id="rectifyPlanNotice">默认展示账号权限范围内的全部历史方案；视图跟随顶部按钮：指标视图只看业务指标负责人／产品负责人填写的指标级方案，战区视图只看战区负责人填写的对象级方案。每张方案卡默认显示最近评论。</p>
+    </article>
+    <article class="panel"><div id="rectifyPlanBoard"><div class="empty">点击“整改方案与评论”后读取方案。</div></div><div class="wf-pagination" id="rectifyPlanPager" hidden><button class="ghost-btn" type="button" id="rectifyPlanPrev">上一页</button><span id="rectifyPlanPage"></span><button class="ghost-btn" type="button" id="rectifyPlanNext">下一页</button></div></article>
+    </div>
+  </div>
+  <div data-wf-panel="workbench" id="wfPanelWorkbench" role="tabpanel" aria-labelledby="wfTabWorkbench" tabindex="0" hidden>
+    <div class="wf-summary" id="wfSummary"></div>
+    <article class="panel"><div class="panel-head"><div class="seg" id="wfTabs"><button class="active" data-wf-tab="all">可见记录</button><button data-wf-tab="mine">我的数据</button><button data-wf-tab="review">审核列表</button><button data-wf-tab="dispute">待我核查</button><button data-wf-tab="hidden">已隐藏记录</button></div><small id="wfIdentity"></small></div><div id="wfList"></div><div class="wf-pagination"><button class="ghost-btn" id="wfPrev">上一页</button><span id="wfPage"></span><button class="ghost-btn" id="wfNext">下一页</button></div></article><p id="wfMessage" class="form-message" aria-live="polite"></p>
+  </div>
+</section>
+<section class="view" id="view-issues">
+  <div class="section-head"><div><span class="wf-kicker">FEEDBACK CENTER</span><h2>问题反馈</h2><p>集中查看所有用户提交的问题、所在页面、截图和处理状态。</p></div><div class="wf-actions"><button class="ghost-btn" id="issueCenterRefresh" type="button">刷新</button><button class="primary-btn" id="issueCenterExport" type="button">导出 Excel</button></div></div>
+  <div class="issue-center-summary" id="issueCenterSummary"></div>
+  <article class="panel issue-center-panel"><div class="issue-center-filters"><label>搜索未解决问题<input class="control" id="issueCenterSearch" placeholder="搜索 ERP、页面或问题描述"></label></div><p class="form-message" id="issueCenterMessage" role="status"></p><div id="issueCenterList"><div class="empty">正在读取未解决问题…</div></div></article>
+</section>
+<section class="view" id="view-usage">
+  <div class="section-head"><div><span class="wf-kicker">USAGE ANALYTICS</span><h2>使用监控</h2><p>访问与点击按实际发生日期筛选；送达、提交和审核按卡片的数据所属周期筛选。</p></div><div class="usage-filters"><label>快捷范围<select class="control" id="usageQuickRange"><option value="1">今日</option><option value="7" selected>近7天</option><option value="30">近30天</option><option value="all">至今</option></select></label><label>整改周期口径<select class="control" id="usagePeriodType"><option value="">全部周期</option><option value="week">周度</option><option value="month">月度</option></select></label><label>数据所属周期<select class="control" id="usagePeriodKey" disabled><option value="">全部周期</option></select></label><label>开始日期<input class="control" id="usageFrom" type="date"></label><label>结束日期<input class="control" id="usageTo" type="date"></label><button class="ghost-btn" id="usageMonitorRefresh" type="button">刷新</button></div></div>
+  <div class="usage-cards usage-global-cards" id="usageGlobalCards"></div>
+  <nav class="usage-tabs" id="usageTabs" role="tablist" aria-label="使用监控子页"></nav>
+  <div class="usage-cards" id="usageMonitorCards"></div>
+  <p class="usage-note" id="usageMonitorNote" role="status"></p>
+  <div id="usageMonitorBody"><div class="empty">选择时间范围后读取使用数据</div></div>
+  <div id="usageDrawer" class="usage-drawer" hidden></div>
+</section>
+<section class="view" id="view-push">
+      <div class="section-head"><div><h2>京ME推送与反馈闭环</h2><p>管理员按配置规则推送分项数据卡片，接收人分别填写，由对应管理员审核；通过后按配置分发结果。</p></div><div class="wf-actions"><button type="button" class="ghost-btn" id="pushRulesHelp">推送说明</button><span class="badge sim" id="pushDatasetBadge">正在加载数据…</span></div></div>
+      <div class="push-summary" id="pushSummary"></div>
+      <div class="push-grid">
+        <article class="panel">
+          <div class="panel-head"><h3>新建数据卡片</h3><span>按当前数据口径生成</span></div>
+          <form id="pushForm" class="push-form"><label>卡片类型<select class="control" id="pushCardType"><option value="bulletin">数据通报卡 · 选指标，只看数据</option><option value="ranking_bulletin">排名通报卡 · 个人 / 群聊，单表分页</option><option value="feedback">私聊整改反馈卡 · 全国前三表扬、全国后三整改</option><option value="product_feedback">产品指标整改卡 · 战区前三后三，逐指标填写</option><option value="business_feedback">业务指标整改卡 · 战区前三后三，逐指标填写</option></select><small class="push-cardtype-status" id="pushCardTypeStatus" role="status" hidden></small></label>
+            <label class="push-period-field">数据时间口径<select class="control" id="pushPeriodType"><option value="month">月度</option><option value="week">周度</option></select></label>
+            <label class="push-period-field">数据周期<select class="control" id="pushPeriodKey"></select><small>只展示已有真实数据的历史周期；选择后立即用于预览和推送。</small></label>
+            <label>接收目标<select class="control" id="pushDestinationKind"><option value="person">个人</option><option value="group">群聊（仅通报卡）</option></select></label>
+            <label id="pushGroupLabel" class="push-group-field" hidden><span>通报群聊</span><div class="push-group-toolbar"><select class="control" id="pushGroup"><option value="">请读取群配置</option></select><button class="ghost-btn" id="reloadPushGroups" type="button">读取群配置</button></div></label>
+            <label>手动追加推送人 ERP（可多位）<textarea class="control" id="pushRecipient" maxlength="1300" rows="2" placeholder="选填；人员配置之外需要增加接收人时填写，支持逗号、空格或换行"></textarea></label>
+            <label>对象层级<select class="control" id="pushLevel"><option value="region">战区</option><option value="supervisor">督导</option><option value="store">门店</option></select></label>
+            <p id="pushModeHelp" class="full"></p><label id="pushObjectLabel"><span id="pushObjectCaption">数据对象（整体指标）</span><select class="control" id="pushObject"></select></label>
+            <label>整改截止时间（选填 · 北京时间）<input class="control" id="pushDeadline" type="datetime-local"><small>不填：按人员配置中的下一周数据更新时间</small></label>
+            <fieldset><legend>通报指标（可选择）</legend><div class="metric-checks" id="pushMetrics"></div></fieldset>
+            <label class="full">备注<textarea class="control" id="pushNotes" maxlength="300" rows="3" placeholder="例如：请核对指标，如有异议请在卡片内反馈。"></textarea></label>
+            <div class="push-actions full"><button class="ghost-btn" id="previewPush" type="button">预览卡片</button><button class="primary-btn" type="submit">推送卡片</button></div>
+          </form>
+          <div class="form-message" id="pushMessage" aria-live="polite"></div>
+        </article>
+        <aside class="panel"><div class="panel-head"><h3>卡片预览</h3><span>实际效果以京ME为准</span></div><div class="card-preview" id="cardPreview"><div class="empty">选择对象后点击“预览卡片”</div></div></aside>
+      </div>
+      <article class="panel history-panel"><div class="panel-head"><h3>推送与回执记录</h3><div class="wf-actions"><button class="ghost-btn" id="rectifyNotifyRefresh" type="button">评论通知记录</button><button class="ghost-btn" id="refreshHistory" type="button">刷新</button></div></div><p class="refresh-note">此处记录发送结果、点击确认、整改提交和审核，不是消息已读名单。目前尚未接入京ME已读人员查询；发送成功不代表对方已读。整改评论的即时通知记录仍保留在这里，只记录通知了谁、成功或失败。</p><form id="pushHistoryFilters" class="history-filter-bar"><label>搜索全部历史记录<input class="control" id="pushHistoryKeyword" type="search" maxlength="120" placeholder="ERP／群聊／群号／卡片／指标／批次号"></label><label>卡片类型<select class="control" id="pushHistoryCardType"><option value="">全部卡片类型</option></select></label><label>开始日期<input class="control" id="pushHistoryDateFrom" type="date"></label><label>结束日期<input class="control" id="pushHistoryDateTo" type="date"></label><button type="submit" class="primary-btn">查询</button><button type="button" class="ghost-btn" id="pushHistoryReset">重置</button></form><div id="pushHistory"></div><div id="rectifyNotifyLog" hidden></div></article>
+    </section>
+    </div></main></div>
+<dialog class="wf-dialog" id="wfDetail"><div class="wf-dialog-bar"><b>处理详情</b><button class="ghost-btn" data-close-dialog type="button" aria-label="关闭详情">关闭 ×</button></div><div id="wfDetailBody"></div></dialog>
+<dialog class="wf-dialog push-rules-dialog" id="pushRulesDialog"><div class="wf-dialog-bar"><b>整改反馈卡与整改追踪卡分流规则</b><button class="ghost-btn" id="closePushRules" type="button" aria-label="关闭推送说明">关闭 ×</button></div><div class="push-rules-body">
+  <section><h3>一、先判断本周期是否需要整改</h3><p>每周生成卡片时，系统先按本周期真实数据判断指标是否需要整改，再查询该接收人此前对同一指标填写的正式整改记录。以下规则同时适用于私聊整改反馈卡、产品指标整改卡和业务指标整改卡。</p></section>
+  <section><h3>二、进入整改反馈卡</h3><ul><li><b>以前从未填写：</b>本周期生成新的整改任务，要求填写新的原因、整改方式和预计完成时间。</li><li><b>以前方案已经到期：</b>旧方案不再用于本周期，生成新的整改任务并重新填写。</li><li><b>以前填写不完整：</b>缺少原因、整改方式或预计完成时间时，仍进入整改反馈卡。</li></ul></section>
+  <section><h3>三、进入整改追踪卡</h3><p>以前已经完整填写原因、整改方式和预计完成时间，审核已经通过或该任务无需审核，并且预计完成时间在本次推送时尚未到期，则本周期不重复生成整改反馈任务，改为进入整改追踪卡，向反馈人展示整改前后数据及动作是否有效。</p></section>
+  <section><h3>四、继续等待原审核</h3><p>以前已经提交但仍在待审核，或审核退回后尚未重新完成的，继续关联原整改任务，不新建本周期任务，也不提前进入整改追踪。</p></section>
+  <section><h3>五、无需反馈与统计口径</h3><p>本周期不需要填写整改的指标显示“无需反馈”，不计入待填写人数。整改填写率＝已填写人数 ÷ 应填写人数；无需反馈的人和指标不进入分母。</p></section>
+  <section><h3>六、整改追踪发送设置</h3><p>整改追踪只由已启用的定时安排触发。调整入口：京ME推送管理 → 自动推送 → 自动推送配置 → 整改跟进自动通晒。没有已启用安排时不会发送。</p></section>
+  <section><h3>七、接收范围与记录</h3><p>接收人按当前人员配置和指标权限实时计算。发送结果在“推送与回执记录”查看；整改追踪的任务、指标、目标周期、接收人和结果在“自动推送 → 下周通晒流水”查看。</p></section>
+</div></dialog>
+<dialog class="wf-dialog role-dialog viewer-entry" id="viewerLoginDialog"><form id="viewerLoginForm" class="role-form"><h2>进入系统</h2><p>请输入 ERP 账号。系统会根据人员配置展示对应页面；持续操作会自动续期，连续 3 小时无操作后需重新进入。</p><label>ERP 账号<input class="control" name="erp" id="viewerErp" autocomplete="username" pattern="[A-Za-z0-9._-]{2,64}" maxlength="64" required autofocus></label><p class="form-message" id="viewerLoginMessage" role="status"></p><button type="submit" class="primary-btn">进入平台</button></form></dialog>
+<dialog class="wf-dialog wf-config-dialog" id="wfConfig"><div class="wf-dialog-bar"><b>规则与人员配置</b><button class="ghost-btn" data-close-dialog type="button" aria-label="关闭配置">关闭 ×</button></div><form id="wfConfigForm"><div id="wfConfigBody"></div><footer class="wf-config-footer"><p id="wfConfigMessage" aria-live="polite"></p><button class="primary-btn" type="submit">保存配置</button></footer></form></dialog>
+    <dialog class="wf-dialog role-dialog" id="adminLoginDialog"><div class="wf-dialog-bar"><b>管理员入口</b><button type="button" class="ghost-btn" data-close-role-dialog aria-label="关闭管理登录">关闭 ×</button></div><form id="adminLoginForm" class="role-form"><p>已有管理员可输入管理密码解锁；未获得权限或需要调整菜单权限，可从这里提交普通管理员申请。</p><label>管理密码<input class="control" type="password" id="adminPassword" autocomplete="current-password" maxlength="128" required></label><p id="adminPasswordRevealRow" hidden><button type="button" class="ghost-btn" id="revealAdminPassword">查看管理员密码</button><output id="revealedAdminPassword" class="form-message"></output></p><p class="form-message" id="adminLoginMessage" role="status"></p><button type="submit" class="primary-btn">解锁管理员版</button><button type="button" class="ghost-btn" id="openAdminApplication">申请／调整管理员权限</button><small>申请只支持普通管理员角色，由平台负责人审核；申请状态和驳回原因会显示在申请窗口。</small></form></dialog>
+    <dialog class="wf-dialog role-dialog" id="adminApplicationDialog"><div class="wf-dialog-bar"><b>申请普通管理员权限</b><button type="button" class="ghost-btn" data-close-support>关闭 ×</button></div><form id="adminApplicationForm" class="role-form"><label>ERP账号<input class="control" name="erp" readonly></label><label>角色<input class="control" value="普通管理员" readonly></label><fieldset class="permission-checks"><legend>申请菜单权限</legend><div id="adminApplicationPermissions"></div></fieldset><label>申请原因<textarea class="control" name="reason" required minlength="2" maxlength="300" rows="3"></textarea></label><p id="adminApplicationStatus" class="form-message" role="status"></p><button type="submit" class="primary-btn">提交申请</button></form><div id="adminApplicationHistory"></div></dialog>
+    <dialog class="wf-dialog role-dialog" id="issueFeedbackDialog"><div class="wf-dialog-bar"><b>问题反馈</b><button type="button" class="ghost-btn" data-close-support>关闭 ×</button></div><form id="issueFeedbackForm" class="role-form"><label>问题描述（必填）<textarea class="control" name="description" required minlength="2" maxlength="2000" rows="5" placeholder="请描述遇到的问题、期望结果和实际结果，例如：切到周度后运营总览数据没有变化"></textarea></label><label>所在页面／功能（自动识别，可直接修改）<div class="issue-page-row"><input class="control" id="issuePageLabel" name="pageLabel" list="issuePageOptions" maxlength="120" required placeholder="例如：运营总览 › 前三 / 后三"><button type="button" class="ghost-btn" id="issuePageResync">重新识别</button></div><datalist id="issuePageOptions"></datalist><small class="issue-hint" id="issuePageHint"></small></label><label>补充说明（选填）<textarea class="control" name="contact" maxlength="200" rows="2" placeholder="选填：联系方式、复现步骤、期望结果等补充信息"></textarea></label><label>截图（选填，最多3张，每张不超过5MB）<input class="control" name="screenshots" type="file" accept="image/png,image/jpeg" multiple><div class="issue-shots" id="issueShotPreview"></div></label><p id="issueFeedbackStatus" class="form-message" role="status"></p><div class="issue-actions"><button type="submit" class="primary-btn">提交问题</button><a class="ghost-btn dm-link" id="issueDmOwner" role="button" href="#" title="点击直接唤起京ME桌面客户端并打开与该负责人的私聊">在京ME里私聊负责人</a></div><p class="issue-hint" id="issueDmHint">点击会唤起京ME桌面客户端与该负责人私聊（浏览器首次会询问，选“打开”）；若浏览器没有弹窗，账号已自动复制，可在京ME里搜索发起私聊，或用 D 盘的「京ME私聊负责人.cmd」一键打开。</p></form><div id="issueFeedbackHistory"></div></dialog>
+<dialog class="wf-dialog role-dialog" id="passwordChangeDialog"><div class="wf-dialog-bar"><b>管理分级密码</b><button type="button" class="ghost-btn" data-close-role-dialog aria-label="关闭修改密码">关闭 ×</button></div><form id="passwordChangeForm" class="role-form"><p>仅最高权限管理员 demo.owner 可修改普通与高权限管理密码。修改后已有会话继续有效，新解锁使用新密码。</p><label id="passwordLevelField">密码级别<select class="control" name="level" id="passwordLevel"></select></label><label>原密码<input class="control" type="password" name="oldPassword" autocomplete="current-password" required maxlength="128"></label><label>新密码<input class="control" type="password" name="newPassword" autocomplete="new-password" minlength="12" maxlength="128" required></label><label>确认新密码<input class="control" type="password" name="confirmPassword" autocomplete="new-password" minlength="12" maxlength="128" required></label><label>修改原因<textarea class="control" name="reason" required minlength="2" maxlength="300" rows="2" placeholder="必填：说明本次修改原因"></textarea></label><p class="form-message" id="passwordChangeMessage" role="status"></p><button class="primary-btn" type="submit">更新密码</button></form></dialog>
+<dialog class="metric-detail-dialog" id="metricDetailDialog" aria-labelledby="metricDetailTitle"><div class="wf-dialog-bar"><b id="metricDetailTitle">指标详情</b><button type="button" class="ghost-btn" id="metricDetailClose" aria-label="关闭指标详情" autofocus>关闭 ×</button></div><div class="metric-detail-body" id="metricDetailBody"></div><footer class="metric-detail-footer"><span>维护信息与看板共用同一份指标配置</span><button type="button" class="primary-btn" id="metricDetailMaintain">前往指标与数据维护</button></footer></dialog>
+<dialog class="wf-dialog wf-config-dialog" id="metricEditDialog"><div class="wf-dialog-bar"><b id="metricEditTitle">编辑指标</b><button type="button" class="ghost-btn" data-close-metric-dialog aria-label="关闭指标编辑">关闭 ×</button></div><form id="metricEditForm"><div id="metricEditFields"></div><footer class="wf-config-footer"><p class="form-message" id="metricEditMessage" role="status"></p><button class="primary-btn" type="submit">保存指标</button></footer></form></dialog>
+
+<link rel="stylesheet" href="./offline-mode.css?v=1"><script src="./offline-mode.js?v=1" defer></script><script src="./scoring.js?v=3.5.187" defer></script><script src="./overview.js?v=3.5.187" defer></script><script src="./app.js?v=3.5.187" defer></script><script src="./workflow-ui.js?v=3.5.187" defer></script><script src="./management-ui.js?v=3.5.187" defer></script><script src="./access-policy-ui.js?v=3.5.187" defer></script><script src="./automation-ui.js?v=3.5.187" defer></script><script src="./owner-multiselect.js?v=3.5.187" defer></script><script src="./card-modes-ui.js?v=3.5.187" defer></script><script src="./access-refresh-ui.js?v=3.5.187" defer></script><script src="./automation-refresh-ui.js?v=3.5.187" defer></script><script src="./native-card-preview.js?v=3.5.187" defer></script><script src="./rectify-ui.js?v=3.5.187" defer></script><script src="./sidebar-ui.js?v=3.5.187" defer></script><script src="./role-ui.js?v=3.5.187" defer></script><script src="./usage-monitor.js?v=3.5.187" defer></script><script src="./usage-action-ui.js?v=3.5.187" defer></script>
+<dialog id="userManualDialog" aria-labelledby="userManualTitle" aria-describedby="userManualDescription">
+  <header class="user-manual-bar"><div class="user-manual-title"><h2 id="userManualTitle">使用手册 <small>v3.5.187</small></h2><p id="userManualDescription">随时查阅操作说明，关闭后继续当前操作</p></div><div class="user-manual-actions"><a class="ghost-btn" id="userManualStandalone" href="./user-manual.html?v=3.5.187-manual38" target="_blank" rel="noopener noreferrer" aria-label="在新窗口打开完整使用手册">新窗口打开 ↗</a><button type="button" class="ghost-btn" id="closeUserManual" aria-label="关闭使用手册" autofocus>关闭 ×</button></div></header>
+  <div class="user-manual-body" id="userManualBody" aria-busy="false"><div id="userManualLoading"><span role="status" id="userManualStatus">正在加载使用手册…</span><button type="button" class="ghost-btn" id="userManualRetry" hidden>重新加载</button></div></div>
+</dialog>
+<script src="./user-manual-dialog.js?v=3.5.187" defer></script>
+    <script src="./product-workflow-ui.js?v=3.5.187"></script><script src="./support-ui.js?v=3.5.187" defer></script><article id="botConfigPanel" aria-label="机器人问答配置"></article>
+<script src="./bot-config-ui.js?v=3.5.187" defer></script></body></html>
+
+// refresh-access-ui-v1
+
+// refresh-auto-ui-v1
+
+// refresh-native-preview-v1
+
+// refresh-read-receipt-note-v1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

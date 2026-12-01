@@ -1,0 +1,3291 @@
+{
+  "from": "2026-11-25",
+  "to": "2026-12-01",
+  "allHistory": false,
+  "periodType": "month",
+  "periodKey": "2026-07",
+  "readReceiptSupported": false,
+  "readReceiptNote": "当前京ME机器人接口只返回送达卡片标识（cardMsgId／packetId），未提供可核验的个人真实已读查询；已读一律显示「暂无数据」，不用送达、查看详情或提交冒充。",
+  "factsComplete": true,
+  "factsNote": "",
+  "factCounts": {
+    "delivered": 0,
+    "detail": 0,
+    "submit": 0,
+    "approve": 0,
+    "review": 0
+  },
+  "factPeople": {
+    "delivered": 0,
+    "detail": 0,
+    "submit": 0,
+    "approve": 0,
+    "review": 0
+  },
+  "factUnlinked": {
+    "batchesWithoutDoc": [],
+    "workflowsWithoutBatch": [],
+    "deliveriesJudgedByPayloadSnapshot": [],
+    "detailsWithoutCardType": 0
+  },
+  "denominator": "delivered",
+  "denominatorNote": "当前按成功送达人数计算",
+  "exclusionNote": "已排除平台负责人、测试／模拟数据与管理员隐藏的记录；群聊发送不计入人员转化率。",
+  "cacheSeconds": 30,
+  "trendGranularity": "day",
+  "trendWindow": 30,
+  "trendDefaultDays": 7,
+  "trendSwitchDays": [
+    7,
+    30
+  ],
+  "tabs": [
+    {
+      "id": "overview",
+      "name": "总览",
+      "cards": {
+        "delivered": {
+          "value": 0,
+          "rate": null
+        },
+        "read": {
+          "value": null,
+          "supported": false
+        },
+        "detail": {
+          "value": 0,
+          "rate": null
+        },
+        "submit": {
+          "value": 0,
+          "rate": null
+        },
+        "approve": {
+          "value": 0,
+          "rate": null
+        }
+      },
+      "conversions": [
+        {
+          "id": "detail",
+          "name": "查看详情率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "查看详情人数 ÷ 应查看人数"
+        },
+        {
+          "id": "submit",
+          "name": "反馈提交率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "提交人数 ÷ 应提交人数"
+        },
+        {
+          "id": "approve",
+          "name": "审核完成率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "已审核人数 ÷ 应审核人数"
+        }
+      ],
+      "trend": [
+        {
+          "day": "2026-11-25",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 2
+        },
+        {
+          "day": "2026-11-26",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 3
+        },
+        {
+          "day": "2026-11-27",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 3
+        },
+        {
+          "day": "2026-11-28",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 3
+        },
+        {
+          "day": "2026-11-29",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 4
+        },
+        {
+          "day": "2026-11-30",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 4
+        },
+        {
+          "day": "2026-12-01",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 3
+        }
+      ],
+      "trendPeople": [
+        {
+          "day": "2026-11-02",
+          "entries": 3,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-03",
+          "entries": 3,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-04",
+          "entries": 3,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-05",
+          "entries": 4,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-06",
+          "entries": 4,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-07",
+          "entries": 3,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-08",
+          "entries": 3,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-09",
+          "entries": 3,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-10",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-11",
+          "entries": 3,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-12",
+          "entries": 3,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-13",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-14",
+          "entries": 3,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-15",
+          "entries": 3,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-16",
+          "entries": 3,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-17",
+          "entries": 4,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-18",
+          "entries": 4,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-19",
+          "entries": 3,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-20",
+          "entries": 3,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-21",
+          "entries": 3,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-22",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-23",
+          "entries": 3,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-24",
+          "entries": 3,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-25",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-26",
+          "entries": 3,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-27",
+          "entries": 3,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-28",
+          "entries": 3,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-29",
+          "entries": 4,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-30",
+          "entries": 4,
+          "pageViews": 3,
+          "clicks": 1
+        },
+        {
+          "day": "2026-12-01",
+          "entries": 3,
+          "pageViews": 2,
+          "clicks": 1
+        }
+      ],
+      "cardTypes": [
+        {
+          "cardType": "bulletin",
+          "name": "数据通报卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "ranking_bulletin",
+          "name": "排名通报卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "feedback",
+          "name": "私聊整改反馈卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "product_feedback",
+          "name": "产品指标整改卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "business_feedback",
+          "name": "业务指标整改卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        }
+      ],
+      "people": [
+        {
+          "erp": "demo.region",
+          "primaryRole": "region",
+          "roles": [
+            "region"
+          ],
+          "delivered": 0,
+          "read": null,
+          "detail": 0,
+          "submitDue": 0,
+          "submit": 0,
+          "reviewDue": 0,
+          "reviewed": 0,
+          "approve": 0,
+          "lastActionAt": "2026-12-01T06:00:00.000Z",
+          "pageViews": 4,
+          "clicks": 2
+        },
+        {
+          "erp": "demo.business",
+          "primaryRole": "business",
+          "roles": [
+            "business"
+          ],
+          "delivered": 0,
+          "read": null,
+          "detail": 0,
+          "submitDue": 0,
+          "submit": 0,
+          "reviewDue": 0,
+          "reviewed": 0,
+          "approve": 0,
+          "lastActionAt": "2026-12-01T03:00:00.000Z",
+          "pageViews": 5,
+          "clicks": 2
+        },
+        {
+          "erp": "demo.product",
+          "primaryRole": "product",
+          "roles": [
+            "product"
+          ],
+          "delivered": 0,
+          "read": null,
+          "detail": 0,
+          "submitDue": 0,
+          "submit": 0,
+          "reviewDue": 0,
+          "reviewed": 0,
+          "approve": 0,
+          "lastActionAt": "2026-12-01T02:00:00.000Z",
+          "pageViews": 5,
+          "clicks": 2
+        },
+        {
+          "erp": "demo.multi",
+          "primaryRole": "product",
+          "roles": [
+            "product"
+          ],
+          "delivered": 0,
+          "read": null,
+          "detail": 0,
+          "submitDue": 0,
+          "submit": 0,
+          "reviewDue": 0,
+          "reviewed": 0,
+          "approve": 0,
+          "lastActionAt": "2026-11-30T04:00:00.000Z",
+          "pageViews": 4,
+          "clicks": 1
+        }
+      ],
+      "personPages": [
+        {
+          "erp": "demo.business",
+          "name": "京ME推送管理",
+          "count": 5,
+          "lastAt": "2026-12-01T03:00:00.000Z"
+        },
+        {
+          "erp": "demo.product",
+          "name": "数据与行动",
+          "count": 5,
+          "lastAt": "2026-12-01T02:00:00.000Z"
+        },
+        {
+          "erp": "demo.multi",
+          "name": "其他页面",
+          "count": 4,
+          "lastAt": "2026-11-30T04:00:00.000Z"
+        },
+        {
+          "erp": "demo.region",
+          "name": "运营总览",
+          "count": 4,
+          "lastAt": "2026-11-30T01:00:00.000Z"
+        }
+      ],
+      "personActions": [
+        {
+          "erp": "demo.region",
+          "name": "查看详情",
+          "count": 2,
+          "lastAt": "2026-12-01T06:00:00.000Z"
+        },
+        {
+          "erp": "demo.product",
+          "name": "提交反馈",
+          "count": 2,
+          "lastAt": "2026-11-30T07:00:00.000Z"
+        },
+        {
+          "erp": "demo.business",
+          "name": "筛选记录",
+          "count": 2,
+          "lastAt": "2026-11-29T08:00:00.000Z"
+        },
+        {
+          "erp": "demo.multi",
+          "name": "查看指标详情",
+          "count": 1,
+          "lastAt": "2026-11-28T09:00:00.000Z"
+        }
+      ],
+      "population": 4,
+      "active": 4,
+      "usageRate": 1,
+      "actionCards": {
+        "delivered": 0,
+        "detailView": 0,
+        "shouldSubmit": 0,
+        "submitted": 0,
+        "pendingReview": 0,
+        "reviewed": 0,
+        "notSubmitted": 0,
+        "overdue": 0,
+        "erps": {
+          "delivered": [],
+          "deliveredInRange": [],
+          "detailView": [],
+          "shouldSubmit": [],
+          "submitted": [],
+          "shouldReview": [],
+          "reviewed": [],
+          "pendingReview": [],
+          "notSubmitted": [],
+          "overdue": []
+        },
+        "detailAttributable": false
+      },
+      "rates": {
+        "detailViewRate": null,
+        "submitRate": null,
+        "reviewDoneRate": null
+      },
+      "scopes": {
+        "view": 0,
+        "submit": 0,
+        "review": 0
+      },
+      "cardTypeDetails": []
+    },
+    {
+      "id": "region",
+      "name": "战区负责人",
+      "cards": {
+        "delivered": {
+          "value": 0,
+          "rate": null
+        },
+        "read": {
+          "value": null,
+          "supported": false
+        },
+        "detail": {
+          "value": 0,
+          "rate": null
+        },
+        "submit": {
+          "value": 0,
+          "rate": null
+        },
+        "approve": {
+          "value": 0,
+          "rate": null
+        }
+      },
+      "conversions": [
+        {
+          "id": "detail",
+          "name": "查看详情率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "查看详情人数 ÷ 应查看人数"
+        },
+        {
+          "id": "submit",
+          "name": "反馈提交率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "提交人数 ÷ 应提交人数"
+        },
+        {
+          "id": "approve",
+          "name": "审核完成率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "已审核人数 ÷ 应审核人数"
+        }
+      ],
+      "trend": [
+        {
+          "day": "2026-11-25",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 0
+        },
+        {
+          "day": "2026-11-26",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 1
+        },
+        {
+          "day": "2026-11-27",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 1
+        },
+        {
+          "day": "2026-11-28",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 0
+        },
+        {
+          "day": "2026-11-29",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 1
+        },
+        {
+          "day": "2026-11-30",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 1
+        },
+        {
+          "day": "2026-12-01",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 1
+        }
+      ],
+      "trendPeople": [
+        {
+          "day": "2026-11-02",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-03",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-04",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-05",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-06",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-07",
+          "entries": 1,
+          "pageViews": 0,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-08",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-09",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-10",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-11",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-12",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-13",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-14",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-15",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-16",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-17",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-18",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-19",
+          "entries": 1,
+          "pageViews": 0,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-20",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-21",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-22",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-23",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-24",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-25",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-26",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-27",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-28",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-29",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-30",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-12-01",
+          "entries": 1,
+          "pageViews": 0,
+          "clicks": 1
+        }
+      ],
+      "cardTypes": [
+        {
+          "cardType": "bulletin",
+          "name": "数据通报卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "ranking_bulletin",
+          "name": "排名通报卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "feedback",
+          "name": "私聊整改反馈卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        }
+      ],
+      "people": [
+        {
+          "erp": "demo.region",
+          "primaryRole": "region",
+          "roles": [
+            "region"
+          ],
+          "delivered": 0,
+          "read": null,
+          "detail": 0,
+          "submitDue": 0,
+          "submit": 0,
+          "reviewDue": 0,
+          "reviewed": 0,
+          "approve": 0,
+          "lastActionAt": "2026-12-01T06:00:00.000Z",
+          "pageViews": 4,
+          "clicks": 2
+        }
+      ],
+      "personPages": [
+        {
+          "erp": "demo.region",
+          "name": "运营总览",
+          "count": 4,
+          "lastAt": "2026-11-30T01:00:00.000Z"
+        }
+      ],
+      "personActions": [
+        {
+          "erp": "demo.region",
+          "name": "查看详情",
+          "count": 2,
+          "lastAt": "2026-12-01T06:00:00.000Z"
+        }
+      ],
+      "population": 1,
+      "active": 1,
+      "usageRate": 1,
+      "actionCards": {
+        "delivered": 0,
+        "detailView": 0,
+        "shouldSubmit": 0,
+        "submitted": 0,
+        "pendingReview": 0,
+        "reviewed": 0,
+        "notSubmitted": 0,
+        "overdue": 0,
+        "erps": {
+          "delivered": [],
+          "deliveredInRange": [],
+          "detailView": [],
+          "shouldSubmit": [],
+          "submitted": [],
+          "shouldReview": [],
+          "reviewed": [],
+          "pendingReview": [],
+          "notSubmitted": [],
+          "overdue": []
+        },
+        "detailAttributable": false
+      },
+      "rates": {
+        "detailViewRate": null,
+        "submitRate": null,
+        "reviewDoneRate": null
+      },
+      "scopes": {
+        "view": 0,
+        "submit": 0,
+        "review": 0
+      },
+      "cardTypeDetails": []
+    },
+    {
+      "id": "product",
+      "name": "产品指标负责人",
+      "cards": {
+        "delivered": {
+          "value": 0,
+          "rate": null
+        },
+        "read": {
+          "value": null,
+          "supported": false
+        },
+        "detail": {
+          "value": 0,
+          "rate": null
+        },
+        "submit": {
+          "value": 0,
+          "rate": null
+        },
+        "approve": {
+          "value": 0,
+          "rate": null
+        }
+      },
+      "conversions": [
+        {
+          "id": "detail",
+          "name": "查看详情率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "查看详情人数 ÷ 应查看人数"
+        },
+        {
+          "id": "submit",
+          "name": "反馈提交率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "提交人数 ÷ 应提交人数"
+        },
+        {
+          "id": "approve",
+          "name": "审核完成率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "已审核人数 ÷ 应审核人数"
+        }
+      ],
+      "trend": [
+        {
+          "day": "2026-11-25",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 1
+        },
+        {
+          "day": "2026-11-26",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 2
+        },
+        {
+          "day": "2026-11-27",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 1
+        },
+        {
+          "day": "2026-11-28",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 2
+        },
+        {
+          "day": "2026-11-29",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 2
+        },
+        {
+          "day": "2026-11-30",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 2
+        },
+        {
+          "day": "2026-12-01",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 1
+        }
+      ],
+      "trendPeople": [
+        {
+          "day": "2026-11-02",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-03",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-04",
+          "entries": 2,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-05",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-06",
+          "entries": 2,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-07",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-08",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-09",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-10",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-11",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-12",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-13",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-14",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-15",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-16",
+          "entries": 2,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-17",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-18",
+          "entries": 2,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-19",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-20",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-21",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-22",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-23",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-24",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-25",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-26",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-27",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-28",
+          "entries": 2,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-29",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-30",
+          "entries": 2,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-12-01",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        }
+      ],
+      "cardTypes": [
+        {
+          "cardType": "bulletin",
+          "name": "数据通报卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "ranking_bulletin",
+          "name": "排名通报卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "product_feedback",
+          "name": "产品指标整改卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        }
+      ],
+      "people": [
+        {
+          "erp": "demo.product",
+          "primaryRole": "product",
+          "roles": [
+            "product"
+          ],
+          "delivered": 0,
+          "read": null,
+          "detail": 0,
+          "submitDue": 0,
+          "submit": 0,
+          "reviewDue": 0,
+          "reviewed": 0,
+          "approve": 0,
+          "lastActionAt": "2026-12-01T02:00:00.000Z",
+          "pageViews": 5,
+          "clicks": 2
+        },
+        {
+          "erp": "demo.multi",
+          "primaryRole": "product",
+          "roles": [
+            "product"
+          ],
+          "delivered": 0,
+          "read": null,
+          "detail": 0,
+          "submitDue": 0,
+          "submit": 0,
+          "reviewDue": 0,
+          "reviewed": 0,
+          "approve": 0,
+          "lastActionAt": "2026-11-30T04:00:00.000Z",
+          "pageViews": 4,
+          "clicks": 1
+        }
+      ],
+      "personPages": [
+        {
+          "erp": "demo.product",
+          "name": "数据与行动",
+          "count": 5,
+          "lastAt": "2026-12-01T02:00:00.000Z"
+        },
+        {
+          "erp": "demo.multi",
+          "name": "其他页面",
+          "count": 4,
+          "lastAt": "2026-11-30T04:00:00.000Z"
+        }
+      ],
+      "personActions": [
+        {
+          "erp": "demo.product",
+          "name": "提交反馈",
+          "count": 2,
+          "lastAt": "2026-11-30T07:00:00.000Z"
+        },
+        {
+          "erp": "demo.multi",
+          "name": "查看指标详情",
+          "count": 1,
+          "lastAt": "2026-11-28T09:00:00.000Z"
+        }
+      ],
+      "population": 2,
+      "active": 2,
+      "usageRate": 1,
+      "actionCards": {
+        "delivered": 0,
+        "detailView": 0,
+        "shouldSubmit": 0,
+        "submitted": 0,
+        "pendingReview": 0,
+        "reviewed": 0,
+        "notSubmitted": 0,
+        "overdue": 0,
+        "erps": {
+          "delivered": [],
+          "deliveredInRange": [],
+          "detailView": [],
+          "shouldSubmit": [],
+          "submitted": [],
+          "shouldReview": [],
+          "reviewed": [],
+          "pendingReview": [],
+          "notSubmitted": [],
+          "overdue": []
+        },
+        "detailAttributable": false
+      },
+      "rates": {
+        "detailViewRate": null,
+        "submitRate": null,
+        "reviewDoneRate": null
+      },
+      "scopes": {
+        "view": 0,
+        "submit": 0,
+        "review": 0
+      },
+      "cardTypeDetails": []
+    },
+    {
+      "id": "business",
+      "name": "业务指标负责人",
+      "cards": {
+        "delivered": {
+          "value": 0,
+          "rate": null
+        },
+        "read": {
+          "value": null,
+          "supported": false
+        },
+        "detail": {
+          "value": 0,
+          "rate": null
+        },
+        "submit": {
+          "value": 0,
+          "rate": null
+        },
+        "approve": {
+          "value": 0,
+          "rate": null
+        }
+      },
+      "conversions": [
+        {
+          "id": "detail",
+          "name": "查看详情率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "查看详情人数 ÷ 应查看人数"
+        },
+        {
+          "id": "submit",
+          "name": "反馈提交率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "提交人数 ÷ 应提交人数"
+        },
+        {
+          "id": "approve",
+          "name": "审核完成率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "已审核人数 ÷ 应审核人数"
+        }
+      ],
+      "trend": [
+        {
+          "day": "2026-11-25",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 1
+        },
+        {
+          "day": "2026-11-26",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 1
+        },
+        {
+          "day": "2026-11-27",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 2
+        },
+        {
+          "day": "2026-11-28",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 2
+        },
+        {
+          "day": "2026-11-29",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 2
+        },
+        {
+          "day": "2026-11-30",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 2
+        },
+        {
+          "day": "2026-12-01",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 1
+        }
+      ],
+      "trendPeople": [
+        {
+          "day": "2026-11-02",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-03",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-04",
+          "entries": 2,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-05",
+          "entries": 2,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-06",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-07",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-08",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-09",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-10",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-11",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-12",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-13",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-14",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-15",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-16",
+          "entries": 2,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-17",
+          "entries": 2,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-18",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-19",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-20",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-21",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-22",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-23",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-24",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-25",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-26",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-27",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-28",
+          "entries": 2,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-29",
+          "entries": 2,
+          "pageViews": 1,
+          "clicks": 1
+        },
+        {
+          "day": "2026-11-30",
+          "entries": 2,
+          "pageViews": 2,
+          "clicks": 0
+        },
+        {
+          "day": "2026-12-01",
+          "entries": 1,
+          "pageViews": 1,
+          "clicks": 0
+        }
+      ],
+      "cardTypes": [
+        {
+          "cardType": "bulletin",
+          "name": "数据通报卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "ranking_bulletin",
+          "name": "排名通报卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "business_feedback",
+          "name": "业务指标整改卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        }
+      ],
+      "people": [
+        {
+          "erp": "demo.business",
+          "primaryRole": "business",
+          "roles": [
+            "business"
+          ],
+          "delivered": 0,
+          "read": null,
+          "detail": 0,
+          "submitDue": 0,
+          "submit": 0,
+          "reviewDue": 0,
+          "reviewed": 0,
+          "approve": 0,
+          "lastActionAt": "2026-12-01T03:00:00.000Z",
+          "pageViews": 5,
+          "clicks": 2
+        },
+        {
+          "erp": "demo.multi",
+          "primaryRole": "product",
+          "roles": [
+            "product"
+          ],
+          "delivered": 0,
+          "read": null,
+          "detail": 0,
+          "submitDue": 0,
+          "submit": 0,
+          "reviewDue": 0,
+          "reviewed": 0,
+          "approve": 0,
+          "lastActionAt": "2026-11-30T04:00:00.000Z",
+          "pageViews": 4,
+          "clicks": 1
+        }
+      ],
+      "personPages": [
+        {
+          "erp": "demo.business",
+          "name": "京ME推送管理",
+          "count": 5,
+          "lastAt": "2026-12-01T03:00:00.000Z"
+        },
+        {
+          "erp": "demo.multi",
+          "name": "其他页面",
+          "count": 4,
+          "lastAt": "2026-11-30T04:00:00.000Z"
+        }
+      ],
+      "personActions": [
+        {
+          "erp": "demo.business",
+          "name": "筛选记录",
+          "count": 2,
+          "lastAt": "2026-11-29T08:00:00.000Z"
+        },
+        {
+          "erp": "demo.multi",
+          "name": "查看指标详情",
+          "count": 1,
+          "lastAt": "2026-11-28T09:00:00.000Z"
+        }
+      ],
+      "population": 2,
+      "active": 2,
+      "usageRate": 1,
+      "actionCards": {
+        "delivered": 0,
+        "detailView": 0,
+        "shouldSubmit": 0,
+        "submitted": 0,
+        "pendingReview": 0,
+        "reviewed": 0,
+        "notSubmitted": 0,
+        "overdue": 0,
+        "erps": {
+          "delivered": [],
+          "deliveredInRange": [],
+          "detailView": [],
+          "shouldSubmit": [],
+          "submitted": [],
+          "shouldReview": [],
+          "reviewed": [],
+          "pendingReview": [],
+          "notSubmitted": [],
+          "overdue": []
+        },
+        "detailAttributable": false
+      },
+      "rates": {
+        "detailViewRate": null,
+        "submitRate": null,
+        "reviewDoneRate": null
+      },
+      "scopes": {
+        "view": 0,
+        "submit": 0,
+        "review": 0
+      },
+      "cardTypeDetails": []
+    },
+    {
+      "id": "reviewer",
+      "name": "其他审核人",
+      "cards": {
+        "delivered": {
+          "value": 0,
+          "rate": null
+        },
+        "read": {
+          "value": null,
+          "supported": false
+        },
+        "detail": {
+          "value": 0,
+          "rate": null
+        },
+        "submit": {
+          "value": 0,
+          "rate": null
+        },
+        "approve": {
+          "value": 0,
+          "rate": null
+        }
+      },
+      "conversions": [
+        {
+          "id": "detail",
+          "name": "查看详情率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "查看详情人数 ÷ 应查看人数"
+        },
+        {
+          "id": "submit",
+          "name": "反馈提交率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "提交人数 ÷ 应提交人数"
+        },
+        {
+          "id": "approve",
+          "name": "审核完成率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "已审核人数 ÷ 应审核人数"
+        }
+      ],
+      "trend": [
+        {
+          "day": "2026-11-25",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 0
+        },
+        {
+          "day": "2026-11-26",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 0
+        },
+        {
+          "day": "2026-11-27",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 0
+        },
+        {
+          "day": "2026-11-28",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 0
+        },
+        {
+          "day": "2026-11-29",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 0
+        },
+        {
+          "day": "2026-11-30",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 0
+        },
+        {
+          "day": "2026-12-01",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 0
+        }
+      ],
+      "trendPeople": [
+        {
+          "day": "2026-11-02",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-03",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-04",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-05",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-06",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-07",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-08",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-09",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-10",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-11",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-12",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-13",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-14",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-15",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-16",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-17",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-18",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-19",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-20",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-21",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-22",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-23",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-24",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-25",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-26",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-27",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-28",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-29",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-30",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-12-01",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        }
+      ],
+      "cardTypes": [
+        {
+          "cardType": "bulletin",
+          "name": "数据通报卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "ranking_bulletin",
+          "name": "排名通报卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "feedback",
+          "name": "私聊整改反馈卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "product_feedback",
+          "name": "产品指标整改卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "business_feedback",
+          "name": "业务指标整改卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        }
+      ],
+      "people": [],
+      "personPages": [],
+      "personActions": [],
+      "population": 0,
+      "active": 0,
+      "usageRate": null,
+      "actionCards": {
+        "delivered": 0,
+        "detailView": 0,
+        "shouldSubmit": 0,
+        "submitted": 0,
+        "pendingReview": 0,
+        "reviewed": 0,
+        "notSubmitted": 0,
+        "overdue": 0,
+        "erps": {
+          "delivered": [],
+          "deliveredInRange": [],
+          "detailView": [],
+          "shouldSubmit": [],
+          "submitted": [],
+          "shouldReview": [],
+          "reviewed": [],
+          "pendingReview": [],
+          "notSubmitted": [],
+          "overdue": []
+        },
+        "detailAttributable": false
+      },
+      "rates": {
+        "detailViewRate": null,
+        "submitRate": null,
+        "reviewDoneRate": null
+      },
+      "scopes": {
+        "view": 0,
+        "submit": 0,
+        "review": 0
+      },
+      "cardTypeDetails": []
+    },
+    {
+      "id": "viewer",
+      "name": "普通查看人",
+      "cards": {
+        "delivered": {
+          "value": 0,
+          "rate": null
+        },
+        "read": {
+          "value": null,
+          "supported": false
+        },
+        "detail": {
+          "value": 0,
+          "rate": null
+        },
+        "submit": {
+          "value": 0,
+          "rate": null
+        },
+        "approve": {
+          "value": 0,
+          "rate": null
+        }
+      },
+      "conversions": [
+        {
+          "id": "detail",
+          "name": "查看详情率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "查看详情人数 ÷ 应查看人数"
+        },
+        {
+          "id": "submit",
+          "name": "反馈提交率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "提交人数 ÷ 应提交人数"
+        },
+        {
+          "id": "approve",
+          "name": "审核完成率",
+          "value": null,
+          "numerator": 0,
+          "denominator": 0,
+          "formula": "已审核人数 ÷ 应审核人数"
+        }
+      ],
+      "trend": [
+        {
+          "day": "2026-11-25",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 0
+        },
+        {
+          "day": "2026-11-26",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 0
+        },
+        {
+          "day": "2026-11-27",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 0
+        },
+        {
+          "day": "2026-11-28",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 0
+        },
+        {
+          "day": "2026-11-29",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 0
+        },
+        {
+          "day": "2026-11-30",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 0
+        },
+        {
+          "day": "2026-12-01",
+          "delivered": 0,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0,
+          "users": 0
+        }
+      ],
+      "trendPeople": [
+        {
+          "day": "2026-11-02",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-03",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-04",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-05",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-06",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-07",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-08",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-09",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-10",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-11",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-12",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-13",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-14",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-15",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-16",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-17",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-18",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-19",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-20",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-21",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-22",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-23",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-24",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-25",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-26",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-27",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-28",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-29",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-11-30",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        },
+        {
+          "day": "2026-12-01",
+          "entries": 0,
+          "pageViews": 0,
+          "clicks": 0
+        }
+      ],
+      "cardTypes": [
+        {
+          "cardType": "bulletin",
+          "name": "数据通报卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "ranking_bulletin",
+          "name": "排名通报卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "feedback",
+          "name": "私聊整改反馈卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "product_feedback",
+          "name": "产品指标整改卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        },
+        {
+          "cardType": "business_feedback",
+          "name": "业务指标整改卡",
+          "cards": {
+            "delivered": {
+              "value": 0,
+              "rate": null
+            },
+            "detail": {
+              "value": null,
+              "rate": null
+            },
+            "submit": {
+              "value": 0,
+              "rate": null
+            },
+            "approve": {
+              "value": 0,
+              "rate": null
+            }
+          },
+          "delivered": 0,
+          "read": null,
+          "detailAttributable": false,
+          "detail": 0,
+          "submit": 0,
+          "approve": 0
+        }
+      ],
+      "people": [],
+      "personPages": [],
+      "personActions": [],
+      "population": 0,
+      "active": 0,
+      "usageRate": null,
+      "actionCards": {
+        "delivered": 0,
+        "detailView": 0,
+        "shouldSubmit": 0,
+        "submitted": 0,
+        "pendingReview": 0,
+        "reviewed": 0,
+        "notSubmitted": 0,
+        "overdue": 0,
+        "erps": {
+          "delivered": [],
+          "deliveredInRange": [],
+          "detailView": [],
+          "shouldSubmit": [],
+          "submitted": [],
+          "shouldReview": [],
+          "reviewed": [],
+          "pendingReview": [],
+          "notSubmitted": [],
+          "overdue": []
+        },
+        "detailAttributable": false
+      },
+      "rates": {
+        "detailViewRate": null,
+        "submitRate": null,
+        "reviewDoneRate": null
+      },
+      "scopes": {
+        "view": 0,
+        "submit": 0,
+        "review": 0
+      },
+      "cardTypeDetails": []
+    }
+  ],
+  "actionCards": {
+    "delivered": 0,
+    "detailView": 0,
+    "shouldSubmit": 0,
+    "submitted": 0,
+    "pendingReview": 0,
+    "reviewed": 0,
+    "notSubmitted": 0,
+    "overdue": 0,
+    "erps": {
+      "delivered": [],
+      "deliveredInRange": [],
+      "detailView": [],
+      "shouldSubmit": [],
+      "submitted": [],
+      "shouldReview": [],
+      "reviewed": [],
+      "pendingReview": [],
+      "notSubmitted": [],
+      "overdue": []
+    },
+    "detailAttributable": false
+  },
+  "dataQuality": {
+    "batchesComplete": true,
+    "allHistory": false,
+    "factsComplete": true,
+    "note": "历史推送已完整读取"
+  },
+  "globalCards": {
+    "entries": 4,
+    "pageViews": 4,
+    "clicks": 4
+  },
+  "pageViewTrend": [
+    {
+      "day": "2026-11-25",
+      "visits": 2,
+      "erps": 2
+    },
+    {
+      "day": "2026-11-26",
+      "visits": 3,
+      "erps": 3
+    },
+    {
+      "day": "2026-11-27",
+      "visits": 3,
+      "erps": 3
+    },
+    {
+      "day": "2026-11-28",
+      "visits": 2,
+      "erps": 2
+    },
+    {
+      "day": "2026-11-29",
+      "visits": 3,
+      "erps": 3
+    },
+    {
+      "day": "2026-11-30",
+      "visits": 3,
+      "erps": 3
+    },
+    {
+      "day": "2026-12-01",
+      "visits": 2,
+      "erps": 2
+    }
+  ],
+  "pageViewDistribution": [
+    {
+      "name": "数据与行动",
+      "visits": 5,
+      "erps": 1
+    },
+    {
+      "name": "京ME推送管理",
+      "visits": 5,
+      "erps": 1
+    },
+    {
+      "name": "运营总览",
+      "visits": 4,
+      "erps": 1
+    },
+    {
+      "name": "其他页面",
+      "visits": 4,
+      "erps": 1
+    }
+  ],
+  "topActions": [
+    {
+      "name": "筛选记录",
+      "count": 2,
+      "erps": 1
+    },
+    {
+      "name": "提交反馈",
+      "count": 2,
+      "erps": 1
+    },
+    {
+      "name": "查看详情",
+      "count": 2,
+      "erps": 1
+    },
+    {
+      "name": "查看指标详情",
+      "count": 1,
+      "erps": 1
+    }
+  ],
+  "telemetrySince": {
+    "earliest": "2026-11-02",
+    "note": "仅统计埋点启用后的数据"
+  },
+  "roles": [
+    {
+      "id": "region",
+      "name": "战区负责人",
+      "population": 1,
+      "active": 1,
+      "usageRate": 1
+    },
+    {
+      "id": "business",
+      "name": "业务指标负责人",
+      "population": 2,
+      "active": 2,
+      "usageRate": 1
+    },
+    {
+      "id": "product",
+      "name": "产品指标负责人",
+      "population": 2,
+      "active": 2,
+      "usageRate": 1
+    }
+  ],
+  "overall": {
+    "population": 4,
+    "active": 4,
+    "usageRate": 1
+  },
+  "totals": {
+    "events": 25,
+    "users": 4,
+    "pageViews": 18,
+    "clicks": 7,
+    "pushes": 0
+  },
+  "daily": [
+    {
+      "day": "2026-11-25",
+      "events": 3,
+      "users": 2,
+      "pageViews": 2,
+      "clicks": 1
+    },
+    {
+      "day": "2026-11-26",
+      "events": 4,
+      "users": 3,
+      "pageViews": 3,
+      "clicks": 1
+    },
+    {
+      "day": "2026-11-27",
+      "events": 4,
+      "users": 3,
+      "pageViews": 3,
+      "clicks": 1
+    },
+    {
+      "day": "2026-11-28",
+      "events": 3,
+      "users": 3,
+      "pageViews": 2,
+      "clicks": 1
+    },
+    {
+      "day": "2026-11-29",
+      "events": 4,
+      "users": 4,
+      "pageViews": 3,
+      "clicks": 1
+    },
+    {
+      "day": "2026-11-30",
+      "events": 4,
+      "users": 4,
+      "pageViews": 3,
+      "clicks": 1
+    },
+    {
+      "day": "2026-12-01",
+      "events": 3,
+      "users": 3,
+      "pageViews": 2,
+      "clicks": 1
+    }
+  ],
+  "views": [
+    {
+      "name": "workflow",
+      "count": 12
+    },
+    {
+      "name": "push",
+      "count": 5
+    },
+    {
+      "name": "overview",
+      "count": 4
+    },
+    {
+      "name": "metrics",
+      "count": 4
+    }
+  ],
+  "actions": [
+    {
+      "name": "数据与行动",
+      "count": 5
+    },
+    {
+      "name": "京ME推送管理",
+      "count": 5
+    },
+    {
+      "name": "运营总览",
+      "count": 4
+    },
+    {
+      "name": "指标管理",
+      "count": 4
+    },
+    {
+      "name": "筛选记录",
+      "count": 2
+    },
+    {
+      "name": "提交反馈",
+      "count": 2
+    },
+    {
+      "name": "查看详情",
+      "count": 2
+    },
+    {
+      "name": "查看指标详情",
+      "count": 1
+    }
+  ],
+  "erps": [
+    {
+      "erp": "demo.product",
+      "events": 7,
+      "pageViews": 5,
+      "clicks": 2,
+      "lastAt": "2026-12-01T02:00:00.000Z"
+    },
+    {
+      "erp": "demo.business",
+      "events": 7,
+      "pageViews": 5,
+      "clicks": 2,
+      "lastAt": "2026-12-01T03:00:00.000Z"
+    },
+    {
+      "erp": "demo.region",
+      "events": 6,
+      "pageViews": 4,
+      "clicks": 2,
+      "lastAt": "2026-12-01T06:00:00.000Z"
+    },
+    {
+      "erp": "demo.multi",
+      "events": 5,
+      "pageViews": 4,
+      "clicks": 1,
+      "lastAt": "2026-11-30T04:00:00.000Z"
+    }
+  ],
+  "delivery": {},
+  "batchesComplete": true
+}
