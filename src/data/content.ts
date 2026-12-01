@@ -4,6 +4,13 @@ export interface GalleryItem {
   src: string;
   alt: string;
   caption: string;
+  videoSrc?: string;
+  secondarySrc?: string;
+  presentation?:
+    | "photo-overview"
+    | "photo-performance"
+    | "photo-diagnosis"
+    | "photo-experiments";
 }
 
 export interface PortfolioItem {
@@ -60,6 +67,7 @@ export const portfolioItems: PortfolioItem[] = [
       },
       {
         src: "./media/hisense/voc-diagnosis.webp",
+        videoSrc: "./media/hisense/voc-diagnosis.mp4",
         alt: "VOC 智能诊断从用户表达生成结构化工单的方案展示",
         caption: "VOC 智能诊断",
       },
@@ -70,8 +78,9 @@ export const portfolioItems: PortfolioItem[] = [
       },
       {
         src: "./media/hisense/full-demo.webp",
+        videoSrc: "./media/hisense/closed-loop.mp4",
         alt: "完整服务闭环 Demo 的报修诊断、服务执行、风险审核和结果闭环流程",
-        caption: "完整 Demo 流程",
+        caption: "闭环回访｜真实操作演示",
       },
     ],
     story: [
@@ -156,21 +165,25 @@ export const portfolioItems: PortfolioItem[] = [
       },
       {
         src: "./media/aigc/latest-brief.gif",
+        videoSrc: "./media/aigc/latest-brief-hd.mp4",
         alt: "最新产品平台中选择参考方案并输入创意需求的操作演示",
         caption: "创意需求与参考输入",
       },
       {
         src: "./media/aigc/latest-generate.gif",
+        videoSrc: "./media/aigc/latest-generate-hd.mp4",
         alt: "最新产品平台根据创意需求生成多套设计方案的操作演示",
         caption: "AI 生成与方案选择",
       },
       {
         src: "./media/aigc/latest-product.gif",
+        videoSrc: "./media/aigc/latest-product-hd.mp4",
         alt: "最新产品平台选择产品载体并生成应用效果的操作演示",
         caption: "产品载体与效果预览",
       },
       {
         src: "./media/aigc/latest-3d-ar.gif",
+        videoSrc: "./media/aigc/latest-3d-ar-hd.mp4",
         alt: "最新产品平台生成三维模型并提供 AR 展示入口的操作演示",
         caption: "3D 模型与 AR 展示",
       },
@@ -300,27 +313,31 @@ export const portfolioItems: PortfolioItem[] = [
     visualLabel: "调研证据 · APP 原型 · 社区共治",
     gallery: [
       {
-        src: "./media/pocket-park/app-overview.webp",
+        src: "./media/pocket-park/app-navigation.jpeg",
+        secondarySrc: "./media/pocket-park/app-information.jpeg",
         alt: "团队制作的口袋公园 APP 地图检索、公园详情和三维全景界面",
         caption: "APP 导航与公园信息",
       },
       {
-        src: "./media/pocket-park/activity-sports.webp",
+        src: "./media/pocket-park/app-activities.jpeg",
+        secondarySrc: "./media/pocket-park/app-sports.jpeg",
         alt: "团队制作的口袋公园活动中心和运动指导界面",
         caption: "活动预约与运动指导",
       },
       {
-        src: "./media/pocket-park/feedback-profile.webp",
+        src: "./media/pocket-park/app-feedback.jpeg",
+        secondarySrc: "./media/pocket-park/app-profile.jpeg",
         alt: "团队制作的口袋公园意见反馈中心和个人中心界面",
         caption: "居民反馈与个人中心",
       },
       {
-        src: "./media/pocket-park/park-3d-overview.webp",
+        src: "./media/pocket-park/model-original.jpeg",
         alt: "团队制作的口袋公园整体改造三维建模方案",
         caption: "公园整体改造 3D 建模",
       },
       {
-        src: "./media/pocket-park/activity-zone-models.webp",
+        src: "./media/pocket-park/model-activity-a.jpeg",
+        secondarySrc: "./media/pocket-park/model-activity-b.jpeg",
         alt: "团队制作的儿童活动区与社区服务空间三维建模方案",
         caption: "主题活动区域 3D 建模",
       },
@@ -419,6 +436,8 @@ export const portfolioItems: PortfolioItem[] = [
       {
         title: "我接住的目标",
         body: "围绕法律垂类活动参与、话题传播、账号增长和创作者供给，把分散的内容动作组织成可跟踪的增长链路。",
+        overview:
+          "围绕法律垂类活动参与、话题传播与创作者供给，将内容动作组织成可跟踪的增长链路。",
         emphasis: [
           { text: "活动参与", tone: "orange" },
           { text: "话题传播", tone: "forest" },
@@ -428,6 +447,8 @@ export const portfolioItems: PortfolioItem[] = [
       {
         title: "我的核心动作",
         body: "独立推进 E法之光主题构思、预算申请、参与路径、传播节奏与效果复盘，按触达—进入—参与—互动—关注定位流失，并协调媒体与头部博主共同发声。",
+        overview:
+          "推进主题构思、预算申请、参与路径与传播复盘，协调媒体与头部博主，分析参与链路流失。",
         emphasis: [
           { text: "主题构思、预算申请、参与路径", tone: "forest" },
           { text: "触达—进入—参与—互动—关注", tone: "orange" },
@@ -437,6 +458,8 @@ export const portfolioItems: PortfolioItem[] = [
       {
         title: "内容与生态建设",
         body: "结合 UV、互动率和粉丝增长识别高反馈方向，参与产出 50 篇原创内容；同时分层筛选法律 KOL、律师与机构，推进沟通、合作和效果记录，沉淀可复用资源池。",
+        overview:
+          "参与产出 50 篇原创内容，分层筛选法律 KOL、律师与机构，推进沟通与合作，沉淀可复用资源池。",
         emphasis: [
           { text: "UV、互动率和粉丝增长", tone: "orange" },
           { text: "50 篇原创内容", tone: "forest" },
@@ -446,6 +469,8 @@ export const portfolioItems: PortfolioItem[] = [
       {
         title: "结果与作品价值",
         body: "活动累计联动 28 位百万粉丝头部博主，话题阅读量 2000 万+、进入热搜第 3 位；内容与创作者运营继续形成账号增长和长期供给能力。",
+        overview:
+          "联动 28 位百万粉丝头部博主，话题阅读 2000 万+、进入热搜第 3 位，积累持续内容供给能力。",
         emphasis: [
           { text: "28 位百万粉丝头部博主", tone: "forest" },
           { text: "2000 万+", tone: "orange" },
@@ -458,32 +483,82 @@ export const portfolioItems: PortfolioItem[] = [
     id: "photography",
     section: "operations",
     order: 2,
-    title: "摄影垂类自媒体",
+    title: "摄影自媒体与个人品牌运营",
     eyebrow: "0→1 · CONTENT GROWTH",
     summary:
-      "从账号定位到内容测试、用户转化与商业化，独立跑通个人内容增长闭环。",
-    role: "内容运营",
-    period: "时间待补",
-    metrics: ["账号从 0 到 1", "内容 A/B 测试", "商业化探索"],
+      "把摄影审美变成可被看见的内容，从零搭建账号，连接作品、用户与约拍服务。",
+    role: "独立创作者／摄影与账号运营",
+    period: "个人持续运营",
+    metrics: ["单篇曝光 68.05 万", "单篇观看 20.55 万", "百余篇原创笔记"],
     href: "./cases/photography.html",
     accent: "#d58a48",
-    visualLabel: "主页与代表作品待补",
+    visualLabel: "摄影作品、笔记数据与内容诊断",
+    gallery: [
+      {
+        src: "./media/photography/works-original.jpg",
+        alt: "毕业季人像、校园约拍、户外写真与演出记录的原创摄影笔记",
+        caption: "内容定位｜从摄影作品到个人品牌",
+        presentation: "photo-overview",
+      },
+      {
+        src: "./media/photography/note-performance.png",
+        alt: "单篇笔记 680541 曝光、205538 观看、18.9% 封面点击率与 67 涨粉的数据截图",
+        caption: "代表表现｜68.05 万曝光与 20.55 万观看",
+        presentation: "photo-performance",
+      },
+      {
+        src: "./media/photography/note-diagnosis.png",
+        alt: "笔记诊断：封面点击率 19.1%、5 秒完播率 76.6%、互动率 5.8%",
+        caption: "数据复盘｜拆开看封面、留存与互动",
+        presentation: "photo-diagnosis",
+      },
+      {
+        src: "./media/photography/second-note.png",
+        alt: "不同作品的曝光、点击与互动数据对照",
+        caption: "内容实验｜多篇作品的不同表现",
+        presentation: "photo-experiments",
+      },
+    ],
     story: [
       {
-        title: "账号定位",
-        body: "围绕摄影垂类用户的审美、工具与学习需求建立内容方向。",
+        title: "我搭建的账号",
+        body: "从零搭建摄影约拍账号，把校园毕业照、户外人像和演出记录组织为清晰的内容方向。用真实作品建立审美识别，让用户知道我拍什么、能提供什么服务。",
+        overview:
+          "从零搭建摄影约拍账号，以毕业照、户外人像与演出记录建立审美识别和服务入口。",
+        emphasis: [
+          { text: "从零搭建", tone: "orange" },
+          { text: "审美识别", tone: "forest" },
+        ],
       },
       {
-        title: "内容实验",
-        body: "通过选题、封面、结构和发布时间测试优化内容表现，而不是只依赖个人感觉。",
+        title: "我的核心动作",
+        body: "独立完成选题、拍摄、修图、剪辑、封面标题与发布，累计产出百余篇原创笔记；围绕用户审美和约拍场景调整内容，并持续跟进评论、私信与合作需求。",
+        overview:
+          "独立完成选题、拍摄修图、剪辑与发布，产出百余篇原创笔记，跟进评论、私信和约拍需求。",
+        emphasis: [
+          { text: "独立完成", tone: "orange" },
+          { text: "百余篇原创笔记", tone: "forest" },
+        ],
       },
       {
-        title: "增长与转化",
-        body: "连接公域曝光、用户互动、私域承接和商业化合作，形成可复盘的个人运营闭环。",
+        title: "我怎么做复盘",
+        body: "结合曝光、封面点击率、观看时长、完播率和涨粉数据观察内容表现，把封面吸引、开头留存和互动反馈分开判断，再调整下一轮选题与呈现。",
+        overview:
+          "拆开观察封面点击、观看留存、互动与涨粉，依据笔记诊断调整选题、封面和内容节奏。",
+        emphasis: [
+          { text: "封面点击", tone: "orange" },
+          { text: "观看留存", tone: "forest" },
+        ],
       },
       {
-        title: "待补素材",
-        body: "后续补充账号主页、代表内容与经过脱敏的商业化证明。",
+        title: "结果与作品价值",
+        body: "代表笔记获得 680541 次曝光、205538 次观看及 67 位新增粉丝，封面点击率 18.9%。将内容创作、用户沟通与摄影服务连接起来，形成可复用的个人品牌运营经验。",
+        overview:
+          "代表笔记 68.05 万曝光、20.55 万观看，新增 67 位粉丝；将作品展示连接到用户沟通与摄影服务。",
+        emphasis: [
+          { text: "68.05 万曝光", tone: "orange" },
+          { text: "摄影服务", tone: "forest" },
+        ],
       },
     ],
   },

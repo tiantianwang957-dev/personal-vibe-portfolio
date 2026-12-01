@@ -1,4 +1,6 @@
 import "./styles/main.css";
+import "./styles/portfolio-media.css";
+import { observeGalleryMotion, renderGalleryMedia } from "./gallery-media";
 import { getItems, type PortfolioItem, type Section } from "./data/content";
 import {
   caseDetails,
@@ -88,7 +90,7 @@ function renderGallery(item: PortfolioItem): string {
         );
       return `
         <div class="gallery-slide${index === 0 ? " is-current" : ""}${usesPortraitBackdrop ? " has-portrait-backdrop" : ""}"${usesPortraitBackdrop ? ` style="--gallery-image: url('${escapeHtml(image.src)}')"` : ""} aria-label="${escapeHtml(image.caption)}" aria-hidden="${index !== 0}">
-          <img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" loading="${index === 0 ? "eager" : "lazy"}" draggable="false" />
+          ${renderGalleryMedia(image, "", index === 0)}
         </div>`;
     })
     .join("");
@@ -109,10 +111,13 @@ function renderCaseMedia(media: string | CaseMedia): string {
   if (typeof media === "string") {
     return `<div class="case-media-placeholder"><span>素材位置</span><p>${escapeHtml(media)}</p></div>`;
   }
+  if (media.type === "composition") {
+    return `<figure class="case-composition">${renderGalleryMedia(media.gallery)}<figcaption><strong>${escapeHtml(media.title)}</strong><span>${escapeHtml(media.description)}</span></figcaption></figure>`;
+  }
   if (media.type === "image") {
     return `
       <figure class="case-image">
-        <img src="${escapeHtml(media.src)}" alt="${escapeHtml(media.alt)}" loading="lazy" />
+        ${renderGalleryMedia({ src: media.src, alt: media.alt, caption: media.title, secondarySrc: media.secondarySrc })}
         <figcaption><strong>${escapeHtml(media.title)}</strong><span>${escapeHtml(media.description)}</span><small>项目原始成果</small></figcaption>
       </figure>`;
   }
@@ -130,9 +135,13 @@ function renderCase(
   index: number,
   section: Section,
 ): string {
-  const usesExpandedStory = ["hisense", "aigc", "pocket-park"].includes(
-    item.id,
-  );
+  const usesExpandedStory = [
+    "hisense",
+    "aigc",
+    "pocket-park",
+    "photography",
+    "weibo",
+  ].includes(item.id);
   const metrics = item.metrics
     .map((metric) => `<li>${escapeHtml(metric)}</li>`)
     .join("");
@@ -209,6 +218,18 @@ function updateGallery(item: PortfolioItem, nextIndex: number): void {
     .forEach((slide, slideIndex) => {
       slide.classList.toggle("is-current", slideIndex === index);
       slide.setAttribute("aria-hidden", String(slideIndex !== index));
+      const video = slide.querySelector<HTMLVideoElement>(
+        "[data-gallery-video]",
+      );
+      if (video) {
+        if (
+          slideIndex === index &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          video.muted = true;
+          void video.play().catch(() => undefined);
+        } else video.pause();
+      }
     });
   gallery
     .querySelectorAll<HTMLElement>(".gallery-dot")
@@ -257,10 +278,13 @@ function scheduleGalleryAutoplay(): void {
     `[data-gallery="${item.id}"]`,
   );
   if (!gallery) return;
-  galleryTimer = window.setTimeout(() => {
-    updateGallery(item, (galleryIndexes.get(item.id) ?? 0) + 1);
-    scheduleGalleryAutoplay();
-  }, 5000);
+  galleryTimer = window.setTimeout(
+    () => {
+      updateGallery(item, (galleryIndexes.get(item.id) ?? 0) + 1);
+      scheduleGalleryAutoplay();
+    },
+    item.gallery[galleryIndexes.get(item.id) ?? 0]?.videoSrc ? 10000 : 5000,
+  );
 }
 
 function setupActiveGallery(): void {
@@ -282,6 +306,7 @@ function renderSection(section: Section): void {
     )
     .join("");
   if (state.view === section) setupActiveGallery();
+  observeGalleryMotion();
 }
 
 function updateChrome(): void {
@@ -309,6 +334,9 @@ function updateChrome(): void {
 }
 
 function renderView(): void {
+  document
+    .querySelectorAll<HTMLVideoElement>("[data-gallery-video]")
+    .forEach((video) => video.pause());
   panels.forEach((panel) => {
     panel.classList.toggle("is-active", panel.dataset.panel === state.view);
   });
@@ -420,6 +448,7 @@ function openCase(item: PortfolioItem): void {
       <section class="dialog-story"><div class="responsibility"><span>MY ROLE</span><p>${escapeHtml(detail.responsibility)}</p></div>${stories}</section>
     </div></div>`;
   dialog.showModal();
+  observeGalleryMotion();
   requestAnimationFrame(setupCaseVideos);
 }
 

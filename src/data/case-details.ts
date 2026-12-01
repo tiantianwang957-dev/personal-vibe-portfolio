@@ -1,3 +1,5 @@
+import { getItem, type GalleryItem } from "./content";
+
 export interface CaseSection {
   id: string;
   label: string;
@@ -23,9 +25,28 @@ export interface CaseImageMedia {
   alt: string;
   title: string;
   description: string;
+  secondarySrc?: string;
 }
 
-export type CaseMedia = CaseVideoMedia | CaseImageMedia;
+export interface CaseCompositionMedia {
+  type: "composition";
+  gallery: GalleryItem;
+  title: string;
+  description: string;
+}
+
+export type CaseMedia = CaseVideoMedia | CaseImageMedia | CaseCompositionMedia;
+
+const photographyMedia = (
+  index: number,
+  title: string,
+  description: string,
+): CaseCompositionMedia => ({
+  type: "composition",
+  gallery: getItem("photography")!.gallery![index]!,
+  title,
+  description,
+});
 
 export interface CaseDetail {
   status: string;
@@ -521,7 +542,8 @@ export const caseDetails: Record<string, CaseDetail> = {
           ],
           media: {
             type: "image",
-            src: "./media/pocket-park/app-overview.webp",
+            src: "./media/pocket-park/app-navigation.jpeg",
+            secondarySrc: "./media/pocket-park/app-information.jpeg",
             alt: "口袋公园 APP 地图导航、公园详情与三维全景界面",
             title: "居民端：发现与了解附近公园",
             description: "将 LBS 导航、公园信息和三维展示放进同一条发现链路。",
@@ -536,7 +558,8 @@ export const caseDetails: Record<string, CaseDetail> = {
         {
           media: {
             type: "image",
-            src: "./media/pocket-park/feedback-profile.webp",
+            src: "./media/pocket-park/app-feedback.jpeg",
+            secondarySrc: "./media/pocket-park/app-profile.jpeg",
             alt: "口袋公园 APP 意见反馈中心与个人中心界面",
             title: "社区共治：问题提交与结果回应",
             description:
@@ -558,7 +581,7 @@ export const caseDetails: Record<string, CaseDetail> = {
           ],
           media: {
             type: "image",
-            src: "./media/pocket-park/park-3d-overview.webp",
+            src: "./media/pocket-park/model-original.jpeg",
             alt: "团队制作的口袋公园整体改造三维模型",
             title: "整体空间改造 3D 模型",
             description: "把用户需求进一步映射为空间动线、绿化与活动区域方案。",
@@ -573,7 +596,8 @@ export const caseDetails: Record<string, CaseDetail> = {
         {
           media: {
             type: "image",
-            src: "./media/pocket-park/activity-zone-models.webp",
+            src: "./media/pocket-park/model-activity-a.jpeg",
+            secondarySrc: "./media/pocket-park/model-activity-b.jpeg",
             alt: "团队制作的儿童活动区与社区服务空间三维模型",
             title: "主题活动区域建模",
             description: "展示儿童活动、社区服务和主题运营空间的具体落位。",
@@ -722,79 +746,124 @@ export const caseDetails: Record<string, CaseDetail> = {
     ],
   },
   photography: {
-    status: "个人账号 0→1 运营",
+    status: "个人账号 0→1 · 内容与约拍服务",
     responsibility:
-      "独立负责账号定位、选题、拍摄编辑、发布测试、用户互动和商业化探索。",
-    evidence: "主页、代表内容和商业化证明待脱敏补充",
+      "独立负责摄影账号从定位到运营的完整流程：用户与场景选择、选题策划、拍摄修图、剪辑、封面标题、发布跟进、评论私信沟通、数据复盘及约拍服务承接。",
+    evidence: "原创摄影笔记、平台后台数据、内容诊断与个人项目材料",
     sections: [
       section(
         "position",
         "01 账号定位",
-        "从我想发什么转向用户为什么关注",
-        "账号围绕摄影用户的审美、工具与学习需求建立内容方向，通过持续发布验证定位。",
+        "让用户一眼理解，我拍什么、能提供什么",
+        "我从个人摄影兴趣出发，搭建以摄影约拍为核心的内容账号。选择校园毕业照、户外人像和演出记录等真实场景，用连续作品建立审美识别，并把账号展示与摄影服务连接起来。",
+        {
+          bullets: [
+            "围绕毕业留念、个人写真等场景组织作品，让内容贴近用户实际需求。",
+            "用人物状态、场景氛围与成片效果传达拍摄风格，降低用户对服务的理解成本。",
+            "把个人经历和作品表达放在同一账号中，形成可持续更新的内容方向。",
+          ],
+          media: photographyMedia(
+            0,
+            "摄影作品与内容定位",
+            "从原始笔记中提取代表作品，展示毕业季、人像与户外场景。",
+          ),
+        },
       ),
       section(
         "experiment",
         "02 内容实验",
-        "把选题、封面、结构和时间拆开测试",
-        "内容表现是多个变量共同作用的结果，不能只凭个人感觉。",
+        "从一组照片，到一篇能被点开的内容",
+        "我独立完成选题、拍摄、修图、剪辑、封面标题与发布，累计产出百余篇原创笔记。作品既承担审美展示，也需要让浏览者迅速理解拍摄场景和内容价值。",
         {
           bullets: [
-            "选题是否连接用户问题与个人优势",
-            "封面是否在首屏表达明确价值",
-            "作品、过程和方法的顺序是否易理解",
-            "不同发布时段的触达与互动差异",
+            "选题：从毕业季、户外人像等实际需求选择内容切入点。",
+            "封面与标题：突出人物、光线和场景，搭配清楚的拍摄主题。",
+            "内容制作：完成拍摄、选片、修图或剪辑，统一作品呈现。",
+            "发布与跟进：观察点击、观看、评论和私信，积累下一轮内容线索。",
           ],
+          media: {
+            type: "image",
+            src: "./media/photography/cover-diagnosis.png",
+            alt: "内容诊断样本：封面点击率 24.6%、互动数 1394、涨粉 17、平均观看时长 8.6 秒",
+            title: "封面与内容反馈｜另一篇笔记的诊断",
+            description:
+              "封面点击率 24.6%，互动 1394 次，新增 17 位粉丝；结合各项表现寻找下一轮内容调整方向。",
+          },
         },
       ),
       section(
         "loop",
         "03 增长闭环",
-        "连接曝光、互动、私域与转化",
-        "我通过评论和私信识别需求，再判断哪些内容值得继续，哪些需求可以形成服务或合作。",
+        "把内容反馈，接到具体的用户需求上",
+        "作品带来曝光后，我继续通过评论与私信理解用户的拍摄诉求。内容展示、沟通与约拍服务共同构成个人业务链路，也让我直接接触用户对风格、场景和服务的真实反馈。",
         {
           flow: [
             "内容曝光",
             "评论私信",
             "需求识别",
-            "私域承接",
-            "服务合作",
+            "约拍沟通",
+            "拍摄服务",
             "内容复盘",
           ],
         },
       ),
       section(
         "operation",
-        "04 日常运营",
-        "用工作流降低对灵感的依赖",
-        "从选题池、素材管理、制作到发布后复盘，逐步形成可重复的个人内容流程。",
+        "04 数据复盘",
+        "把点击、留存和互动分开看",
+        "我结合平台笔记诊断，观察用户在封面、开头和后续观看中的不同反应。一篇诊断样本的封面点击率为 19.1%，同类中位数为 10.1%；5 秒完播率为 76.6%，互动率为 5.8%。这些指标分别提示吸引力、开头留存和互动空间。",
         {
           bullets: [
-            "积累可持续选题而非只追热点",
-            "复用拍摄素材适配不同结构",
-            "记录评论和私信中的真实问题",
-            "根据反馈更新下一轮内容",
+            "封面：将点击表现与同类水平一起看，提炼有效的选题和视觉表达。",
+            "内容：观察平均观看时长与开头留存，判断节奏和作品展示顺序。",
+            "互动：结合评论问题与互动率，寻找值得继续展开的话题。",
+            "迭代：把数据和用户反馈带回下一轮拍摄、封面与文案。",
           ],
+          media: photographyMedia(
+            2,
+            "平台诊断与复盘重点",
+            "这组诊断对应单独一篇笔记，展示封面、开头留存与互动的不同信号。",
+          ),
         },
       ),
       section(
         "business",
         "05 商业化探索",
-        "合作要建立在信任和内容匹配上",
-        "我尝试连接用户需求与合作机会，但公开版暂不展示未经整理的金额或合作信息。",
+        "把个人爱好，推进为可以交付的服务",
+        "在持续发布摄影内容的同时，我开展个人约拍业务，将账号作为作品展示和用户沟通入口。项目材料记录了个人业务月收入 5k+ 的阶段成果；这段实践让我把内容运营与服务交付放在同一条链路里理解。",
+        {
+          bullets: [
+            "用作品帮助用户判断拍摄风格，减少沟通中的信息差。",
+            "通过用户反馈反向调整内容和服务表达。",
+            "独立承担内容制作、用户沟通和拍摄交付，积累从获客到履约的完整经验。",
+          ],
+        },
       ),
       section(
         "evidence",
         "06 结果与证据",
-        "先保留证据位置，不用空泛数字装饰",
-        "当前可确认账号完成了从定位、内容测试到转化探索的 0→1 路径。具体数据将在截图与口径复核后补充。",
-        { media: "待补：账号主页、代表内容、互动反馈与脱敏合作证明" },
+        "代表笔记，让更多用户看到作品",
+        "一篇代表笔记获得 680541 次曝光、205538 次观看，封面点击率 18.9%，平均观看时长 19.1 秒，完播率 20.5%，带来 67 位新增粉丝。另一篇笔记获得 519217 次曝光、126972 次观看，封面点击率 24.5%。",
+        {
+          media: photographyMedia(
+            1,
+            "代表笔记的完整数据",
+            "保留曝光、观看、点击率、观看时长、完播率和涨粉之间的对应关系。",
+          ),
+        },
       ),
       section(
         "reflection",
         "07 复盘",
-        "不要被单篇内容带偏长期判断",
-        "后续会把单篇爆发和持续表现分开观察，用更长周期的主题和用户反馈判断方向。",
+        "作品质量、传播表现和用户需求，一起判断",
+        "持续运营让我形成了从作品到数据、再回到内容的习惯。曝光帮助我理解传播，观看与互动帮助我判断内容吸引力，评论和约拍沟通则补充了用户需求。把这些信号组合起来，才能决定下一篇做什么，以及如何把内容经验带到其他产品与运营场景。",
+        {
+          media: photographyMedia(
+            3,
+            "多篇内容的表现记录",
+            "分别展示不同笔记的曝光、点击、点赞、收藏和分享表现。",
+          ),
+        },
       ),
     ],
   },

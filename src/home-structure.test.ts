@@ -59,7 +59,7 @@ describe("presentation website structure", () => {
     expect(script).toContain("findPortfolioItemById");
     expect(script).toContain('document.addEventListener("pointerover"');
     expect(script).toContain('event.key === "ArrowRight"');
-    expect(script).toContain('draggable="false"');
+    expect(script).toContain("renderGalleryMedia");
     expect(script).toContain("capture: true");
     expect(script).not.toContain("data-gallery-open");
     expect(script).not.toContain("放大查看：");
@@ -79,7 +79,7 @@ describe("presentation website structure", () => {
 
   it("retains the personal introduction and photo area", () => {
     expect(home).toContain("把复杂问题");
-    expect(home).toContain('class="portrait-placeholder"');
+    expect(home).toContain('alt="王湉甜个人照片"');
   });
 
   it("does not use separate case pages as primary navigation", () => {

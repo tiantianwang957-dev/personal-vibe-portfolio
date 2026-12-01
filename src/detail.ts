@@ -1,5 +1,7 @@
 import "./styles/main.css";
+import "./styles/portfolio-media.css";
 import { getItem } from "./data/content";
+import { observeGalleryMotion, renderGalleryMedia } from "./gallery-media";
 
 const root = document.querySelector<HTMLElement>("[data-case-id]");
 const item = root?.dataset.caseId ? getItem(root.dataset.caseId) : undefined;
@@ -15,7 +17,7 @@ if (!root || !item) {
           .map(
             (media) => `
               <figure>
-                <img src=".${media.src}" alt="${media.alt}" />
+                ${renderGalleryMedia(media, ".")}
                 <figcaption>${media.caption}</figcaption>
               </figure>`,
           )
@@ -38,4 +40,5 @@ if (!root || !item) {
       ${item.story.map((entry, index) => `<article><span>0${index + 1}</span><h2>${entry.title}</h2><p>${entry.body}</p></article>`).join("")}
     </section>
     <aside class="next-step"><p>${item.gallery?.length ? "以上素材来自项目成果与路演材料。" : "这份案例仍在持续补充真实素材。"}</p><a href="../index.html#work">查看其他项目 →</a></aside>`;
+  observeGalleryMotion();
 }
