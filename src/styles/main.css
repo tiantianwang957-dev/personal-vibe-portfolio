@@ -3300,6 +3300,39 @@ body.presentation-site {
     margin-bottom: 5px;
   }
 
+  .case-aigc .experience-copy h2 {
+    margin: 2px 0 4px;
+    font-size: clamp(25px, 2.15vw, 36px);
+  }
+
+  .case-aigc .experience-copy .slide-summary {
+    font-size: clamp(10px, 0.78vw, 12px);
+    line-height: 1.32;
+  }
+
+  .case-aigc .experience-copy .meta {
+    margin: 5px 0;
+  }
+
+  .case-aigc .experience-copy .metric-list {
+    margin-bottom: 5px;
+  }
+
+  .case-aigc .experience-copy .slide-highlights.is-expanded {
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+
+  .case-aigc .experience-copy .slide-highlights.is-expanded li {
+    padding: 6px 8px;
+    font-size: clamp(9px, 0.64vw, 11px);
+    line-height: 1.24;
+  }
+
+  .case-aigc .experience-copy .slide-highlights strong {
+    margin-bottom: 3px;
+  }
+
   .experience-page:has(.case-gallery) .case-gallery {
     width: 100%;
     align-self: center;

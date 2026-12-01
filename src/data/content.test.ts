@@ -102,9 +102,9 @@ describe("portfolio content", () => {
     ]);
     expect(aigc?.story.map((entry) => entry.title)).toEqual([
       "用户问题",
-      "核心判断",
+      "产品判断",
+      "我搭的产品链路",
       "我的核心动作",
-      "作品价值",
     ]);
     const videos = caseDetails.aigc?.sections
       .map((entry) => entry.media)

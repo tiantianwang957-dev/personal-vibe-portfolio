@@ -178,36 +178,40 @@ export const portfolioItems: PortfolioItem[] = [
     story: [
       {
         title: "用户问题",
-        body: "普通用户有想法，却不会建模，也难判断设计能否生产。",
+        body: "普通用户有创意，却不会专业建模，也看不懂材质、工艺与生产限制；设计、AR 展示和实物生产彼此割裂，灵感往往停在一张效果图。",
         emphasis: [
-          { text: "不会建模", tone: "orange" },
-          { text: "能否生产", tone: "mustard" },
+          { text: "不会专业建模", tone: "orange" },
+          { text: "材质、工艺与生产限制", tone: "forest" },
+          { text: "停在一张效果图", tone: "mustard" },
         ],
       },
       {
-        title: "核心判断",
-        body: "将创意输入、AI 设计、3D／AR 预览和实物交付连成一条链路。",
+        title: "产品判断",
+        body: "AIGC 的价值不只是生成更快，而是降低从想法到成品的决策门槛：用户能继续调整方案、提前看见效果，并在生产前确认可行性。",
         emphasis: [
-          { text: "AI 设计", tone: "forest" },
-          { text: "3D／AR 预览", tone: "orange" },
-          { text: "一条链路", tone: "mustard" },
+          { text: "从想法到成品", tone: "forest" },
+          { text: "继续调整方案", tone: "orange" },
+          { text: "生产前确认可行性", tone: "mustard" },
+        ],
+      },
+      {
+        title: "我搭的产品链路",
+        body: "我将自然语言创意、模板与纹样选择、颜色材质调整、AI 方案生成、3D／AR 预览和生产确认组织成连续流程，让用户从输入灵感一路走到可交付方案。",
+        emphasis: [
+          { text: "模板与纹样选择", tone: "forest" },
+          { text: "颜色材质调整", tone: "orange" },
+          { text: "3D／AR 预览", tone: "mustard" },
+          { text: "可交付方案", tone: "forest" },
         ],
       },
       {
         title: "我的核心动作",
-        body: "负责产品架构、核心流程和原型，协调模型、测试与供应商约束，推进 MVP 验证。",
+        body: "作为产品 Owner，我负责需求拆解、信息架构、核心流程、PRD 与交互原型；协同模型和提示词优化、组织测试迭代，并将供应商的材质、工艺与生产约束前置为产品规则，推进 MVP、AR 与 10+ 款实体产品验证。",
         emphasis: [
-          { text: "产品架构、核心流程和原型", tone: "orange" },
-          { text: "供应商约束", tone: "forest" },
-          { text: "MVP 验证", tone: "mustard" },
-        ],
-      },
-      {
-        title: "作品价值",
-        body: "完成平台与 AR 原型验证，并形成 10+ 款实体文创产品。",
-        emphasis: [
-          { text: "平台与 AR 原型验证", tone: "forest" },
-          { text: "10+ 款实体产品", tone: "mustard" },
+          { text: "需求拆解、信息架构、核心流程", tone: "orange" },
+          { text: "模型能力与提示词优化", tone: "forest" },
+          { text: "前置为产品规则", tone: "mustard" },
+          { text: "10+ 款实体产品", tone: "forest" },
         ],
       },
     ],

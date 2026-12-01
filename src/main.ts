@@ -130,11 +130,14 @@ function renderCase(
   index: number,
   section: Section,
 ): string {
+  const usesExpandedStory = ["hisense", "aigc", "pocket-park"].includes(
+    item.id,
+  );
   const metrics = item.metrics
     .map((metric) => `<li>${escapeHtml(metric)}</li>`)
     .join("");
   const highlights = item.story
-    .slice(0, item.id === "hisense" || item.id === "pocket-park" ? 4 : 3)
+    .slice(0, usesExpandedStory ? 4 : 3)
     .map(
       (entry) => `
         <li class="${entry.title === "我的核心动作" ? "is-core-action" : ""}">
@@ -153,7 +156,7 @@ function renderCase(
         <div class="meta"><span>${escapeHtml(item.role)}</span><span>${escapeHtml(item.period)}</span></div>
         <p class="evidence-label">关键结果 / EVIDENCE</p>
         <ul class="metric-list">${metrics}</ul>
-        <ol class="slide-highlights${item.id === "hisense" || item.id === "pocket-park" ? " is-expanded" : ""}">${highlights}</ol>
+        <ol class="slide-highlights${usesExpandedStory ? " is-expanded" : ""}">${highlights}</ol>
         <div class="case-actions">
           <button class="case-link" type="button" data-open-case="${escapeHtml(item.id)}">查看完整案例 <span aria-hidden="true">↗</span></button>
           ${item.externalUrl ? `<a class="external-case-link" href="${escapeHtml(item.externalUrl)}" target="_blank" rel="noopener noreferrer">线上 Demo <span aria-hidden="true">↗</span></a>` : ""}
