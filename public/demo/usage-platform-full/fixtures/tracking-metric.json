@@ -1,0 +1,2483 @@
+{
+  "view": "metric",
+  "periodType": "month",
+  "periodKey": "2026-07",
+  "period": {
+    "metrics": [
+      {
+        "id": "appointment",
+        "index": 1,
+        "domain": "车主产品",
+        "name": "预约邀约率（扣除自主到店的）",
+        "level": "战区/督导/门店",
+        "priority": "重点",
+        "direction": "正向",
+        "definition": "（门店呼出数+车主预约数）/总待邀约数",
+        "formula": "（门店呼出数+车主预约数）/总待邀约数",
+        "evidence": "当前月系统使用率数据整合_全国战区…现有数据源：营业日期、门店ID、战区、督导、当日妥投轮保修客户数、未预邀约在7日内核销客户数、7日内预邀约客户数、7日内操作暂不邀约或之后再约客户数",
+        "judgement": "可按临时口径计算",
+        "risk": "现底表为7日；原权威表写30日。需确认自主到店识别、线上订单/项目范围，以及“暂不邀约”是否计成功",
+        "state": "temporary",
+        "unit": "%",
+        "enabled": true,
+        "periodTypes": [
+          "snapshot"
+        ],
+        "rectifyRoles": [
+          "product",
+          "business",
+          "region"
+        ],
+        "applicableRoles": [
+          "product",
+          "business",
+          "region",
+          "viewer"
+        ],
+        "acquisitionMode": "底表直接取数",
+        "sourceTables": "当前月系统使用率数据整合表",
+        "valueBasis": "latest_snapshot",
+        "valueBasisLabel": "截止T-1状态数据",
+        "coverage": {
+          "covered": 24,
+          "total": 24,
+          "label": "有值战区"
+        },
+        "computable": true,
+        "computeReason": "当前周期已读取到有效数据",
+        "sourceStatus": "normal",
+        "sourceReason": "数据源正常"
+      },
+      {
+        "id": "scanQueue",
+        "index": 2,
+        "domain": "车主产品",
+        "name": "扫码排队率",
+        "level": "战区/督导/门店",
+        "priority": "一般",
+        "direction": "正向",
+        "definition": "扫码排队用户数/进店用户数",
+        "formula": "扫码排队用户数/进店用户数",
+        "evidence": "系统使用率【新】历史数据源七月战区Sheet仅有“小程序排队率”汇总值",
+        "judgement": "仅有历史汇总",
+        "risk": "全部现有数据源及W52均无扫码排队分子、分母；需接待方式明细及有效到店范围",
+        "state": "history",
+        "unit": "%",
+        "enabled": true,
+        "periodTypes": [
+          "week",
+          "month"
+        ],
+        "rectifyRoles": [
+          "product",
+          "business",
+          "region"
+        ],
+        "applicableRoles": [
+          "product",
+          "business",
+          "region",
+          "viewer"
+        ],
+        "acquisitionMode": "系统计算",
+        "sourceTables": "C3_养车运营_全指标_聚合表1；月至昨全指标用户数（核对）",
+        "coverage": {
+          "covered": 24,
+          "total": 24,
+          "label": "有值战区"
+        },
+        "computable": true,
+        "computeReason": "当前周期已读取到有效数据",
+        "sourceStatus": "normal",
+        "sourceReason": "数据源正常"
+      },
+      {
+        "id": "oneClick",
+        "index": 3,
+        "domain": "车主产品",
+        "name": "一键迎客率",
+        "level": "战区/督导/门店",
+        "priority": "重点",
+        "direction": "负向",
+        "definition": "1-扫码排队率",
+        "formula": "1-扫码排队率",
+        "evidence": "系统使用率【新】历史数据源七月及历史Sheet仅有战区汇总值",
+        "judgement": "仅有历史汇总",
+        "risk": "无分子分母；与扫码排队是否互斥、重复接待如何去重、应接待车辆范围均待确认",
+        "state": "history",
+        "unit": "%",
+        "enabled": true,
+        "periodTypes": [
+          "week",
+          "month"
+        ],
+        "rectifyRoles": [
+          "product",
+          "business",
+          "region"
+        ],
+        "applicableRoles": [
+          "product",
+          "business",
+          "region",
+          "viewer"
+        ],
+        "acquisitionMode": "系统计算",
+        "sourceTables": "C3_养车运营_全指标_聚合表1",
+        "coverage": {
+          "covered": 24,
+          "total": 24,
+          "label": "有值战区"
+        },
+        "computable": true,
+        "computeReason": "当前周期已读取到有效数据",
+        "sourceStatus": "normal",
+        "sourceReason": "数据源正常"
+      },
+      {
+        "id": "quoteConfirm",
+        "index": 4,
+        "domain": "车主产品",
+        "name": "电子报价单确认率",
+        "level": "战区/督导/门店",
+        "priority": "一般",
+        "direction": "正向",
+        "definition": "车主在线确认的有效电子报价单数 ÷ 已发送给车主的有效电子报价单数【口径需拉齐】",
+        "formula": "车主在线确认的有效电子报价单数 ÷ 已发送给车主的有效电子报价单数【口径需拉齐】",
+        "evidence": "系统使用率【新】历史数据源七月及历史Sheet有“车主确认报价率”战区汇总值",
+        "judgement": "仅有历史汇总",
+        "risk": "无报价单ID、发送状态、确认状态、确认时间、门店ID明细，不能按当前周期复算",
+        "state": "history",
+        "unit": "%",
+        "enabled": true,
+        "periodTypes": [
+          "week",
+          "month"
+        ],
+        "rectifyRoles": [
+          "product",
+          "business",
+          "region"
+        ],
+        "applicableRoles": [
+          "product",
+          "business",
+          "region",
+          "viewer"
+        ],
+        "acquisitionMode": "系统计算",
+        "sourceTables": "电子报价数据",
+        "coverage": {
+          "covered": 24,
+          "total": 24,
+          "label": "有值战区"
+        },
+        "computable": true,
+        "computeReason": "当前周期已读取到有效数据",
+        "sourceStatus": "normal",
+        "sourceReason": "数据源正常"
+      },
+      {
+        "id": "vehicleReport",
+        "index": 5,
+        "domain": "车主产品",
+        "name": "车况报告使用率",
+        "level": "战区/督导/门店",
+        "priority": "一般",
+        "direction": "正向",
+        "definition": "1）到店用户打开率（周维度）：分母为到店用户数，分子为到店且访问C端用户车况报告页面用户数\n2）总打开率（周维度）：分母为到店用户数，分子为C端用户车况报告页面访问用户数（含未到店）",
+        "formula": "1）到店用户打开率（周维度）：分母为到店用户数，分子为到店且访问C端用户车况报告页面用户数\n2）总打开率（周维度）：分母为到店用户数，分子为C端用户车况报告页面访问用户数（含未到店）",
+        "evidence": "所有已提供文件均未发现车况报告字段",
+        "judgement": "完全缺数据",
+        "risk": "需工单ID、门店ID、日期、是否应生成、报告生成时间、触达/阅读状态；“使用”是生成、发送还是阅读需确认",
+        "state": "missing",
+        "unit": "%",
+        "enabled": true,
+        "periodTypes": [
+          "week",
+          "month"
+        ],
+        "rectifyRoles": [
+          "product",
+          "business",
+          "region"
+        ],
+        "applicableRoles": [
+          "product",
+          "business",
+          "region",
+          "viewer"
+        ],
+        "acquisitionMode": "底表直接取数",
+        "sourceTables": "表1 战区X督导X周维度系统使用率；表2 战区X督导X门店X周维度系统使用率；表5 战区X督导X月维度系统使用率；表6 战区X督导X门店X月维度系统使用率",
+        "coverage": {
+          "covered": 0,
+          "total": 24,
+          "label": "有值战区"
+        },
+        "computable": false,
+        "computeReason": "当前周期没有读到有效数值",
+        "sourceStatus": "missing",
+        "sourceReason": "数据源缺失或异常：该周期尚未导入可用数据"
+      },
+      {
+        "id": "followup",
+        "index": 6,
+        "domain": "车主产品",
+        "name": "回访率（召回复购）",
+        "level": "战区/督导/门店",
+        "priority": "重点",
+        "direction": "正向",
+        "definition": "回访率 = 已回访用户数 / 可回访用户数\n分子：提醒中心已外呼接通手机号去重计数 + 近30天企微领券用户 + 近30天AI短信触达用户数/5\n分母：提醒中心当前待回访用户数（保养提醒、查车异常提醒、流失用户提醒、平台策略）",
+        "formula": "回访率 = 已回访用户数 / 可回访用户数\n分子：提醒中心已外呼接通手机号去重计数 + 近30天企微领券用户 + 近30天AI短信触达用户数/5\n分母：提醒中心当前待回访用户数（保养提醒、查车异常提醒、流失用户提醒、平台策略）",
+        "evidence": "当前月系统使用率数据整合_全国战区…现有数据源有商机推荐应回访数量、当日商机推荐回访客户数、当日保养到期回访数、当日查车异常回访数、当日流失客户回访数",
+        "judgement": "可计算替代指标，目标率不可算",
+        "risk": "现有字段可算回访动作量、日均回访数和商机推荐完成率，但保养/查车/流失缺应回访分母，也没有邀约成功/到店结果",
+        "state": "temporary",
+        "unit": "%",
+        "enabled": true,
+        "periodTypes": [
+          "snapshot"
+        ],
+        "rectifyRoles": [
+          "product",
+          "business",
+          "region"
+        ],
+        "applicableRoles": [
+          "product",
+          "business",
+          "region",
+          "viewer"
+        ],
+        "acquisitionMode": "底表直接取数",
+        "sourceTables": "当前月系统使用率数据整合表",
+        "valueBasis": "latest_snapshot",
+        "valueBasisLabel": "截止T-1状态数据",
+        "coverage": {
+          "covered": 0,
+          "total": 24,
+          "label": "有值战区"
+        },
+        "computable": false,
+        "computeReason": "本指标不适用当前周期口径",
+        "sourceStatus": "missing",
+        "sourceReason": "当前周期没有该指标的数据源"
+      },
+      {
+        "id": "coupon",
+        "index": 7,
+        "domain": "车主产品",
+        "name": "门店券使用率",
+        "level": "战区/督导",
+        "priority": "重点",
+        "direction": "正向",
+        "definition": "发券门店/报名门店",
+        "formula": "发券门店/报名门店",
+        "evidence": "所有已提供文件均未发现门店券字段",
+        "judgement": "完全缺数据",
+        "risk": "需券实例ID、券模板ID、门店ID、发放/领取/核销时间、核销状态、订单ID、撤销标识；分母待确认",
+        "state": "missing",
+        "unit": "%",
+        "enabled": true,
+        "periodTypes": [
+          "week",
+          "snapshot"
+        ],
+        "rectifyRoles": [
+          "product",
+          "business",
+          "region"
+        ],
+        "applicableRoles": [
+          "product",
+          "business",
+          "region",
+          "viewer"
+        ],
+        "acquisitionMode": "底表直接取数",
+        "sourceTables": "表3 战区X督导X最近1天维度系统使用率",
+        "valueBasis": "latest_snapshot",
+        "valueBasisLabel": "截止T-1状态数据",
+        "coverage": {
+          "covered": 0,
+          "total": 24,
+          "label": "有值战区"
+        },
+        "computable": false,
+        "computeReason": "本指标不适用当前周期口径",
+        "sourceStatus": "missing",
+        "sourceReason": "当前周期没有该指标的数据源"
+      },
+      {
+        "id": "inspection",
+        "index": 8,
+        "domain": "门店产品",
+        "name": "应查尽查率（项目）",
+        "level": "战区/督导/门店",
+        "priority": "一般",
+        "direction": "正向",
+        "definition": "总已查项数 ÷ 总应查项数",
+        "formula": "总已查项数 ÷ 总应查项数",
+        "evidence": "门店按天含拒绝…现有数据源：ShopID、离店时间、应查项数、已查项数、运营督导；时间覆盖2025-05-01~2026-09-09",
+        "judgement": "可直接计算",
+        "risk": "需用ShopID关联标准门店维表纠正部分战区字段；分母为0时返回空值",
+        "state": "direct",
+        "unit": "%",
+        "enabled": true,
+        "periodTypes": [
+          "week",
+          "month"
+        ],
+        "rectifyRoles": [
+          "product",
+          "business",
+          "region"
+        ],
+        "applicableRoles": [
+          "product",
+          "business",
+          "region",
+          "viewer"
+        ],
+        "acquisitionMode": "系统计算",
+        "sourceTables": "门店按天含拒绝／门店含天拒绝",
+        "coverage": {
+          "covered": 0,
+          "total": 24,
+          "label": "有值战区"
+        },
+        "computable": false,
+        "computeReason": "当前周期没有读到有效数值",
+        "sourceStatus": "missing",
+        "sourceReason": "数据源缺失或异常：该周期尚未导入可用数据"
+      },
+      {
+        "id": "abnormal",
+        "index": 9,
+        "domain": "门店产品",
+        "name": "查车异常率",
+        "level": "战区/督导/门店",
+        "priority": "一般",
+        "direction": "正向观察",
+        "definition": "总查项异常数 ÷ 总已查项数",
+        "formula": "总查项异常数 ÷ 总已查项数",
+        "evidence": "门店按天含拒绝…现有数据源：已查车次、已查项数、查项异常数；另有异常车次，可补充台次异常率",
+        "judgement": "可直接计算",
+        "risk": "异常率高可能代表检查充分，也可能代表客群/判定差异，不建议未经校准直接按越高越好计分",
+        "state": "direct",
+        "unit": "%",
+        "enabled": true,
+        "periodTypes": [
+          "week",
+          "month"
+        ],
+        "rectifyRoles": [
+          "product",
+          "business",
+          "region"
+        ],
+        "applicableRoles": [
+          "product",
+          "business",
+          "region",
+          "viewer"
+        ],
+        "acquisitionMode": "系统计算",
+        "sourceTables": "门店按天含拒绝／门店含天拒绝",
+        "coverage": {
+          "covered": 0,
+          "total": 24,
+          "label": "有值战区"
+        },
+        "computable": false,
+        "computeReason": "当前周期没有读到有效数值",
+        "sourceStatus": "missing",
+        "sourceReason": "数据源缺失或异常：该周期尚未导入可用数据"
+      },
+      {
+        "id": "conversion",
+        "index": 10,
+        "domain": "门店产品",
+        "name": "异常转化率（含车均转化数）",
+        "level": "战区/督导/门店",
+        "priority": "重点",
+        "direction": "正向",
+        "definition": "项目转化率=总查项转化数÷总查项异常数；车均转化数=总查项转化数÷总已查车次",
+        "formula": "项目转化率=总查项转化数÷总查项异常数；车均转化数=总查项转化数÷总已查车次",
+        "evidence": "门店按天含拒绝…现有数据源：已查车次、查项异常数、查项转化数；时间覆盖2025-05-01~2026-09-09",
+        "judgement": "可直接计算",
+        "risk": "旧W52/历史展示曾用“查项转化数÷已查项数”，与目标口径冲突；新版必须改用异常项作分母",
+        "state": "direct",
+        "unit": "%",
+        "enabled": true,
+        "periodTypes": [
+          "week",
+          "month"
+        ],
+        "rectifyRoles": [
+          "product",
+          "business",
+          "region"
+        ],
+        "applicableRoles": [
+          "product",
+          "business",
+          "region",
+          "viewer"
+        ],
+        "acquisitionMode": "系统计算",
+        "sourceTables": "门店按天含拒绝／门店含天拒绝",
+        "coverage": {
+          "covered": 0,
+          "total": 24,
+          "label": "有值战区"
+        },
+        "computable": false,
+        "computeReason": "当前周期没有读到有效数值",
+        "sourceStatus": "missing",
+        "sourceReason": "数据源缺失或异常：该周期尚未导入可用数据"
+      },
+      {
+        "id": "fitQuote",
+        "index": 11,
+        "domain": "门店产品",
+        "name": "适配报价使用率（轮胎+非轮胎）",
+        "level": "战区/督导/门店",
+        "priority": "重点",
+        "direction": "正向",
+        "definition": "使用适配报价的有效工单数 ÷ 应报价工单数；【需埋点区分轮胎报价和标准配件】",
+        "formula": "使用适配报价的有效工单数 ÷ 应报价工单数；【需埋点区分轮胎报价和标准配件】",
+        "evidence": "系统使用率-全国-W52历史数据源“询报价功能”Sheet有历史全车件配件询价率和工单商品量；轮胎漏斗只有查车、异常、购买、销量",
+        "judgement": "仅有历史/近似数据",
+        "risk": "当前现有数据源无报价动作；轮胎漏斗不能替代报价使用率；缺非轮胎分类、应报价工单、报价事件及当前周期数据",
+        "state": "history",
+        "unit": "%",
+        "enabled": true,
+        "periodTypes": [
+          "month"
+        ],
+        "rectifyRoles": [
+          "product",
+          "business",
+          "region"
+        ],
+        "applicableRoles": [
+          "product",
+          "business",
+          "region",
+          "viewer"
+        ],
+        "acquisitionMode": "暂未配置",
+        "sourceTables": "暂未配置有效源表",
+        "coverage": {
+          "covered": 0,
+          "total": 24,
+          "label": "有值战区"
+        },
+        "computable": false,
+        "computeReason": "当前周期没有读到有效数值",
+        "sourceStatus": "missing",
+        "sourceReason": "数据源缺失或异常：该周期尚未导入可用数据"
+      },
+      {
+        "id": "standardStock",
+        "index": 12,
+        "domain": "门店产品",
+        "name": "采购入库标准率",
+        "level": "战区/督导/门店",
+        "priority": "一般",
+        "direction": "正向",
+        "definition": "人工创建标准的配件ID数量去重（配件使用翼龙标准品牌+标准三级分类，且分类、品牌不含其他） /人工创建自定义配件总ID去重",
+        "formula": "人工创建标准的配件ID数量去重（配件使用翼龙标准品牌+标准三级分类，且分类、品牌不含其他） /人工创建自定义配件总ID去重",
+        "evidence": "所有已提供文件均未发现采购入库或标品字段",
+        "judgement": "完全缺数据",
+        "risk": "需采购单/入库单ID、门店ID、入库日期、商品SKU、是否标品、数量、采购渠道、退货状态",
+        "state": "missing",
+        "unit": "%",
+        "enabled": true,
+        "periodTypes": [
+          "week",
+          "snapshot"
+        ],
+        "rectifyRoles": [
+          "product",
+          "business",
+          "region"
+        ],
+        "applicableRoles": [
+          "product",
+          "business",
+          "region",
+          "viewer"
+        ],
+        "acquisitionMode": "底表直接取数",
+        "sourceTables": "表3 战区X督导X最近1天维度系统使用率；表4 战区X督导X门店X最近1天维度系统使用率",
+        "temporarilyUnavailable": true,
+        "valueBasis": "temporarily_unavailable",
+        "valueBasisLabel": "截止T-1状态数据 · 待补数",
+        "coverage": {
+          "covered": 0,
+          "total": 24,
+          "label": "有值战区"
+        },
+        "computable": false,
+        "computeReason": "该指标当前未开放数据源（口径待确认），不参与排名、综合分与整改判断",
+        "sourceStatus": "missing",
+        "sourceReason": "该指标当前未开放数据源（口径待确认），不参与排名、综合分与整改判断"
+      },
+      {
+        "id": "onlinePay",
+        "index": 13,
+        "domain": "门店产品",
+        "name": "线上支付覆盖率",
+        "level": "战区/督导/门店",
+        "priority": "一般",
+        "direction": "正向",
+        "definition": "门店=养车连锁加盟店+直营店\n工单状态=已结清\n收款方式=线下收款\n线上支付比=1-线下收款的实收/全量工单金额",
+        "formula": "门店=养车连锁加盟店+直营店\n工单状态=已结清\n收款方式=线下收款\n线上支付比=1-线下收款的实收/全量工单金额",
+        "evidence": "",
+        "judgement": "待接入",
+        "risk": "当前仅保留字段，不参与评分与排名",
+        "state": "missing",
+        "unit": "%",
+        "enabled": true,
+        "periodTypes": [
+          "week",
+          "month"
+        ],
+        "rectifyRoles": [
+          "product",
+          "business",
+          "region"
+        ],
+        "applicableRoles": [
+          "product",
+          "business",
+          "region",
+          "viewer"
+        ],
+        "acquisitionMode": "底表直接取数",
+        "sourceTables": "表1／表2（周度）；表5／表6（月度）系统使用率",
+        "coverage": {
+          "covered": 0,
+          "total": 24,
+          "label": "有值战区"
+        },
+        "computable": false,
+        "computeReason": "当前周期没有读到有效数值",
+        "sourceStatus": "missing",
+        "sourceReason": "数据源缺失或异常：该周期尚未导入可用数据"
+      },
+      {
+        "id": "performance",
+        "index": 14,
+        "domain": "门店产品",
+        "name": "技师绩效使用率（配置且观看月活）",
+        "level": "战区/督导",
+        "priority": "重点",
+        "direction": "正向",
+        "definition": "月配置绩效门店/总门店数",
+        "formula": "月配置绩效门店/总门店数",
+        "evidence": "系统使用率-全国-W52历史数据源“绩效”Sheet有是否创建方案、方案状态、有效期、方案数量等历史快照；无当前底表及观看事件",
+        "judgement": "仅有历史部分数据",
+        "risk": "历史可算配置/有效比例，不能证明观看月活；需当前周期绩效配置快照和访问/观看事件（门店ID、技师ID、时间）",
+        "state": "history",
+        "unit": "%",
+        "enabled": true,
+        "periodTypes": [
+          "week",
+          "snapshot"
+        ],
+        "rectifyRoles": [
+          "product",
+          "business",
+          "region"
+        ],
+        "applicableRoles": [
+          "product",
+          "business",
+          "region",
+          "viewer"
+        ],
+        "acquisitionMode": "系统计算",
+        "sourceTables": "技师绩效配置统计_提成方案",
+        "valueBasis": "latest_snapshot",
+        "valueBasisLabel": "截止T-1状态数据",
+        "coverage": {
+          "covered": 24,
+          "total": 24,
+          "label": "有值战区"
+        },
+        "computable": true,
+        "computeReason": "当前周期已读取到有效数据",
+        "sourceStatus": "normal",
+        "sourceReason": "数据源正常"
+      },
+      {
+        "id": "aiQa",
+        "index": 15,
+        "domain": "门店产品",
+        "name": "AI技师问答使用率",
+        "level": "战区/督导",
+        "priority": "一般",
+        "direction": "正向",
+        "definition": "使用的门店数/总门店数\n注：使用的门店数：提问技师所属门店去重后的门店数",
+        "formula": "使用的门店数/总门店数\n注：使用的门店数：提问技师所属门店去重后的门店数",
+        "evidence": "所有已提供文件均未发现AI技师问答字段",
+        "judgement": "完全缺数据",
+        "risk": "需会话ID、问题ID、门店ID、技师ID、提问时间、回答类型(AI/客服)、是否有效、转人工状态",
+        "state": "missing",
+        "unit": "%",
+        "enabled": true,
+        "periodTypes": [
+          "week",
+          "month"
+        ],
+        "rectifyRoles": [
+          "product",
+          "business",
+          "region"
+        ],
+        "applicableRoles": [
+          "product",
+          "business",
+          "region",
+          "viewer"
+        ],
+        "acquisitionMode": "底表直接取数",
+        "sourceTables": "表1 战区X督导X周维度系统使用率；表5 战区X督导X月维度系统使用率",
+        "coverage": {
+          "covered": 0,
+          "total": 24,
+          "label": "有值战区"
+        },
+        "computable": false,
+        "computeReason": "当前周期没有读到有效数值",
+        "sourceStatus": "missing",
+        "sourceReason": "数据源缺失或异常：该周期尚未导入可用数据"
+      },
+      {
+        "id": "diagnosisRead",
+        "index": 16,
+        "domain": "经营转化诊断",
+        "name": "诊断报告阅读率",
+        "level": "战区/督导",
+        "priority": "重点",
+        "direction": "正向",
+        "definition": "已阅读诊断报告的门店数 ÷ 已生成诊断报告的门店数（周维度）",
+        "formula": "已阅读诊断报告的门店数 ÷ 已生成诊断报告的门店数（周维度）",
+        "evidence": "所有已提供文件均未发现诊断报告生成或阅读字段",
+        "judgement": "完全缺数据",
+        "risk": "需报告ID、报告周期、门店ID、生成状态、推送时间、首次阅读时间、阅读人ERP、阅读次数",
+        "state": "missing",
+        "unit": "%",
+        "enabled": true,
+        "periodTypes": [
+          "week",
+          "month"
+        ],
+        "rectifyRoles": [
+          "product",
+          "business",
+          "region"
+        ],
+        "applicableRoles": [
+          "product",
+          "business",
+          "region",
+          "viewer"
+        ],
+        "acquisitionMode": "底表直接取数",
+        "sourceTables": "表1／表5 系统使用率；诊断周报_周维度／月维度（审计补充）",
+        "coverage": {
+          "covered": 0,
+          "total": 24,
+          "label": "有值战区"
+        },
+        "computable": false,
+        "computeReason": "当前周期没有读到有效数值",
+        "sourceStatus": "missing",
+        "sourceReason": "数据源缺失或异常：该周期尚未导入可用数据"
+      },
+      {
+        "id": "taskComplete",
+        "index": 17,
+        "domain": "经营转化诊断",
+        "name": "门店任务完成率",
+        "level": "战区/督导/门店",
+        "priority": "重点",
+        "direction": "正向",
+        "definition": "门店任务完成率=任务截至完成时间已完成任务数/任务截至完成时间的任务数",
+        "formula": "门店任务完成率=任务截至完成时间已完成任务数/任务截至完成时间的任务数",
+        "evidence": "所有已提供文件均未发现任务明细字段",
+        "judgement": "完全缺数据",
+        "risk": "需任务ID、任务类型、门店ID、下发/截止/完成时间、状态、验收结果、是否有效；三类任务权重待确认",
+        "state": "missing",
+        "unit": "%",
+        "enabled": true,
+        "periodTypes": [
+          "week",
+          "month"
+        ],
+        "rectifyRoles": [
+          "product",
+          "business",
+          "region"
+        ],
+        "applicableRoles": [
+          "product",
+          "business",
+          "region",
+          "viewer"
+        ],
+        "acquisitionMode": "底表直接取数",
+        "sourceTables": "表1／表2（周度）；表5／表6（月度）系统使用率",
+        "coverage": {
+          "covered": 0,
+          "total": 24,
+          "label": "有值战区"
+        },
+        "computable": false,
+        "computeReason": "当前周期没有读到有效数值",
+        "sourceStatus": "missing",
+        "sourceReason": "数据源缺失或异常：该周期尚未导入可用数据"
+      }
+    ],
+    "missing": [
+      {
+        "priority": "P0",
+        "table": "扫码排队/一键迎客接待明细",
+        "metrics": "扫码排队率、一键迎客率",
+        "fields": "日期、门店ID、车辆/工单ID、有效到店标识、接待方式、扫码排队标识、一键迎客标识",
+        "impact": "两项核心接待指标无法复算；无法确认是否互斥",
+        "action": "补车辆/工单级接待日志并确认重复接待去重规则"
+      },
+      {
+        "priority": "P0",
+        "table": "电子报价单明细",
+        "metrics": "电子用户报价单确认率",
+        "fields": "报价单ID、工单ID、门店ID、发送时间/状态、确认时间/状态、有效标识",
+        "impact": "只有历史战区汇总，当前不可算",
+        "action": "由报价产品侧提供事件明细"
+      },
+      {
+        "priority": "P0",
+        "table": "回访任务与结果",
+        "metrics": "回访邀约率",
+        "fields": "任务ID、客户ID、回访类型、应回访标识、邀约结果、到店结果、日期、门店ID",
+        "impact": "只能算动作量，不能算召回复购邀约率",
+        "action": "补分母和成功结果；明确跨类型客户去重"
+      },
+      {
+        "priority": "P0",
+        "table": "适配报价事件",
+        "metrics": "适配报价使用率",
+        "fields": "工单ID、门店ID、日期、商品品类、是否应报价、是否使用适配报价、报价结果",
+        "impact": "当前只有历史询报价近似数据，不能拆轮胎/非轮胎",
+        "action": "补当前全品类报价日志和品类映射"
+      },
+      {
+        "priority": "P0",
+        "table": "绩效配置与观看日志",
+        "metrics": "技师绩效使用率",
+        "fields": "门店ID、技师ID、方案ID、配置/有效状态、访问或观看时间",
+        "impact": "历史只能算配置状态，不能算配置且观看月活",
+        "action": "补当前绩效快照和使用事件"
+      },
+      {
+        "priority": "P0",
+        "table": "车况报告日志",
+        "metrics": "车况报告使用率",
+        "fields": "报告ID、工单ID、门店ID、应生成标识、生成/触达/阅读时间",
+        "impact": "完全不可算",
+        "action": "先确认“使用”定义，再由车况报告产品提供日志"
+      },
+      {
+        "priority": "P0",
+        "table": "门店券明细",
+        "metrics": "门店券使用率",
+        "fields": "券实例ID、门店ID、发放/领取/核销时间、状态、订单ID、撤销标识",
+        "impact": "完全不可算",
+        "action": "确认分母按发放还是领取"
+      },
+      {
+        "priority": "P0",
+        "table": "采购入库明细",
+        "metrics": "采购入库标品率",
+        "fields": "入库单ID、门店ID、SKU、标品标识、数量、渠道、退货状态",
+        "impact": "完全不可算",
+        "action": "接采购/库存系统"
+      },
+      {
+        "priority": "P0",
+        "table": "待接入数据源",
+        "metrics": "预留指标",
+        "fields": "待确认",
+        "impact": "当前无数据",
+        "action": "完成审批与数据源确认后接入"
+      },
+      {
+        "priority": "P0",
+        "table": "AI问答会话日志",
+        "metrics": "AI技师问答使用率",
+        "fields": "会话/问题ID、门店/技师ID、时间、AI/客服回答类型、有效标识",
+        "impact": "完全不可算",
+        "action": "接AI问答与客服系统"
+      },
+      {
+        "priority": "P0",
+        "table": "诊断报告日志",
+        "metrics": "诊断报告阅读率",
+        "fields": "报告ID、周期、门店ID、生成/推送/阅读时间、阅读人ERP",
+        "impact": "完全不可算",
+        "action": "接诊断系统阅读事件"
+      },
+      {
+        "priority": "P0",
+        "table": "门店任务明细",
+        "metrics": "门店任务完成率",
+        "fields": "任务ID、类型、门店ID、下发/截止/完成时间、状态、验收结果",
+        "impact": "完全不可算",
+        "action": "接任务中心，按三类任务分别计算"
+      },
+      {
+        "priority": "P0",
+        "table": "权重和评分目标",
+        "metrics": "综合分及排名",
+        "fields": "17项权重、单项目标值/封顶值、负向指标评分曲线、缺失处理",
+        "impact": "无法形成正式综合分",
+        "action": "先补齐核心数据，再业务确认权重；缺失不能当0"
+      }
+    ],
+    "questions": [
+      {
+        "id": 1,
+        "metric": "预约邀约率",
+        "question": "自主到店如何识别并从哪个分母/分子扣除？线上订单范围包括轮胎、保养、维修哪些项目？",
+        "why": "影响预约率分母及跨门店可比性",
+        "owner": "业务+订单产品"
+      },
+      {
+        "id": 2,
+        "metric": "预约邀约率",
+        "question": "7日还是30日？“暂不邀约/之后再约”算完成邀约还是未完成？",
+        "why": "当前底表只能支持7日临时口径",
+        "owner": "业务"
+      },
+      {
+        "id": 3,
+        "metric": "扫码排队/一键迎客",
+        "question": "两种接待方式是否互斥？同一车辆重复操作如何归属？应接待车辆如何定义？",
+        "why": "影响两指标是否能相加、反向评分及去重",
+        "owner": "接待产品"
+      },
+      {
+        "id": 4,
+        "metric": "车况报告使用率",
+        "question": "“使用”指生成、发送给车主还是车主阅读？",
+        "why": "决定分子事件",
+        "owner": "车况报告产品"
+      },
+      {
+        "id": 5,
+        "metric": "回访邀约率",
+        "question": "分母按客户、回访任务还是商机？成功指完成联系、接受邀约还是实际到店？",
+        "why": "现底表只有部分动作量",
+        "owner": "业务+商机产品"
+      },
+      {
+        "id": 6,
+        "metric": "门店券使用率",
+        "question": "分母按发放、领取还是可用券？撤销后的核销是否冲销？",
+        "why": "决定使用率高低",
+        "owner": "营销产品"
+      },
+      {
+        "id": 7,
+        "metric": "查车异常率",
+        "question": "作为正向评分还是仅观察？若评分，是否设置合理区间而非越高越好？",
+        "why": "避免鼓励异常判定过多",
+        "owner": "业务"
+      },
+      {
+        "id": 8,
+        "metric": "适配报价使用率",
+        "question": "应报价工单范围和轮胎/非轮胎分类规则是什么？",
+        "why": "决定分母与品类拆分",
+        "owner": "报价产品"
+      },
+      {
+        "id": 9,
+        "metric": "预留指标",
+        "question": "后续恢复该指标前，是否已完成审批和数据源确认？",
+        "why": "确保指标恢复前完成必要确认",
+        "owner": "产品负责人"
+      },
+      {
+        "id": 10,
+        "metric": "技师绩效使用率",
+        "question": "门店配置且任一人观看即算使用，还是按活跃技师数/应使用技师数？",
+        "why": "决定门店与技师两层口径",
+        "owner": "绩效产品"
+      },
+      {
+        "id": 11,
+        "metric": "门店任务完成率",
+        "question": "巡检整改、经营诊断、物料铺设是否等权？逾期完成是否计入？",
+        "why": "影响综合任务率",
+        "owner": "运营"
+      },
+      {
+        "id": 12,
+        "metric": "综合分",
+        "question": "17项是否全部纳入？重点指标如何加权？缺数据对象是剔除、按同层均值还是不出分？",
+        "why": "决定排名公平性",
+        "owner": "业务负责人"
+      }
+    ],
+    "regions": [
+      {
+        "id": "region-6",
+        "name": "星河战区 01",
+        "level": "region",
+        "region": "星河战区 01",
+        "simulated": false,
+        "values": {
+          "performance": 1,
+          "appointment": 0.8526,
+          "scanQueue": 0.9343,
+          "oneClick": 0.063,
+          "quoteConfirm": 0.56,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-7",
+        "name": "北辰战区 02",
+        "level": "region",
+        "region": "北辰战区 02",
+        "simulated": false,
+        "values": {
+          "performance": 0.8266,
+          "appointment": 0.7187,
+          "scanQueue": 0.9136,
+          "oneClick": 0.087,
+          "quoteConfirm": 0.384,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-8",
+        "name": "云岭战区 03",
+        "level": "region",
+        "region": "云岭战区 03",
+        "simulated": false,
+        "values": {
+          "performance": 0.5877,
+          "appointment": 0.6377,
+          "scanQueue": 0.9151,
+          "oneClick": 0.089,
+          "quoteConfirm": 0.367,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-9",
+        "name": "东岸战区 04",
+        "level": "region",
+        "region": "东岸战区 04",
+        "simulated": false,
+        "values": {
+          "performance": 0.3983,
+          "appointment": 0.5872,
+          "scanQueue": 0.9486,
+          "oneClick": 0.056,
+          "quoteConfirm": 0.23,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-10",
+        "name": "南屿战区 05",
+        "level": "region",
+        "region": "南屿战区 05",
+        "simulated": false,
+        "values": {
+          "performance": 0.6367,
+          "appointment": 0.5847,
+          "scanQueue": 0.8945,
+          "oneClick": 0.106,
+          "quoteConfirm": 0.437,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-11",
+        "name": "青岚战区 06",
+        "level": "region",
+        "region": "青岚战区 06",
+        "simulated": false,
+        "values": {
+          "performance": 0.4082,
+          "appointment": 0.7663,
+          "scanQueue": 0.9009,
+          "oneClick": 0.107,
+          "quoteConfirm": 0.232,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-12",
+        "name": "临川战区 07",
+        "level": "region",
+        "region": "临川战区 07",
+        "simulated": false,
+        "values": {
+          "performance": 0.5656,
+          "appointment": 0.5674,
+          "scanQueue": 0.9627,
+          "oneClick": 0.033,
+          "quoteConfirm": 0.486,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-13",
+        "name": "海棠战区 08",
+        "level": "region",
+        "region": "海棠战区 08",
+        "simulated": false,
+        "values": {
+          "performance": 0.218,
+          "appointment": 0.5601,
+          "scanQueue": 0.8699,
+          "oneClick": 0.129,
+          "quoteConfirm": 0.195,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-14",
+        "name": "长风战区 09",
+        "level": "region",
+        "region": "长风战区 09",
+        "simulated": false,
+        "values": {
+          "performance": 0.549,
+          "appointment": 0.739,
+          "scanQueue": 0.9321,
+          "oneClick": 0.073,
+          "quoteConfirm": 0.363,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-15",
+        "name": "澄湾战区 10",
+        "level": "region",
+        "region": "澄湾战区 10",
+        "simulated": false,
+        "values": {
+          "performance": 0.3684,
+          "appointment": 0.7103,
+          "scanQueue": 0.9197,
+          "oneClick": 0.082,
+          "quoteConfirm": 0.289,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-16",
+        "name": "松涧战区 11",
+        "level": "region",
+        "region": "松涧战区 11",
+        "simulated": false,
+        "values": {
+          "performance": 0.5659,
+          "appointment": 0.6237,
+          "scanQueue": 0.9609,
+          "oneClick": 0.04,
+          "quoteConfirm": 0.425,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-17",
+        "name": "晴川战区 12",
+        "level": "region",
+        "region": "晴川战区 12",
+        "simulated": false,
+        "values": {
+          "performance": 0.4545,
+          "appointment": 0.6223,
+          "scanQueue": 0.9692,
+          "oneClick": 0.037,
+          "quoteConfirm": 0.381,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-18",
+        "name": "星河战区 13",
+        "level": "region",
+        "region": "星河战区 13",
+        "simulated": false,
+        "values": {
+          "performance": 0.4453,
+          "appointment": 0.6825,
+          "scanQueue": 0.9174,
+          "oneClick": 0.095,
+          "quoteConfirm": 0.365,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-19",
+        "name": "北辰战区 14",
+        "level": "region",
+        "region": "北辰战区 14",
+        "simulated": false,
+        "values": {
+          "performance": 0.5402,
+          "appointment": 0.6537,
+          "scanQueue": 0.9464,
+          "oneClick": 0.059,
+          "quoteConfirm": 0.35,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-20",
+        "name": "云岭战区 15",
+        "level": "region",
+        "region": "云岭战区 15",
+        "simulated": false,
+        "values": {
+          "performance": 0.3833,
+          "appointment": 0.7203,
+          "scanQueue": 0.9537,
+          "oneClick": 0.044,
+          "quoteConfirm": 0.375,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-21",
+        "name": "东岸战区 16",
+        "level": "region",
+        "region": "东岸战区 16",
+        "simulated": false,
+        "values": {
+          "performance": 0.553,
+          "appointment": 0.5922,
+          "scanQueue": 0.9297,
+          "oneClick": 0.071,
+          "quoteConfirm": 0.355,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-22",
+        "name": "南屿战区 17",
+        "level": "region",
+        "region": "南屿战区 17",
+        "simulated": false,
+        "values": {
+          "performance": 0.2857,
+          "appointment": 0.5418,
+          "scanQueue": 0.9032,
+          "oneClick": 0.093,
+          "quoteConfirm": 0.288,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-23",
+        "name": "青岚战区 18",
+        "level": "region",
+        "region": "青岚战区 18",
+        "simulated": false,
+        "values": {
+          "performance": 0.3432,
+          "appointment": 0.6993,
+          "scanQueue": 0.8853,
+          "oneClick": 0.118,
+          "quoteConfirm": 0.18,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-24",
+        "name": "临川战区 19",
+        "level": "region",
+        "region": "临川战区 19",
+        "simulated": false,
+        "values": {
+          "performance": 0.401,
+          "appointment": 0.6594,
+          "scanQueue": 0.8974,
+          "oneClick": 0.105,
+          "quoteConfirm": 0.143,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-25",
+        "name": "海棠战区 20",
+        "level": "region",
+        "region": "海棠战区 20",
+        "simulated": false,
+        "values": {
+          "performance": 0.3034,
+          "appointment": 0.5731,
+          "scanQueue": 0.9373,
+          "oneClick": 0.064,
+          "quoteConfirm": 0.36,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-26",
+        "name": "长风战区 21",
+        "level": "region",
+        "region": "长风战区 21",
+        "simulated": false,
+        "values": {
+          "performance": 0.3034,
+          "appointment": 0.5731,
+          "scanQueue": 0.9416,
+          "oneClick": 0.066,
+          "quoteConfirm": 0.442,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-27",
+        "name": "澄湾战区 22",
+        "level": "region",
+        "region": "澄湾战区 22",
+        "simulated": false,
+        "values": {
+          "performance": 0.3034,
+          "appointment": 0.5731,
+          "scanQueue": 0.9317,
+          "oneClick": 0.061,
+          "quoteConfirm": 0.257,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-28",
+        "name": "松涧战区 23",
+        "level": "region",
+        "region": "松涧战区 23",
+        "simulated": false,
+        "values": {
+          "performance": 0.3736,
+          "appointment": 0.61,
+          "scanQueue": 0.9455,
+          "oneClick": 0.056,
+          "quoteConfirm": 0.211,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      },
+      {
+        "id": "region-29",
+        "name": "晴川战区 24",
+        "level": "region",
+        "region": "晴川战区 24",
+        "simulated": false,
+        "values": {
+          "performance": 0.2873,
+          "appointment": 0.6174,
+          "scanQueue": 0.9674,
+          "oneClick": 0.038,
+          "quoteConfirm": 0.317,
+          "followup": null,
+          "coupon": null,
+          "standardStock": null
+        },
+        "sources": {
+          "appointment": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          },
+          "performance": {
+            "dataDate": null,
+            "valueBasis": "latest_snapshot"
+          }
+        }
+      }
+    ],
+    "month": "2026-07",
+    "periodLabel": "2026年7月月度",
+    "revision": 0,
+    "months": [
+      "2026-07"
+    ],
+    "dataset": null,
+    "periodType": "month",
+    "periodKey": "2026-07",
+    "periodStart": "2026-07-01",
+    "periodEnd": "2026-07-31",
+    "dataDate": null,
+    "sortKey": "2026-07",
+    "calendar": {
+      "weekStartsOn": 1,
+      "timeZone": "Asia/Shanghai"
+    },
+    "periods": {
+      "week": [],
+      "month": [
+        {
+          "periodType": "month",
+          "periodKey": "2026-07",
+          "periodStart": "2026-07-01",
+          "periodEnd": "2026-07-31",
+          "dataDate": null,
+          "periodLabel": "2026年7月月度",
+          "sortKey": "2026-07"
+        }
+      ],
+      "snapshot": []
+    },
+    "hasData": true,
+    "dataNotice": "模拟数据 · 仅供测试"
+  },
+  "periodLabel": "2026年7月月度",
+  "level": "region",
+  "levelLabel": "战区",
+  "nationwide": false,
+  "metric": {
+    "id": "appointment",
+    "name": "预约邀约率（扣除自主到店的）",
+    "system": "车主产品",
+    "unit": "%",
+    "direction": "正向",
+    "lowerIsBetter": false,
+    "definition": "（门店呼出数+车主预约数）/总待邀约数",
+    "level": "战区/督导/门店",
+    "valueBasisLabel": "截止T-1状态数据"
+  },
+  "trendLength": 6,
+  "hasData": true,
+  "dataNotice": "模拟数据 · 仅供测试",
+  "scopeNotice": "",
+  "metrics": [
+    {
+      "id": "appointment",
+      "name": "预约邀约率（扣除自主到店的）",
+      "system": "车主产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "（门店呼出数+车主预约数）/总待邀约数",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": "截止T-1状态数据"
+    },
+    {
+      "id": "scanQueue",
+      "name": "扫码排队率",
+      "system": "车主产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "扫码排队用户数/进店用户数",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "oneClick",
+      "name": "一键迎客率",
+      "system": "车主产品",
+      "unit": "%",
+      "direction": "负向",
+      "lowerIsBetter": true,
+      "definition": "1-扫码排队率",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "quoteConfirm",
+      "name": "电子报价单确认率",
+      "system": "车主产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "车主在线确认的有效电子报价单数 ÷ 已发送给车主的有效电子报价单数【口径需拉齐】",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "vehicleReport",
+      "name": "车况报告使用率",
+      "system": "车主产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "1）到店用户打开率（周维度）：分母为到店用户数，分子为到店且访问C端用户车况报告页面用户数\n2）总打开率（周维度）：分母为到店用户数，分子为C端用户车况报告页面访问用户数（含未到店）",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "followup",
+      "name": "回访率（召回复购）",
+      "system": "车主产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "回访率 = 已回访用户数 / 可回访用户数\n分子：提醒中心已外呼接通手机号去重计数 + 近30天企微领券用户 + 近30天AI短信触达用户数/5\n分母：提醒中心当前待回访用户数（保养提醒、查车异常提醒、流失用户提醒、平台策略）",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": "截止T-1状态数据"
+    },
+    {
+      "id": "coupon",
+      "name": "门店券使用率",
+      "system": "车主产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "发券门店/报名门店",
+      "level": "战区/督导",
+      "valueBasisLabel": "截止T-1状态数据"
+    },
+    {
+      "id": "inspection",
+      "name": "应查尽查率（项目）",
+      "system": "门店产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "总已查项数 ÷ 总应查项数",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "abnormal",
+      "name": "查车异常率",
+      "system": "门店产品",
+      "unit": "%",
+      "direction": "正向观察",
+      "lowerIsBetter": false,
+      "definition": "总查项异常数 ÷ 总已查项数",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "conversion",
+      "name": "异常转化率（含车均转化数）",
+      "system": "门店产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "项目转化率=总查项转化数÷总查项异常数；车均转化数=总查项转化数÷总已查车次",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "fitQuote",
+      "name": "适配报价使用率（轮胎+非轮胎）",
+      "system": "门店产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "使用适配报价的有效工单数 ÷ 应报价工单数；【需埋点区分轮胎报价和标准配件】",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "standardStock",
+      "name": "采购入库标准率",
+      "system": "门店产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "人工创建标准的配件ID数量去重（配件使用翼龙标准品牌+标准三级分类，且分类、品牌不含其他） /人工创建自定义配件总ID去重",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": "截止T-1状态数据 · 待补数"
+    },
+    {
+      "id": "onlinePay",
+      "name": "线上支付覆盖率",
+      "system": "门店产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "门店=养车连锁加盟店+直营店\n工单状态=已结清\n收款方式=线下收款\n线上支付比=1-线下收款的实收/全量工单金额",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "performance",
+      "name": "技师绩效使用率（配置且观看月活）",
+      "system": "门店产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "月配置绩效门店/总门店数",
+      "level": "战区/督导",
+      "valueBasisLabel": "截止T-1状态数据"
+    },
+    {
+      "id": "aiQa",
+      "name": "AI技师问答使用率",
+      "system": "门店产品",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "使用的门店数/总门店数\n注：使用的门店数：提问技师所属门店去重后的门店数",
+      "level": "战区/督导",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "diagnosisRead",
+      "name": "诊断报告阅读率",
+      "system": "经营转化诊断",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "已阅读诊断报告的门店数 ÷ 已生成诊断报告的门店数（周维度）",
+      "level": "战区/督导",
+      "valueBasisLabel": ""
+    },
+    {
+      "id": "taskComplete",
+      "name": "门店任务完成率",
+      "system": "经营转化诊断",
+      "unit": "%",
+      "direction": "正向",
+      "lowerIsBetter": false,
+      "definition": "门店任务完成率=任务截至完成时间已完成任务数/任务截至完成时间的任务数",
+      "level": "战区/督导/门店",
+      "valueBasisLabel": ""
+    }
+  ],
+  "objects": [
+    {
+      "id": "nationwide",
+      "name": "全国",
+      "kind": "nationwide",
+      "region": "",
+      "supervisor": ""
+    },
+    {
+      "id": "region-6",
+      "name": "星河战区 01",
+      "region": "星河战区 01",
+      "supervisor": ""
+    },
+    {
+      "id": "region-7",
+      "name": "北辰战区 02",
+      "region": "北辰战区 02",
+      "supervisor": ""
+    },
+    {
+      "id": "region-8",
+      "name": "云岭战区 03",
+      "region": "云岭战区 03",
+      "supervisor": ""
+    },
+    {
+      "id": "region-9",
+      "name": "东岸战区 04",
+      "region": "东岸战区 04",
+      "supervisor": ""
+    },
+    {
+      "id": "region-10",
+      "name": "南屿战区 05",
+      "region": "南屿战区 05",
+      "supervisor": ""
+    },
+    {
+      "id": "region-11",
+      "name": "青岚战区 06",
+      "region": "青岚战区 06",
+      "supervisor": ""
+    },
+    {
+      "id": "region-12",
+      "name": "临川战区 07",
+      "region": "临川战区 07",
+      "supervisor": ""
+    },
+    {
+      "id": "region-13",
+      "name": "海棠战区 08",
+      "region": "海棠战区 08",
+      "supervisor": ""
+    },
+    {
+      "id": "region-14",
+      "name": "长风战区 09",
+      "region": "长风战区 09",
+      "supervisor": ""
+    },
+    {
+      "id": "region-15",
+      "name": "澄湾战区 10",
+      "region": "澄湾战区 10",
+      "supervisor": ""
+    },
+    {
+      "id": "region-16",
+      "name": "松涧战区 11",
+      "region": "松涧战区 11",
+      "supervisor": ""
+    },
+    {
+      "id": "region-17",
+      "name": "晴川战区 12",
+      "region": "晴川战区 12",
+      "supervisor": ""
+    },
+    {
+      "id": "region-18",
+      "name": "星河战区 13",
+      "region": "星河战区 13",
+      "supervisor": ""
+    },
+    {
+      "id": "region-19",
+      "name": "北辰战区 14",
+      "region": "北辰战区 14",
+      "supervisor": ""
+    },
+    {
+      "id": "region-20",
+      "name": "云岭战区 15",
+      "region": "云岭战区 15",
+      "supervisor": ""
+    },
+    {
+      "id": "region-21",
+      "name": "东岸战区 16",
+      "region": "东岸战区 16",
+      "supervisor": ""
+    },
+    {
+      "id": "region-22",
+      "name": "南屿战区 17",
+      "region": "南屿战区 17",
+      "supervisor": ""
+    },
+    {
+      "id": "region-23",
+      "name": "青岚战区 18",
+      "region": "青岚战区 18",
+      "supervisor": ""
+    },
+    {
+      "id": "region-24",
+      "name": "临川战区 19",
+      "region": "临川战区 19",
+      "supervisor": ""
+    },
+    {
+      "id": "region-25",
+      "name": "海棠战区 20",
+      "region": "海棠战区 20",
+      "supervisor": ""
+    },
+    {
+      "id": "region-26",
+      "name": "长风战区 21",
+      "region": "长风战区 21",
+      "supervisor": ""
+    },
+    {
+      "id": "region-27",
+      "name": "澄湾战区 22",
+      "region": "澄湾战区 22",
+      "supervisor": ""
+    },
+    {
+      "id": "region-28",
+      "name": "松涧战区 23",
+      "region": "松涧战区 23",
+      "supervisor": ""
+    },
+    {
+      "id": "region-29",
+      "name": "晴川战区 24",
+      "region": "晴川战区 24",
+      "supervisor": ""
+    }
+  ],
+  "object": null,
+  "cells": [
+    {
+      "id": "region-6",
+      "name": "星河战区 01",
+      "region": "星河战区 01",
+      "supervisor": "",
+      "current": 0.8526,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 1,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-11",
+      "name": "青岚战区 06",
+      "region": "青岚战区 06",
+      "supervisor": "",
+      "current": 0.7663,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 2,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-14",
+      "name": "长风战区 09",
+      "region": "长风战区 09",
+      "supervisor": "",
+      "current": 0.739,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 3,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-20",
+      "name": "云岭战区 15",
+      "region": "云岭战区 15",
+      "supervisor": "",
+      "current": 0.7203,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 4,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-7",
+      "name": "北辰战区 02",
+      "region": "北辰战区 02",
+      "supervisor": "",
+      "current": 0.7187,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 5,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-15",
+      "name": "澄湾战区 10",
+      "region": "澄湾战区 10",
+      "supervisor": "",
+      "current": 0.7103,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 6,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-23",
+      "name": "青岚战区 18",
+      "region": "青岚战区 18",
+      "supervisor": "",
+      "current": 0.6993,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 7,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-18",
+      "name": "星河战区 13",
+      "region": "星河战区 13",
+      "supervisor": "",
+      "current": 0.6825,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 8,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-24",
+      "name": "临川战区 19",
+      "region": "临川战区 19",
+      "supervisor": "",
+      "current": 0.6594,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 9,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-19",
+      "name": "北辰战区 14",
+      "region": "北辰战区 14",
+      "supervisor": "",
+      "current": 0.6537,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 10,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-8",
+      "name": "云岭战区 03",
+      "region": "云岭战区 03",
+      "supervisor": "",
+      "current": 0.6377,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 11,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-16",
+      "name": "松涧战区 11",
+      "region": "松涧战区 11",
+      "supervisor": "",
+      "current": 0.6237,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 12,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-17",
+      "name": "晴川战区 12",
+      "region": "晴川战区 12",
+      "supervisor": "",
+      "current": 0.6223,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 13,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-29",
+      "name": "晴川战区 24",
+      "region": "晴川战区 24",
+      "supervisor": "",
+      "current": 0.6174,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 14,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-28",
+      "name": "松涧战区 23",
+      "region": "松涧战区 23",
+      "supervisor": "",
+      "current": 0.61,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 15,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-21",
+      "name": "东岸战区 16",
+      "region": "东岸战区 16",
+      "supervisor": "",
+      "current": 0.5922,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 16,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-9",
+      "name": "东岸战区 04",
+      "region": "东岸战区 04",
+      "supervisor": "",
+      "current": 0.5872,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 17,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-10",
+      "name": "南屿战区 05",
+      "region": "南屿战区 05",
+      "supervisor": "",
+      "current": 0.5847,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 18,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-25",
+      "name": "海棠战区 20",
+      "region": "海棠战区 20",
+      "supervisor": "",
+      "current": 0.5731,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 19,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-26",
+      "name": "长风战区 21",
+      "region": "长风战区 21",
+      "supervisor": "",
+      "current": 0.5731,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 19,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-27",
+      "name": "澄湾战区 22",
+      "region": "澄湾战区 22",
+      "supervisor": "",
+      "current": 0.5731,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 19,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-12",
+      "name": "临川战区 07",
+      "region": "临川战区 07",
+      "supervisor": "",
+      "current": 0.5674,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 22,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-13",
+      "name": "海棠战区 08",
+      "region": "海棠战区 08",
+      "supervisor": "",
+      "current": 0.5601,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 23,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    },
+    {
+      "id": "region-22",
+      "name": "南屿战区 17",
+      "region": "南屿战区 17",
+      "supervisor": "",
+      "current": 0.5418,
+      "previous": null,
+      "delta": null,
+      "deltaPct": null,
+      "status": "unknown",
+      "statusLabel": "暂不可判断",
+      "currentRank": 24,
+      "previousRank": null,
+      "rankDelta": null,
+      "rankStatus": "unknown",
+      "comparisonPeriod": null,
+      "rankTotal": 24,
+      "previousRankTotal": 0
+    }
+  ],
+  "dataSource": {
+    "dataDate": "2026-07-31",
+    "earliestDate": "2026-07-31",
+    "mixedDate": false,
+    "kind": "",
+    "valueBasisLabel": "截止T-1状态数据"
+  },
+  "previousPeriod": null,
+  "previousHasData": false,
+  "cell": null,
+  "summary": {
+    "improved": 0,
+    "worse": 0,
+    "same": 0,
+    "changed": 0,
+    "missing": 0,
+    "unknown": 24,
+    "total": 24
+  },
+  "withData": 24,
+  "priorWithData": 0,
+  "objectTotal": 24,
+  "trend": [
+    {
+      "periodKey": "2026-07",
+      "periodLabel": "2026年7月月度",
+      "withData": 24,
+      "improved": 0,
+      "objectTotal": 24,
+      "hasData": true
+    }
+  ],
+  "hasPlan": false,
+  "plans": [],
+  "national": null,
+  "planSummary": null,
+  "canComment": true,
+  "canGovern": true,
+  "scopeRole": "owner"
+}

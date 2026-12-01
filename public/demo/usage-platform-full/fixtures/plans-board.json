@@ -1,0 +1,31 @@
+{
+  "view": "metric",
+  "viewLabel": "指标视图",
+  "allTime": false,
+  "filters": {
+    "periodType": "month",
+    "periodKey": "2026-07",
+    "metricId": "",
+    "regionId": ""
+  },
+  "facets": {
+    "metrics": [],
+    "regions": [],
+    "periods": {
+      "week": [],
+      "month": []
+    }
+  },
+  "planBoard": [],
+  "planBoardScope": "你有权查看的全部对象与指标",
+  "planScopeNotice": "",
+  "emptyHint": "当前筛选下没有业务指标负责人／产品负责人填写的指标级整改方案。",
+  "total": 0,
+  "offset": 0,
+  "limit": 20,
+  "hasMore": false,
+  "visibleTotal": 0,
+  "canComment": true,
+  "canGovern": true,
+  "scopeRole": "owner"
+}

@@ -27,7 +27,29 @@ describe("full usage platform public demo", () => {
       .map((file) => readFileSync(file, "utf8"))
       .join("\n");
     expect(content).not.toMatch(
-      /wangtiantian|joyapp\.jd\.com|jd\.local|openme\.jd\.local|jdme:\/\//i,
+      /wangtiantian|joyapp\.jd\.com|jd\.local|openme\.jd\.local|jdme:\/\/|直营业务组|上海战区|东北战区|云贵战区|北京战区|四川战区|天津战区|安徽战区|山东战区|广佛战区|广西战区|晋蒙战区|江苏战区|河北战区|河南战区|浙江战区|深莞战区|湖北战区|湖南战区|粤海战区|西北战区|重庆战区|闽赣战区|陕西战区/i,
     );
+  });
+
+  it("ships complete fixtures for the public product walkthrough", () => {
+    const requiredFixtures = [
+      "admin-access.json",
+      "admin-audit.json",
+      "calendar.json",
+      "config-audit.json",
+      "latest-data.json",
+      "plans-board.json",
+      "recipient-candidates.json",
+      "reminder-preview.json",
+      "reminders.json",
+      "tracking-metric.json",
+      "tracking-object.json",
+    ];
+
+    for (const fixture of requiredFixtures) {
+      expect(() =>
+        readFileSync(join(demoRoot, "fixtures", fixture), "utf8"),
+      ).not.toThrow();
+    }
   });
 });

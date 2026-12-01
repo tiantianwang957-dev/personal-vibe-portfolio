@@ -1,6 +1,7 @@
 node_modules/
 dist/
-.tmp-edge-shot/
+.tmp-edge-*/
+.tmp-chrome-*/
 .vite/
 *.log
 .env*

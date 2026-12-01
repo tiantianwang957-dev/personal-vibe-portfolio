@@ -1,0 +1,110 @@
+{
+  "card": {
+    "config": {
+      "version": "2.0"
+    },
+    "header": {
+      "theme": "red",
+      "title": {
+        "tag": "plain_text",
+        "content": "⏰ 整改填写提醒"
+      },
+      "subtitle": {
+        "tag": "plain_text",
+        "content": "2026-10-12 至 2026-10-18 · 周度"
+      },
+      "label": {
+        "tag": "plain_text",
+        "content": "第 3 天未填写提醒",
+        "theme": "red"
+      }
+    },
+    "elements": [
+      {
+        "tag": "column_set",
+        "horizontal_align": "left",
+        "horizontal_spacing": "small",
+        "columns": [
+          {
+            "tag": "column",
+            "weight": 1,
+            "padding": "4px 6px 4px 6px",
+            "background_style": "carmine",
+            "round_rect": true,
+            "elements": [
+              {
+                "tag": "me_md",
+                "content": "⏰ **整改填写提醒：还有 1 项必填指标未提交**\n2026-10-12 至 2026-10-18 · 周度"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "me_md",
+        "content": "已提交 **0** / 应填写 **1** 项"
+      },
+      {
+        "tag": "me_md",
+        "content": "您还有整改指标未填写，请在原整改任务中完成提交。"
+      },
+      {
+        "tag": "me_md",
+        "content": "**尚未完成的指标**"
+      },
+      {
+        "tag": "me_md",
+        "content": "· 指标名称（示例）（当前：待填写）"
+      },
+      {
+        "tag": "me_md",
+        "content": "📅 填写有效期至 **2026-10-25**（首次送达后 7 个自然日），逾期不能再提交或覆盖。",
+        "font_size": "small"
+      },
+      {
+        "tag": "me_md",
+        "content": "本提醒只提示仍未完成的整改指标，不新建整改任务，也不改变应填写任务数。",
+        "font_size": "small"
+      },
+      {
+        "tag": "buttons",
+        "layout": "row",
+        "buttons": [
+          {
+            "text": {
+              "content": "打开整改追踪"
+            },
+            "type": "primary",
+            "href": {
+              "pc": "#",
+              "mobile": "#"
+            }
+          }
+        ]
+      },
+      {
+        "tag": "buttons",
+        "layout": "row",
+        "buttons": [
+          {
+            "text": {
+              "content": "查看详情"
+            },
+            "type": "default",
+            "href": {
+              "pc": "#",
+              "mobile": "#"
+            }
+          }
+        ]
+      },
+      {
+        "tag": "me_md",
+        "content": "暂只支持 PC 端查看",
+        "font_size": "small"
+      }
+    ]
+  },
+  "sample": true,
+  "note": "卡片版式与真实发送共用生成器；人员、周期和指标是示例，实际发送时读取原任务。"
+}

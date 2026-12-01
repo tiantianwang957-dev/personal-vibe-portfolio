@@ -1,0 +1,78 @@
+{
+  "revision": 1,
+  "members": [
+    {
+      "erp": "demo.owner",
+      "level": "owner",
+      "active": true,
+      "createdAt": "2026-11-01T01:00:00.000Z",
+      "createdBy": "offline",
+      "updatedAt": "2026-11-30T01:00:00.000Z",
+      "updatedBy": "offline",
+      "levelName": "平台负责人",
+      "permissions": [
+        "metrics.view",
+        "data.edit",
+        "push.view",
+        "push.manual",
+        "push.schedule",
+        "push.people",
+        "push.groups",
+        "push.records",
+        "workflow.view",
+        "workflow.review",
+        "workflow.resolve",
+        "metrics.audit"
+      ]
+    }
+  ],
+  "permissionOptions": {
+    "metrics.view": "指标管理 Tab｜查看指标诊断",
+    "data.edit": "指标管理 Tab｜补录 / 修正指标数据",
+    "push.view": "京ME推送管理 Tab｜查看页面",
+    "push.manual": "京ME推送管理｜手动推送",
+    "push.schedule": "京ME推送管理｜自动推送",
+    "push.people": "人员配置 Tab｜维护产品、业务及战区负责人",
+    "push.groups": "京ME推送管理｜管理推送群",
+    "push.records": "京ME推送管理｜推送与回执记录",
+    "workflow.view": "数据与行动 Tab｜查看本人相关记录",
+    "workflow.review": "数据与行动｜审阅分配给自己的整改计划",
+    "workflow.resolve": "数据与行动｜核查分配给自己的数据异议"
+  },
+  "requests": [],
+  "audit": [],
+  "auditTotal": 0,
+  "auditOffset": 0,
+  "passwordStewardErp": "demo.owner",
+  "capabilities": {
+    "canManageAdmins": true,
+    "canManagePrivilegedAdmins": true,
+    "canViewAccessAudit": true,
+    "canOpenAccess": true,
+    "canRequestAdmins": false,
+    "canApproveAdmins": true,
+    "canManageUpdateWindow": true,
+    "canManageTestRecipients": true,
+    "canManageCalendar": true,
+    "canChangeStandardPassword": true,
+    "canChangePrivilegedPassword": true,
+    "canEditMetrics": true,
+    "canEditRules": true,
+    "canViewDataAudit": true,
+    "canViewMetricAudit": true,
+    "permissions": [
+      "metrics.view",
+      "data.edit",
+      "push.view",
+      "push.manual",
+      "push.schedule",
+      "push.people",
+      "push.groups",
+      "push.records",
+      "workflow.view",
+      "workflow.review",
+      "workflow.resolve",
+      "metrics.audit"
+    ]
+  }
+}

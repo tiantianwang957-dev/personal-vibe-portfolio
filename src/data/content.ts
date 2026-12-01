@@ -226,30 +226,50 @@ export const portfolioItems: PortfolioItem[] = [
     href: "./cases/usage-platform.html",
     externalUrl: "./demo/usage-platform-full/index.html",
     accent: "#1f5948",
-    visualLabel: "脱敏重构演示 · 全部为虚构数据",
+    visualLabel: "完整交互演示 · 九个业务模块 · 全部数据已脱敏",
     gallery: [
       {
         src: "./media/usage-platform/demo-overview.png",
-        alt: "脱敏交互 Demo 的运营总览页面",
-        caption: "运营总览",
+        alt: "汽车产品使用率平台运营总览，展示前三后三与全量指标",
+        caption: "运营总览｜从异常发现开始",
+      },
+      {
+        src: "./media/usage-platform/demo-metrics.png",
+        alt: "汽车产品使用率平台指标管理页面",
+        caption: "指标管理｜统一口径、规则与数据源",
+      },
+      {
+        src: "./media/usage-platform/demo-workflow.png",
+        alt: "汽车产品使用率平台整改追踪与审批页面",
+        caption: "数据与行动｜整改、审批与复盘",
+      },
+      {
+        src: "./media/usage-platform/demo-push.png",
+        alt: "汽车产品使用率平台消息推送管理页面",
+        caption: "自动触达｜把异常推给对应责任人",
+      },
+      {
+        src: "./media/usage-platform/demo-usage.png",
+        alt: "汽车产品使用率平台使用监控页面",
+        caption: "使用监控｜追踪送达、查看与闭环",
       },
     ],
     story: [
       {
-        title: "业务问题",
-        body: "数据散落在多份表格和群聊，低使用率被发现后，责任人、整改动作、审核结果和后续变化无法连成一条链。",
+        title: "我接住的问题",
+        body: "原流程能看见低使用率，却无法继续回答谁负责、为什么低、采取了什么动作、谁来审核，以及下个周期是否真的改善。",
       },
       {
-        title: "核心判断",
-        body: "真正目标不是做一个更大的看板，而是把数据变成任务：异常可定位、责任可触达、动作可审核、结果可复盘。",
+        title: "我搭的产品骨架",
+        body: "我把 17 项指标、战区—督导—门店三级对象、五类角色和九个业务模块连成同一套事实与任务体系，让看板、推送、整改和审核不再各自为政。",
       },
       {
-        title: "我的核心动作",
-        body: "我梳理指标口径与角色权限，搭建战区—督导—门店三级体系，重构数据导入、排名下钻、整改追踪、自动触达和使用监控，并推动旧表格与历史流程迁入统一平台。",
+        title: "我真正做的事情",
+        body: "我梳理指标定义、周期、缺数与排名规则，设计角色权限和异常状态机；再推动数据导入、下钻诊断、责任触达、方案提交、审核退回、环比追踪与使用漏斗逐步上线。",
       },
       {
-        title: "结果",
-        body: "项目材料记录使用率由 70% 提升至 95%，预约邀约率由 54% 提升至 69%，即提升 15 个百分点。",
+        title: "结果与作品价值",
+        body: "项目材料记录使用率由 70% 提升至 95%，预约邀约率由 54% 提升至 69%。公开版进一步沉淀成可切角色、可下钻、可查看整改与使用监控的完整交互 Demo。",
       },
       {
         title: "公开边界",

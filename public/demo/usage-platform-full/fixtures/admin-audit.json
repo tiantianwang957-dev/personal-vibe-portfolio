@@ -1,0 +1,15 @@
+{
+  "total": 0,
+  "offset": 0,
+  "entries": [],
+  "revision": 0,
+  "type": "all",
+  "counts": {
+    "all": 0,
+    "manual": 0,
+    "automatic_import": 0,
+    "metric": 0,
+    "import": 0,
+    "other": 0
+  }
+}

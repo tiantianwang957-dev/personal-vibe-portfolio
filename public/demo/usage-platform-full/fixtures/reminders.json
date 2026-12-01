@@ -1,0 +1,21 @@
+{
+  "revision": 0,
+  "data": {
+    "message": "您还有整改指标未填写，请在原整改任务中完成提交。",
+    "firstAfterHours": 72,
+    "repeatHours": 0,
+    "maxReminders": 1,
+    "followupEnabled": true,
+    "followupRoles": [
+      "region",
+      "product",
+      "business"
+    ],
+    "followupExcludedErps": [],
+    "followupExcludedByRole": {
+      "region": [],
+      "product": [],
+      "business": []
+    }
+  }
+}

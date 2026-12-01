@@ -324,11 +324,11 @@ export const caseDetails: Record<string, CaseDetail> = {
           ],
           media: {
             type: "image",
-            src: "./media/usage-platform/05-migration.svg",
-            alt: "使用率平台迁移方案图",
-            title: "从人工工具拼接迁到统一平台",
+            src: "./media/usage-platform/demo-overview.png",
+            alt: "脱敏后的完整使用率平台运营总览",
+            title: "先看异常，再进入责任对象",
             description:
-              "迁移指标、角色、历史记录与整改规则，而不只是把表格搬到网页。",
+              "运营总览同时呈现前三后三、全量指标和三级对象入口，让问题发现与下钻定位发生在同一个页面。",
           },
         },
       ),
@@ -355,11 +355,11 @@ export const caseDetails: Record<string, CaseDetail> = {
           ],
           media: {
             type: "image",
-            src: "./media/usage-platform/02-drilldown.svg",
-            alt: "三级指标下钻重构界面",
-            title: "战区—督导—门店三级指标",
+            src: "./media/usage-platform/demo-metrics.png",
+            alt: "脱敏后的指标管理页面",
+            title: "指标定义、判断规则和数据维护共用同一入口",
             description:
-              "从全国趋势逐级定位到门店问题，并把指标翻译成下一步行动。",
+              "17 项指标统一维护口径、方向、适用层级、数据源状态与整改责任，避免看板和任务各用一套定义。",
           },
         },
       ),
@@ -385,11 +385,11 @@ export const caseDetails: Record<string, CaseDetail> = {
           ],
           media: {
             type: "image",
-            src: "./media/usage-platform/03-workflow.svg",
-            alt: "异常整改闭环重构界面",
-            title: "异常整改任务闭环",
+            src: "./media/usage-platform/demo-workflow.png",
+            alt: "脱敏后的整改追踪与全量审批页面",
+            title: "整改追踪与全量审批",
             description:
-              "让异常从红点变成一条有责任人、有证据、有审核结果的任务。",
+              "同一页面查看指标环比、对象变化、整改方案、评论与审批状态，让异常不止停留在一次催报。",
           },
         },
       ),
@@ -408,11 +408,11 @@ export const caseDetails: Record<string, CaseDetail> = {
           ],
           media: {
             type: "image",
-            src: "./media/usage-platform/01-overview.svg",
-            alt: "使用率运营总览重构界面",
-            title: "统一运营总览",
+            src: "./media/usage-platform/demo-push.png",
+            alt: "脱敏后的责任触达与推送管理页面",
+            title: "把数据异常变成可追踪的责任触达",
             description:
-              "将指标趋势、区域差异、异常分布与待整改任务放在同一决策入口。",
+              "按角色、对象和指标生成不同任务卡，预览、推送、回执和历史记录共享同一批次与状态。",
           },
         },
       ),
@@ -424,8 +424,8 @@ export const caseDetails: Record<string, CaseDetail> = {
         {
           media: {
             type: "image",
-            src: "./media/usage-platform/04-monitoring.svg",
-            alt: "平台使用监控重构界面",
+            src: "./media/usage-platform/demo-usage.png",
+            alt: "脱敏后的平台使用监控页面",
             title: "任务送达与闭环漏斗",
             description:
               "监控平台是否真正进入工作流，而不只统计登录或页面访问。",

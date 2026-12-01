@@ -36,6 +36,40 @@ for (const [index, row] of (catalog.regions || []).entries()) {
   if (row.region) replacements.set(row.region, next);
 }
 
+// Captured module fixtures can arrive after catalog.json has already been sanitized.
+// Keep the legacy source labels here so every incremental fixture receives the same
+// stable id-to-fictional-name mapping on later runs as well.
+const legacyRegionNames = [
+  "直营业务组",
+  "上海战区",
+  "东北战区",
+  "云贵战区",
+  "北京战区",
+  "四川战区",
+  "天津战区",
+  "安徽战区",
+  "山东战区",
+  "广佛战区",
+  "广西战区",
+  "晋蒙战区",
+  "江苏战区",
+  "河北战区",
+  "河南战区",
+  "浙江战区",
+  "深莞战区",
+  "湖北战区",
+  "湖南战区",
+  "粤海战区",
+  "西北战区",
+  "重庆战区",
+  "闽赣战区",
+  "陕西战区",
+];
+for (const [index, original] of legacyRegionNames.entries()) {
+  const target = catalog.regions?.[index]?.name;
+  if (target) replacements.set(original, target);
+}
+
 for (const row of catalog.supervisors || []) {
   const match = String(row.id || "").match(/sup-(\d+)-(\d+)/);
   const next = match

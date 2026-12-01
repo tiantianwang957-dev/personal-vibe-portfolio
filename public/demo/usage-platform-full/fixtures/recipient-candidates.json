@@ -1,0 +1,39 @@
+{
+  "revision": 0,
+  "candidates": [
+    {
+      "erp": "demo.business",
+      "roles": [
+        "业务指标负责人"
+      ]
+    },
+    {
+      "erp": "demo.multi",
+      "roles": [
+        "产品负责人",
+        "业务指标负责人"
+      ]
+    },
+    {
+      "erp": "demo.product",
+      "roles": [
+        "产品负责人"
+      ]
+    },
+    {
+      "erp": "demo.region",
+      "roles": [
+        "战区负责人"
+      ]
+    },
+    {
+      "erp": "demo.owner",
+      "roles": [
+        "最高权限负责人"
+      ]
+    }
+  ],
+  "maxRecipients": 20,
+  "erpPattern": "^[A-Za-z0-9._-]{2,64}$",
+  "excludedRoles": "督导与门店人员不在候选池内"
+}

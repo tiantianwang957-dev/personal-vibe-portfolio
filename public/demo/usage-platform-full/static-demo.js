@@ -15,12 +15,23 @@
     if (path.startsWith('/api/workflow/ui-settings/overview')) return 'overview-settings.json';
     if (path.startsWith('/api/workflow/config/people')) return 'people.json';
     if (path.startsWith('/api/batches')) return 'batches.json';
+    if (path.startsWith('/api/workflow/automation/recipient-candidates')) return 'recipient-candidates.json';
+    if (path.startsWith('/api/workflow/automation/latest-data')) return 'latest-data.json';
     if (path.startsWith('/api/workflow/automation')) return 'automation.json';
     if (path.startsWith('/api/workflow/tracking/options')) return 'tracking-options.json';
+    if (path.startsWith('/api/workflow/tracking/metric')) return 'tracking-metric.json';
+    if (path.startsWith('/api/workflow/tracking/object')) return 'tracking-object.json';
+    if (path.startsWith('/api/workflow/plans/board')) return 'plans-board.json';
     if (path.startsWith('/api/workflow/workbench')) return 'workbench.json';
+    if (path.startsWith('/api/workflow/ui-settings/reminders/preview')) return 'reminder-preview.json';
+    if (path.startsWith('/api/workflow/ui-settings/reminders')) return 'reminders.json';
+    if (path.startsWith('/api/workflow/config/audit')) return 'config-audit.json';
     if (path.startsWith('/api/usage/summary')) return 'usage-summary.json';
     if (path.startsWith('/api/issues')) return 'issues.json';
     if (path.startsWith('/api/role-applications')) return 'role-applications.json';
+    if (path.startsWith('/api/admin/access')) return 'admin-access.json';
+    if (path.startsWith('/api/admin/audit')) return 'admin-audit.json';
+    if (path.startsWith('/api/admin/calendar')) return 'calendar.json';
     return null;
   };
 
