@@ -98,25 +98,25 @@ describe("portfolio content", () => {
   it("builds the Pocket Park case from research evidence and original visuals", () => {
     const pocketPark = getItem("pocket-park");
     expect(pocketPark?.metrics).toEqual([
-      "3 区 5 处实地调研",
-      "3 类专项问卷",
-      "5 项 APP 核心能力",
+      "1500+ 份问卷",
+      "3D 建模方案",
+      "3 个社区试点",
     ]);
     expect(pocketPark?.gallery).toHaveLength(5);
     expect(pocketPark?.gallery?.map((item) => item.caption)).toEqual([
       "APP 导航与公园信息",
       "活动预约与运动指导",
       "居民反馈与个人中心",
-      "研究技术路线",
-      "街心公园实地调研",
+      "公园整体改造 3D 建模",
+      "主题活动区域 3D 建模",
     ]);
     expect(pocketPark?.story.map((entry) => entry.title)).toEqual([
       "公共服务问题",
-      "研究证据",
+      "研究与产品判断",
       "我的核心动作",
       "作品价值",
     ]);
     expect(caseDetails["pocket-park"]?.sections).toHaveLength(7);
-    expect(caseDetails["pocket-park"]?.evidence).toContain("82 页研究报告");
+    expect(caseDetails["pocket-park"]?.evidence).toContain("3D 改造模型");
   });
 });
