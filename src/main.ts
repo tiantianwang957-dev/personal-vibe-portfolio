@@ -94,7 +94,7 @@ function renderGallery(item: PortfolioItem): string {
     )
     .join("");
   return `
-    <div class="case-gallery" data-gallery="${escapeHtml(item.id)}" tabindex="0" aria-roledescription="轮播图" aria-label="${escapeHtml(item.title)}项目图片；使用鼠标滚轮或键盘左右方向键切换">
+    <div class="case-gallery" data-gallery="${escapeHtml(item.id)}" tabindex="0" aria-roledescription="轮播图" aria-label="${escapeHtml(item.title)}项目图片；聚焦图片后使用鼠标滚轮或键盘左右方向键切换">
       <div class="gallery-viewport"><div class="gallery-track">${slides}</div></div>
       <div class="gallery-footer"><div class="gallery-dots">${dots}</div><span class="gallery-caption" data-gallery-caption>${escapeHtml(item.gallery[0]!.caption)}</span><span data-gallery-count>01 / ${twoDigits(item.gallery.length)}</span></div>
     </div>`;
@@ -321,6 +321,10 @@ function moveCase(direction: number): void {
   renderSection(state.view);
   updateChrome();
   setupActiveGallery();
+  const activePanel = document.querySelector<HTMLElement>(
+    `[data-panel="${state.view}"]`,
+  );
+  if (activePanel) activePanel.scrollTop = 0;
 }
 
 function setupCaseVideos(): void {
@@ -443,6 +447,14 @@ window.addEventListener(
     if (dialog?.open || window.matchMedia("(max-width: 850px)").matches) return;
     const item = getActiveGalleryItem();
     if (!item?.gallery?.length) return;
+    const stackedLayout = window.matchMedia(
+      "(max-width: 1050px), (max-aspect-ratio: 4 / 3)",
+    ).matches;
+    if (
+      stackedLayout &&
+      !(event.target as HTMLElement).closest(`[data-gallery="${item.id}"]`)
+    )
+      return;
     handleGalleryWheel(event, item);
   },
   { passive: false, capture: true },
@@ -498,8 +510,12 @@ document.addEventListener("pointercancel", (event) => {
 document.addEventListener("keydown", (event) => {
   if (dialog?.open) return;
   const item = getActiveGalleryItem();
+  const focusedGallery = (
+    document.activeElement as HTMLElement | null
+  )?.closest<HTMLElement>("[data-gallery]");
   if (
     item?.gallery?.length &&
+    focusedGallery?.dataset.gallery === item.id &&
     (event.key === "ArrowLeft" || event.key === "ArrowRight")
   ) {
     event.preventDefault();

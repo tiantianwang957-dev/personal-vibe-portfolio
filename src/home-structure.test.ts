@@ -61,6 +61,9 @@ describe("presentation website structure", () => {
     expect(script).not.toContain("data-gallery-open");
     expect(script).not.toContain("放大查看：");
     expect(script).toContain("scheduleGalleryAutoplay();");
+    expect(script).toContain("focusedGallery?.dataset.gallery === item.id");
+    expect(script).toContain('if (event.key === "ArrowLeft") moveCase(-1)');
+    expect(script).toContain('if (event.key === "ArrowRight") moveCase(1)');
   });
 
   it("autoplays visible case demos without requiring controls", () => {

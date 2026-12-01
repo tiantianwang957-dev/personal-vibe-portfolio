@@ -72,9 +72,12 @@ describe("portfolio content", () => {
     expect(aigc?.title).toContain("AI 全维创意平台");
     expect(aigc?.gallery).toHaveLength(5);
     expect(aigc?.gallery?.[0]?.caption).toBe("核心链路图");
-    expect(
-      aigc?.gallery?.slice(1).every((item) => item.src.endsWith(".gif")),
-    ).toBe(true);
+    expect(aigc?.gallery?.slice(1).map((item) => item.src)).toEqual([
+      "./media/aigc/latest-brief.gif",
+      "./media/aigc/latest-generate.gif",
+      "./media/aigc/latest-product.gif",
+      "./media/aigc/latest-3d-ar.gif",
+    ]);
     expect(aigc?.metrics).toEqual([
       "MVP 原型",
       "AR 展示验证",

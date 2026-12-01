@@ -3311,7 +3311,7 @@ body.presentation-site {
   }
 
   .experience-page:has(.case-gallery) .case-gallery {
-    order: -1;
+    order: 0;
     width: 100%;
     max-width: 1040px;
     justify-self: center;
