@@ -104,6 +104,13 @@ function renderCaseMedia(media: string | CaseMedia): string {
   if (typeof media === "string") {
     return `<div class="case-media-placeholder"><span>素材位置</span><p>${escapeHtml(media)}</p></div>`;
   }
+  if (media.type === "image") {
+    return `
+      <figure class="case-image">
+        <img src="${escapeHtml(media.src)}" alt="${escapeHtml(media.alt)}" loading="lazy" />
+        <figcaption><strong>${escapeHtml(media.title)}</strong><span>${escapeHtml(media.description)}</span><small>项目原始成果</small></figcaption>
+      </figure>`;
+  }
   return `
     <figure class="case-video">
       <video muted loop playsinline preload="metadata" poster="${escapeHtml(media.poster)}" tabindex="0" role="button" data-video-toggle aria-label="${escapeHtml(media.title)}；点击暂停或继续播放">

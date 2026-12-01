@@ -9,13 +9,23 @@ export interface CaseSection {
   media?: string | CaseMedia;
 }
 
-export interface CaseMedia {
+export interface CaseVideoMedia {
   type: "video";
   src: string;
   poster: string;
   title: string;
   description: string;
 }
+
+export interface CaseImageMedia {
+  type: "image";
+  src: string;
+  alt: string;
+  title: string;
+  description: string;
+}
+
+export type CaseMedia = CaseVideoMedia | CaseImageMedia;
 
 export interface CaseDetail {
   status: string;
@@ -448,6 +458,13 @@ export const caseDetails: Record<string, CaseDetail> = {
             "健身器材使用说明、注意事项与八段锦等运动建议",
             "绿色积分商城承接参与激励，社区共治模块闭环问题与建议反馈",
           ],
+          media: {
+            type: "image",
+            src: "./media/pocket-park/app-overview.webp",
+            alt: "口袋公园 APP 地图导航、公园详情与三维全景界面",
+            title: "居民端：发现与了解附近公园",
+            description: "将 LBS 导航、公园信息和三维展示放进同一条发现链路。",
+          },
         },
       ),
       section(
@@ -455,6 +472,16 @@ export const caseDetails: Record<string, CaseDetail> = {
         "05 社区治理方案",
         "APP 不是终点，而是居民参与和管理反馈的接口",
         "产品之外，报告还提出卫生与设施维护、主题活动、生态科普、大学生志愿参与和社区宣传等协作机制。核心是让居民提出问题后能看到处理结果，让活动和维护形成长期循环。",
+        {
+          media: {
+            type: "image",
+            src: "./media/pocket-park/feedback-profile.webp",
+            alt: "口袋公园 APP 意见反馈中心与个人中心界面",
+            title: "社区共治：问题提交与结果回应",
+            description:
+              "居民提交问题或建议，管理人员回应处理状态，形成可见闭环。",
+          },
+        },
       ),
       section(
         "delivery",
@@ -468,6 +495,13 @@ export const caseDetails: Record<string, CaseDetail> = {
             "对比两步路户外助手与驴迹导游，明确城市社区服务定位",
             "将问卷洞察转成 3D 改造模型，并推动 3 个社区试点与项目结项",
           ],
+          media: {
+            type: "image",
+            src: "./media/pocket-park/park-3d-overview.webp",
+            alt: "团队制作的口袋公园整体改造三维模型",
+            title: "整体空间改造 3D 模型",
+            description: "把用户需求进一步映射为空间动线、绿化与活动区域方案。",
+          },
         },
       ),
       section(
@@ -475,6 +509,15 @@ export const caseDetails: Record<string, CaseDetail> = {
         "07 结果与复盘",
         "公共空间产品必须同时设计线上体验与线下执行",
         "项目最终形成问卷分析、用户画像、3D 改造模型、双端 APP 原型与社区治理方案，推动 3 个社区试点并完成北京市市级结项认证。后续若继续产品化，还需要补充可用性测试、管理后台、数据更新和隐私边界验证。",
+        {
+          media: {
+            type: "image",
+            src: "./media/pocket-park/activity-zone-models.webp",
+            alt: "团队制作的儿童活动区与社区服务空间三维模型",
+            title: "主题活动区域建模",
+            description: "展示儿童活动、社区服务和主题运营空间的具体落位。",
+          },
+        },
       ),
     ],
   },

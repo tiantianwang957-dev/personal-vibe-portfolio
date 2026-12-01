@@ -118,5 +118,11 @@ describe("portfolio content", () => {
     ]);
     expect(caseDetails["pocket-park"]?.sections).toHaveLength(7);
     expect(caseDetails["pocket-park"]?.evidence).toContain("3D 改造模型");
+    expect(
+      caseDetails["pocket-park"]?.sections.filter(
+        (entry) =>
+          typeof entry.media === "object" && entry.media.type === "image",
+      ),
+    ).toHaveLength(4);
   });
 });
