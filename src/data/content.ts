@@ -261,31 +261,70 @@ export const portfolioItems: PortfolioItem[] = [
     eyebrow: "USER RESEARCH · PUBLIC SERVICE",
     summary: "从城市微空间调研出发，把居民需求转化为产品方案与社区治理建议。",
     role: "项目负责人",
-    period: "2023.11—2024.05",
-    metrics: ["用户调研", "数据分析", "产品方案"],
+    period: "2023—2025",
+    metrics: ["3 区 5 处实地调研", "3 类专项问卷", "5 项 APP 核心能力"],
     href: "./cases/pocket-park.html",
     accent: "#7a8f65",
-    visualLabel: "调研过程与产品原型待补",
+    visualLabel: "调研证据 · APP 原型 · 社区共治",
+    gallery: [
+      {
+        src: "./media/pocket-park/app-overview.webp",
+        alt: "团队制作的口袋公园 APP 地图检索、公园详情和三维全景界面",
+        caption: "APP 导航与公园信息",
+      },
+      {
+        src: "./media/pocket-park/activity-sports.webp",
+        alt: "团队制作的口袋公园活动中心和运动指导界面",
+        caption: "活动预约与运动指导",
+      },
+      {
+        src: "./media/pocket-park/feedback-profile.webp",
+        alt: "团队制作的口袋公园意见反馈中心和个人中心界面",
+        caption: "居民反馈与个人中心",
+      },
+      {
+        src: "./media/pocket-park/research-route.webp",
+        alt: "口袋公园项目从提出问题、研究调查到改进措施和创业项目的研究路线图",
+        caption: "研究技术路线",
+      },
+      {
+        src: "./media/pocket-park/field-research.webp",
+        alt: "团队在北京街心公园记录管理亭、宣传栏、园内景观和健身设施的实地调研照片",
+        caption: "街心公园实地调研",
+      },
+    ],
     story: [
       {
-        title: "研究主题",
-        body: "围绕城市口袋公园的使用体验、绿色建设和社区参与展开调研。",
+        title: "公共服务问题",
+        body: "口袋公园已经进入社区，但设施、卫生、活动和管理反馈仍影响居民停留与使用。",
+        emphasis: [
+          { text: "设施、卫生、活动", tone: "orange" },
+          { text: "居民停留与使用", tone: "mustard" },
+        ],
       },
       {
-        title: "方法",
-        body: "结合问卷、访谈和现场观察识别不同人群的空间使用需求，并整理为可比较的问题结构。",
+        title: "研究证据",
+        body: "走访朝阳、海淀、西城 3 区 5 处公园，并用环境、居民、政府三类问卷交叉验证。",
+        emphasis: [
+          { text: "3 区 5 处公园", tone: "forest" },
+          { text: "三类问卷", tone: "orange" },
+        ],
       },
       {
-        title: "产品转化",
-        body: "把调研发现转成 APP 方案、空间服务建议和社区治理动作，而不是停留在研究报告。",
+        title: "我的核心动作",
+        body: "搭建研究框架、分析需求与竞品，将发现转成导航、活动、运动指导和双向反馈产品链路。",
+        emphasis: [
+          { text: "研究框架", tone: "orange" },
+          { text: "双向反馈产品链路", tone: "forest" },
+        ],
       },
       {
-        title: "我的贡献",
-        body: "负责项目推进、研究框架、数据分析、产品构想和结题表达。",
-      },
-      {
-        title: "待补素材",
-        body: "后续补充现场照片、问卷分析图、原型与结题成果，替换当前占位视觉。",
+        title: "作品价值",
+        body: "把一次城市空间研究转成居民服务 APP 与社区治理闭环，连接发现、参与、处理和回应。",
+        emphasis: [
+          { text: "居民服务 APP", tone: "forest" },
+          { text: "社区治理闭环", tone: "mustard" },
+        ],
       },
     ],
   },
