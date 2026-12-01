@@ -68,9 +68,9 @@ export function renderGalleryMedia(
       `
       <header class="board-heading"><span class="board-eyebrow">READ THE SIGNALS</span><h3>用数据理解，用户为什么停留。</h3></header>
       <div class="diagnosis-layout"><div class="diagnosis-figure">${image(media.src, media.alt)}</div><div class="diagnosis-notes">
-        <div><span>封面吸引</span><strong>19.1%</strong><p>封面点击率<br />高于同类中位数 10.1%</p></div>
-        <div><span>开头留存</span><strong>76.6%</strong><p>5 秒完播率<br />开头吸引力较好</p></div>
-        <div class="diagnosis-opportunity"><span>下一步优化</span><strong>5.8%</strong><p>互动率有提升空间<br />加强评论话题与回应</p></div>
+        <div><span>封面与选题</span><h4>找到点击理由</h4><p>结合封面、标题与同类表现，识别用户愿意点开的内容。</p></div>
+        <div><span>开头与节奏</span><h4>理解用户停留</h4><p>观察前几秒留存和观看时长，调整作品出现的顺序。</p></div>
+        <div class="diagnosis-opportunity"><span>互动与回应</span><h4>接住评论里的需求</h4><p>根据互动表现优化话题，引导交流，并回应拍摄与约拍问题。</p></div>
       </div></div>`,
     );
   }
@@ -80,8 +80,8 @@ export function renderGalleryMedia(
       `
       <header class="board-heading"><span class="board-eyebrow">MORE THAN ONE HIT</span><h3>不同作品，留下不同的反馈。</h3></header>
       <div class="experiment-grid">
-        <article><span class="experiment-label">另一篇代表笔记</span><strong>51.92<span> 万曝光</span></strong><p>12.70 万观看 · 封面点击率 24.5%</p>${image(asset("second-note.png"), "另一篇笔记的 519217 曝光、126972 观看和 24.5% 点击率")}</article>
-        <article><span class="experiment-label">互动表现样本</span><strong>392<span> 次点赞</span></strong><p>2887 次播放 · 14 次收藏 · 10 次分享</p>${image(asset("engagement.png"), "一篇内容的播放和点赞收藏数据")}</article>
+        <article><span class="experiment-label">另一篇代表笔记</span><strong>51.92<span> 万曝光</span></strong><p>12.70 万观看 · 封面点击率 24.5%</p><dl class="experiment-results"><div><dt>平均观看</dt><dd>19.9<span> 秒</span></dd></div><div><dt>新增粉丝</dt><dd>17<span> 人</span></dd></div></dl><span class="experiment-insight">从触达到观看，观察内容吸引力。</span></article>
+        <article><span class="experiment-label">互动表现样本</span><strong>392<span> 次点赞</span></strong><p>2887 次播放</p><dl class="experiment-results"><div><dt>收藏</dt><dd>14<span> 次</span></dd></div><div><dt>分享</dt><dd>10<span> 次</span></dd></div></dl><span class="experiment-insight">把点赞、收藏与分享分开看。</span></article>
       </div><p class="board-footnote">逐篇复盘选题、封面与节奏，持续积累内容经验。</p>`,
     );
   }

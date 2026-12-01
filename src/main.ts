@@ -1,5 +1,6 @@
 import "./styles/main.css";
 import "./styles/portfolio-media.css";
+import "./styles/portfolio-refinements.css";
 import { observeGalleryMotion, renderGalleryMedia } from "./gallery-media";
 import { getItems, type PortfolioItem, type Section } from "./data/content";
 import {
@@ -97,7 +98,7 @@ function renderGallery(item: PortfolioItem): string {
   const dots = item.gallery
     .map(
       (image, index) =>
-        `<button class="gallery-dot${index === 0 ? " is-active" : ""}" type="button" data-gallery-dot="${index}" aria-label="查看第 ${index + 1} 张：${escapeHtml(image.caption)}"></button>`,
+        `<button class="gallery-dot${index === 0 ? " is-active" : ""}" type="button" data-gallery-dot="${index}" aria-current="${index === 0}" aria-label="查看第 ${index + 1} 张：${escapeHtml(image.caption)}"></button>`,
     )
     .join("");
   return `
@@ -118,7 +119,7 @@ function renderCaseMedia(media: string | CaseMedia): string {
     return `
       <figure class="case-image">
         ${renderGalleryMedia({ src: media.src, alt: media.alt, caption: media.title, secondarySrc: media.secondarySrc })}
-        <figcaption><strong>${escapeHtml(media.title)}</strong><span>${escapeHtml(media.description)}</span><small>项目原始成果</small></figcaption>
+        <figcaption><strong>${escapeHtml(media.title)}</strong><span>${escapeHtml(media.description)}</span></figcaption>
       </figure>`;
   }
   return `
@@ -126,7 +127,7 @@ function renderCaseMedia(media: string | CaseMedia): string {
       <video muted loop playsinline preload="metadata" poster="${escapeHtml(media.poster)}" tabindex="0" role="button" data-video-toggle aria-label="${escapeHtml(media.title)}；点击暂停或继续播放">
         <source src="${escapeHtml(media.src)}" type="video/mp4" />
       </video>
-      <figcaption><strong>${escapeHtml(media.title)}</strong><span>${escapeHtml(media.description)}</span><small>竞赛 Demo · 演示数据</small></figcaption>
+      <figcaption><strong>${escapeHtml(media.title)}</strong><span>${escapeHtml(media.description)}</span></figcaption>
     </figure>`;
 }
 
@@ -141,15 +142,20 @@ function renderCase(
     "pocket-park",
     "photography",
     "weibo",
+    "usage-platform",
   ].includes(item.id);
-  const metrics = item.metrics
-    .map((metric) => `<li>${escapeHtml(metric)}</li>`)
+  const metrics = item.results
+    .map(
+      ({ value, label }) =>
+        `<li><strong>${escapeHtml(value)}</strong><span>${escapeHtml(label)}</span></li>`,
+    )
     .join("");
+  const [title, subtitle] = item.title.split("｜");
   const highlights = item.story
     .slice(0, usesExpandedStory ? 4 : 3)
     .map(
       (entry) => `
-        <li class="${entry.title === "我的核心动作" ? "is-core-action" : ""}">
+        <li class="${/核心动作|真正做的事情/.test(entry.title) ? "is-core-action" : ""}">
           <strong>${escapeHtml(entry.title)}</strong>
           <span>${renderStoryBody(entry)}</span>
         </li>`,
@@ -160,11 +166,10 @@ function renderCase(
     <article class="experience-page case-${escapeHtml(item.id)}" style="--item-accent:${item.accent}">
       <div class="experience-copy">
         <div class="case-kicker"><span>CASE ${twoDigits(index + 1)}</span><p class="eyebrow">${escapeHtml(item.eyebrow)}</p></div>
-        <h2>${escapeHtml(item.title)}</h2>
+        <h2>${escapeHtml(title!)}${subtitle ? `<span class="case-subtitle">${escapeHtml(subtitle)}</span>` : ""}</h2>
         <p class="slide-summary">${escapeHtml(item.summary)}</p>
         <div class="meta"><span>${escapeHtml(item.role)}</span><span>${escapeHtml(item.period)}</span></div>
-        <p class="evidence-label">关键结果 / EVIDENCE</p>
-        <ul class="metric-list">${metrics}</ul>
+        <ul class="metric-list result-metrics" aria-label="关键结果">${metrics}</ul>
         <ol class="slide-highlights${usesExpandedStory ? " is-expanded" : ""}">${highlights}</ol>
         <div class="case-actions">
           <button class="case-link" type="button" data-open-case="${escapeHtml(item.id)}">查看完整案例 <span aria-hidden="true">↗</span></button>
@@ -235,6 +240,7 @@ function updateGallery(item: PortfolioItem, nextIndex: number): void {
     .querySelectorAll<HTMLElement>(".gallery-dot")
     .forEach((dot, dotIndex) => {
       dot.classList.toggle("is-active", dotIndex === index);
+      dot.setAttribute("aria-current", String(dotIndex === index));
     });
   const count = gallery.querySelector<HTMLElement>("[data-gallery-count]");
   if (count)
@@ -271,6 +277,7 @@ function scheduleGalleryAutoplay(): void {
   const item = getActiveGalleryItem();
   if (
     !item?.gallery?.length ||
+    dialog?.open ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
   )
     return;
@@ -342,6 +349,11 @@ function renderView(): void {
   });
   viewButtons.forEach((button) => {
     button.classList.toggle("is-active", button.dataset.view === state.view);
+    if (button.closest("[data-view-navigation]")) {
+      if (button.dataset.view === state.view)
+        button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
+    }
   });
   if (state.view === "projects" || state.view === "operations") {
     renderSection(state.view);
@@ -437,16 +449,18 @@ function openCase(item: PortfolioItem): void {
     <div class="case-study case-study-${escapeHtml(item.id)}" style="--item-accent:${item.accent}">
     <header class="dialog-header">
       <p class="eyebrow">${escapeHtml(item.eyebrow)}</p>
-      <h2>${escapeHtml(item.title)}</h2>
+      <h2 id="case-dialog-title">${escapeHtml(item.title)}</h2>
       <p>${escapeHtml(item.summary)}</p>
       <div class="case-facts"><span><small>我的角色</small>${escapeHtml(item.role)}</span><span><small>项目周期</small>${escapeHtml(item.period)}</span><span><small>当前状态</small>${escapeHtml(detail.status)}</span></div>
       <div class="case-evidence">${item.metrics.map((metric) => `<strong>${escapeHtml(metric)}</strong>`).join("")}</div>
       ${item.externalUrl ? `<a class="dialog-external-link" href="${escapeHtml(item.externalUrl)}" target="_blank" rel="noopener noreferrer">打开线上 Demo <span aria-hidden="true">↗</span></a>` : ""}
     </header>
     <div class="case-study-layout">
-      <aside class="case-study-nav"><p>CASE FILE</p><nav>${navigation}</nav><div><small>证据状态</small><span>${escapeHtml(detail.evidence)}</span></div></aside>
+      <aside class="case-study-nav"><p>案例目录</p><nav>${navigation}</nav><div><small>案例要点</small><span>${escapeHtml(detail.evidence)}</span></div></aside>
       <section class="dialog-story"><div class="responsibility"><span>MY ROLE</span><p>${escapeHtml(detail.responsibility)}</p></div>${stories}</section>
     </div></div>`;
+  clearGalleryTimer();
+  dialog.setAttribute("aria-labelledby", "case-dialog-title");
   dialog.showModal();
   observeGalleryMotion();
   requestAnimationFrame(setupCaseVideos);
@@ -462,6 +476,7 @@ next?.addEventListener("click", () => moveCase(1));
 dialogClose?.addEventListener("click", () => dialog?.close());
 dialog?.addEventListener("close", () => {
   videoObserver?.disconnect();
+  scheduleGalleryAutoplay();
   dialog
     .querySelectorAll<HTMLVideoElement>("video")
     .forEach((video) => video.pause());

@@ -1,5 +1,6 @@
 import "./styles/main.css";
 import "./styles/portfolio-media.css";
+import "./styles/portfolio-refinements.css";
 import { getItem } from "./data/content";
 import { observeGalleryMotion, renderGalleryMedia } from "./gallery-media";
 
@@ -31,7 +32,7 @@ if (!root || !item) {
       <h1>${item.title}</h1>
       <p class="case-lead">${item.summary}</p>
       <div class="meta"><span>${item.role}</span><span>${item.period}</span></div>
-      <ul class="metric-list">${item.metrics.map((metric) => `<li>${metric}</li>`).join("")}</ul>
+      <ul class="metric-list result-metrics" aria-label="关键结果">${item.results.map(({ value, label }) => `<li><strong>${value}</strong><span>${label}</span></li>`).join("")}</ul>
     </header>
     <section class="case-visual" aria-label="${item.title}案例素材">
       ${visualMarkup}

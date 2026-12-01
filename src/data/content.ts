@@ -26,6 +26,7 @@ export interface PortfolioItem {
   role: string;
   period: string;
   metrics: string[];
+  results: Array<{ value: string; label: string }>;
   href: string;
   accent: string;
   visualLabel: string;
@@ -53,6 +54,11 @@ export const portfolioItems: PortfolioItem[] = [
     role: "项目负责人兼 AI 产品经理",
     period: "2026.07—2026.10",
     metrics: ["全国铜奖", "2.3 次 → 1.2 次", "65% → 90%+"],
+    results: [
+      { value: "全国铜奖", label: "竞赛成果" },
+      { value: "2.3 → 1.2 次", label: "平均上门次数" },
+      { value: "65% → 90%+", label: "配件一次携带率" },
+    ],
     href: "./cases/hisense.html",
     accent: "#2f6252",
     visualLabel: "AI 服务闭环 · 五模块演示",
@@ -157,6 +163,11 @@ export const portfolioItems: PortfolioItem[] = [
     role: "产品 Owner／项目负责人",
     period: "2024.12—2025.09",
     metrics: ["MVP 原型", "AR 展示验证", "10+ 款实体产品"],
+    results: [
+      { value: "MVP", label: "产品原型" },
+      { value: "AR", label: "展示验证" },
+      { value: "10+ 款", label: "实体产品" },
+    ],
     href: "./cases/aigc.html",
     accent: "#6f815f",
     visualLabel: "AI 设计 · AR 体验 · 实物交付",
@@ -243,6 +254,11 @@ export const portfolioItems: PortfolioItem[] = [
     role: "产品经理",
     period: "2026.09—2026.11",
     metrics: ["使用率 70% → 95%", "邀约率 54% → 69%", "三级指标体系"],
+    results: [
+      { value: "70% → 95%", label: "产品使用率" },
+      { value: "54% → 69%", label: "预约邀约率" },
+      { value: "三级", label: "指标体系" },
+    ],
     href: "./cases/usage-platform.html",
     externalUrl: "./demo/usage-platform-full/index.html",
     accent: "#1f5948",
@@ -278,18 +294,37 @@ export const portfolioItems: PortfolioItem[] = [
       {
         title: "我接住的问题",
         body: "原流程能看见低使用率，却无法继续回答谁负责、为什么低、采取了什么动作、谁来审核，以及下个周期是否真的改善。",
+        overview:
+          "低使用率被看见后，责任人、原因、整改动作与审核结果仍然断开，难以追踪下一周期是否改善。",
+        emphasis: [
+          { text: "责任人、原因、整改动作与审核结果", tone: "forest" },
+        ],
       },
       {
         title: "我搭的产品骨架",
         body: "我把 17 项指标、战区—督导—门店三级对象、五类角色和九个业务模块连成同一套事实与任务体系，让看板、推送、整改和审核不再各自为政。",
+        overview:
+          "连接 17 项指标、三级对象、五类角色与九个模块，让看板发现的异常能够进入推送、整改和审核。",
+        emphasis: [
+          { text: "17 项指标、三级对象、五类角色与九个模块", tone: "forest" },
+        ],
       },
       {
         title: "我真正做的事情",
         body: "我梳理指标定义、周期、缺数与排名规则，设计角色权限和异常状态机；再推动数据导入、下钻诊断、责任触达、方案提交、审核退回、环比追踪与使用漏斗逐步上线。",
+        overview:
+          "梳理指标与排名规则，设计角色权限、异常状态机；推进下钻诊断、责任触达、方案提交、审核退回与环比追踪。",
+        emphasis: [
+          { text: "梳理指标与排名规则", tone: "orange" },
+          { text: "角色权限、异常状态机", tone: "forest" },
+        ],
       },
       {
         title: "结果与作品价值",
         body: "项目材料记录使用率由 70% 提升至 95%，预约邀约率由 54% 提升至 69%。公开版进一步沉淀成可切角色、可下钻、可查看整改与使用监控的完整交互 Demo。",
+        overview:
+          "使用率 70% → 95%，邀约率 54% → 69%；将完整流程沉淀为可切换角色、下钻和追踪整改的交互 Demo。",
+        emphasis: [{ text: "可切换角色、下钻和追踪整改", tone: "mustard" }],
       },
       {
         title: "公开边界",
@@ -311,6 +346,11 @@ export const portfolioItems: PortfolioItem[] = [
     role: "项目组长",
     period: "2023.11—2024.05",
     metrics: ["1500+ 份问卷", "3D 建模方案", "3 个社区试点"],
+    results: [
+      { value: "1500+ 份", label: "问卷分析" },
+      { value: "3D", label: "建模方案" },
+      { value: "3 个", label: "社区试点" },
+    ],
     href: "./cases/pocket-park.html",
     accent: "#7a8f65",
     visualLabel: "调研证据 · APP 原型 · 社区共治",
@@ -395,6 +435,11 @@ export const portfolioItems: PortfolioItem[] = [
     role: "策略运营｜用户增长 × 内容生态",
     period: "2025.07—2025.12",
     metrics: ["话题阅读 2000万+", "热搜第 3 位", "28 位头部博主"],
+    results: [
+      { value: "2000 万+", label: "话题阅读" },
+      { value: "第 3 位", label: "热搜排名" },
+      { value: "28 位", label: "头部博主联动" },
+    ],
     href: "./cases/weibo.html",
     accent: "#d81e06",
     visualLabel: "职业规划路演材料 · 活动、内容与创作者三条证据线",
@@ -489,6 +534,11 @@ export const portfolioItems: PortfolioItem[] = [
     role: "独立创作者／摄影与账号运营",
     period: "个人持续运营",
     metrics: ["单篇曝光 68.05 万", "单篇观看 20.55 万", "百余篇原创笔记"],
+    results: [
+      { value: "68.05 万", label: "单篇曝光" },
+      { value: "20.55 万", label: "单篇观看" },
+      { value: "百余篇", label: "原创笔记" },
+    ],
     href: "./cases/photography.html",
     accent: "#d58a48",
     visualLabel: "摄影作品、笔记数据与内容诊断",
