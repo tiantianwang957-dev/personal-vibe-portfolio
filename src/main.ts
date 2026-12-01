@@ -83,7 +83,7 @@ function renderGallery(item: PortfolioItem): string {
     .map((image, index) => {
       const usesPortraitBackdrop =
         item.id === "weibo" &&
-        /(?:campaign-poster|topic-page|topic-data|media-hotsearch)/.test(
+        /(?:campaign-poster|quiz-card|topic-page|topic-data|media-hotsearch)/.test(
           image.src,
         );
       return `
@@ -99,9 +99,9 @@ function renderGallery(item: PortfolioItem): string {
     )
     .join("");
   return `
-    <div class="case-gallery" data-gallery="${escapeHtml(item.id)}" tabindex="0" aria-roledescription="轮播图" aria-label="${escapeHtml(item.title)}项目图片；聚焦图片后使用鼠标滚轮或键盘左右方向键切换">
+    <div class="case-gallery" data-gallery="${escapeHtml(item.id)}" tabindex="0" aria-roledescription="轮播图" aria-label="${escapeHtml(item.title)}项目图片；使用鼠标滚轮、左右拖动或键盘方向键切换">
       <div class="gallery-viewport"><div class="gallery-track">${slides}</div></div>
-      <div class="gallery-footer"><div class="gallery-dots">${dots}</div><span class="gallery-caption" data-gallery-caption>${escapeHtml(item.gallery[0]!.caption)}</span><span data-gallery-count>01 / ${twoDigits(item.gallery.length)}</span></div>
+      <div class="gallery-footer"><div class="gallery-dots">${dots}</div><span class="gallery-caption" data-gallery-caption>${escapeHtml(item.gallery[0]!.caption)}</span><span class="gallery-hint">滚轮 / 拖动 / ← →</span><span data-gallery-count>01 / ${twoDigits(item.gallery.length)}</span></div>
     </div>`;
 }
 
@@ -179,6 +179,15 @@ function clearGalleryTimer(): void {
 function getActiveGalleryItem(): PortfolioItem | undefined {
   if (state.view !== "projects" && state.view !== "operations") return;
   return getItems(state.view)[state.indexes[state.view]];
+}
+
+function findPortfolioItemById(
+  id: string | undefined,
+): PortfolioItem | undefined {
+  if (!id) return;
+  return [...getItems("projects"), ...getItems("operations")].find(
+    (entry) => entry.id === id,
+  );
 }
 
 function updateGallery(item: PortfolioItem, nextIndex: number): void {
@@ -436,9 +445,7 @@ document.addEventListener("click", (event) => {
       suppressGalleryClick = false;
       return;
     }
-    const item = getItems("projects").find(
-      (entry) => entry.id === gallery.dataset.gallery,
-    );
+    const item = findPortfolioItemById(gallery.dataset.gallery);
     if (item?.gallery?.length) {
       const dot = target.closest<HTMLButtonElement>("[data-gallery-dot]");
       if (dot) updateGallery(item, Number(dot.dataset.galleryDot));
@@ -459,13 +466,7 @@ window.addEventListener(
     if (dialog?.open || window.matchMedia("(max-width: 850px)").matches) return;
     const item = getActiveGalleryItem();
     if (!item?.gallery?.length) return;
-    const stackedLayout = window.matchMedia(
-      "(max-width: 1050px), (max-aspect-ratio: 4 / 3)",
-    ).matches;
-    if (
-      stackedLayout &&
-      !(event.target as HTMLElement).closest(`[data-gallery="${item.id}"]`)
-    )
+    if (!(event.target as HTMLElement).closest(`[data-gallery="${item.id}"]`))
       return;
     handleGalleryWheel(event, item);
   },
@@ -475,11 +476,7 @@ document.addEventListener("pointerdown", (event) => {
   const gallery = (event.target as HTMLElement).closest<HTMLElement>(
     "[data-gallery]",
   );
-  if (
-    event.pointerType === "mouse" ||
-    !gallery ||
-    (event.target as HTMLElement).closest("[data-gallery-dot]")
-  )
+  if (!gallery || (event.target as HTMLElement).closest("[data-gallery-dot]"))
     return;
   galleryDrag = {
     gallery,
@@ -503,9 +500,7 @@ document.addEventListener("pointerup", (event) => {
     return;
   }
   suppressGalleryClick = true;
-  const item = getItems("projects").find(
-    (entry) => entry.id === gallery.dataset.gallery,
-  );
+  const item = findPortfolioItemById(gallery.dataset.gallery);
   if (!item) return;
   updateGallery(
     item,
@@ -543,6 +538,12 @@ document.addEventListener("keydown", (event) => {
   }
   if (event.key === "ArrowLeft") moveCase(-1);
   if (event.key === "ArrowRight") moveCase(1);
+});
+
+document.addEventListener("pointerover", (event) => {
+  (event.target as HTMLElement)
+    .closest<HTMLElement>("[data-gallery]")
+    ?.focus({ preventScroll: true });
 });
 
 renderSection("projects");

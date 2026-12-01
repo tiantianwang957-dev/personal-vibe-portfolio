@@ -376,39 +376,39 @@ export const portfolioItems: PortfolioItem[] = [
     visualLabel: "职业规划路演材料 · 活动、内容与创作者三条证据线",
     gallery: [
       {
-        src: "./media/weibo/campaign.png",
-        alt: "E法之光活动策划与传播结果",
-        caption: "活动增长｜E法之光全流程策划",
-      },
-      {
         src: "./media/weibo/campaign-poster.jpg",
         alt: "全国青少年学法用法网上知识竞赛活动主视觉",
         caption: "活动执行｜法律知识竞赛主视觉",
       },
       {
-        src: "./media/weibo/topic-page.jpg",
-        alt: "律师说法微博话题聚合页和参与入口",
-        caption: "参与链路｜话题页与内容入口",
+        src: "./media/weibo/quiz-card.jpg",
+        alt: "线上普法答题挑战赛答题弹窗",
+        caption: "活动产品｜答题挑战赛参与界面",
       },
       {
-        src: "./media/weibo/topic-data.jpg",
+        src: "./media/weibo/law-topic-view.webp",
+        alt: "律师说法微博话题页和优质博主入口",
+        caption: "内容阵地｜律师说法话题页",
+      },
+      {
+        src: "./media/weibo/drama-topic-view.webp",
+        alt: "看剧说法微博话题页和内容入口",
+        caption: "内容创新｜看剧说法话题页",
+      },
+      {
+        src: "./media/weibo/topic-data-view.webp",
         alt: "律师说法话题阅读、讨论、互动和原创数据",
         caption: "数据复盘｜阅读、互动与内容供给",
       },
       {
-        src: "./media/weibo/media-hotsearch.jpg",
+        src: "./media/weibo/media-hotsearch-view.webp",
         alt: "律师与媒体联动内容进入微博热搜",
         caption: "媒体协同｜联合内容进入热搜",
       },
       {
-        src: "./media/weibo/content-operations.png",
-        alt: "微博法律账号内容运营与数据结果",
-        caption: "内容运营｜从日常维护到内容策略",
-      },
-      {
-        src: "./media/weibo/creator-ecosystem.png",
-        alt: "法律内容创作者拓展与资源池",
-        caption: "创作者生态｜分层拓展与长期运营",
+        src: "./media/weibo/media-partners.jpg",
+        alt: "微博法律合作媒体列表",
+        caption: "合作生态｜媒体资源协同",
       },
     ],
     story: [

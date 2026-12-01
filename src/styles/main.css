@@ -865,7 +865,7 @@ a {
 
 .gallery-footer {
   display: grid;
-  grid-template-columns: minmax(72px, auto) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(72px, auto) minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 12px;
   min-height: 34px;
@@ -877,6 +877,13 @@ a {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
+}
+
+.gallery-hint {
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+  font: 600 0.68rem/1 var(--font-sans);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
 .gallery-caption {

@@ -54,7 +54,9 @@ describe("presentation website structure", () => {
     expect(script).toContain("handleGalleryWheel");
     expect(script).toContain('window.addEventListener(\n  "wheel"');
     expect(script).toContain("galleryWheelLocked");
-    expect(script).not.toContain('gallery.matches(":hover")');
+    expect(script).toContain('closest(`[data-gallery="${item.id}"]`)');
+    expect(script).toContain("findPortfolioItemById");
+    expect(script).toContain('document.addEventListener("pointerover"');
     expect(script).toContain('event.key === "ArrowRight"');
     expect(script).toContain('draggable="false"');
     expect(script).toContain("capture: true");

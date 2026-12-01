@@ -596,11 +596,10 @@ export const caseDetails: Record<string, CaseDetail> = {
         {
           media: {
             type: "image",
-            src: "./media/weibo/campaign.png",
-            alt: "E法之光活动策划及传播结果",
-            title: "E法之光活动策划",
-            description:
-              "从主题构思、预算申请到执行推广和效果评估的完整项目证据。",
+            src: "./media/weibo/quiz-card.jpg",
+            alt: "线上普法答题挑战赛答题弹窗",
+            title: "活动参与界面",
+            description: "展示用户从内容触达到进入答题的实际活动产品界面。",
           },
         },
       ),
@@ -640,7 +639,7 @@ export const caseDetails: Record<string, CaseDetail> = {
           ],
           media: {
             type: "image",
-            src: "./media/weibo/topic-page.jpg",
+            src: "./media/weibo/law-topic-page.jpg",
             alt: "律师说法微博话题聚合页和内容入口",
             title: "话题页与内容入口",
             description:
@@ -662,10 +661,10 @@ export const caseDetails: Record<string, CaseDetail> = {
           ],
           media: {
             type: "image",
-            src: "./media/weibo/creator-ecosystem.png",
-            alt: "法律创作者资源拓展和资源池",
-            title: "法律创作者生态",
-            description: "从精准拓新、资源拓展到生态赋能的完整过程。",
+            src: "./media/weibo/media-partners.jpg",
+            alt: "微博法律合作媒体列表",
+            title: "媒体合作资源",
+            description: "展示内容协同中实际对接与联动的媒体资源。",
           },
         },
       ),
