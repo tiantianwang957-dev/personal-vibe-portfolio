@@ -224,33 +224,14 @@ export const portfolioItems: PortfolioItem[] = [
     period: "2026.09—2026.11",
     metrics: ["使用率 70% → 95%", "邀约率 54% → 69%", "三级指标体系"],
     href: "./cases/usage-platform.html",
+    externalUrl: "./demo/usage-platform.html",
     accent: "#1f5948",
     visualLabel: "脱敏重构演示 · 全部为虚构数据",
     gallery: [
       {
-        src: "./media/usage-platform/01-overview.svg",
-        alt: "使用率运营总览脱敏重构界面",
-        caption: "使用率运营总览",
-      },
-      {
-        src: "./media/usage-platform/02-drilldown.svg",
-        alt: "战区督导门店三级指标下钻脱敏重构界面",
-        caption: "三级指标下钻",
-      },
-      {
-        src: "./media/usage-platform/03-workflow.svg",
-        alt: "异常整改任务闭环脱敏重构界面",
-        caption: "异常整改闭环",
-      },
-      {
-        src: "./media/usage-platform/04-monitoring.svg",
-        alt: "任务触达提交与审核使用监控脱敏重构界面",
-        caption: "平台使用监控",
-      },
-      {
-        src: "./media/usage-platform/05-migration.svg",
-        alt: "从人工表格到统一运营平台的迁移方案图",
-        caption: "平台迁移路径",
+        src: "./media/usage-platform/demo-overview.png",
+        alt: "脱敏交互 Demo 的运营总览页面",
+        caption: "运营总览",
       },
     ],
     story: [

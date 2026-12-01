@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>汽车系统使用率数据平台｜脱敏交互 Demo</title>
+    <style>
+      :root {
+        color: #102a4b;
+        background: #f3f6fb;
+        font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+      }
+      button,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .shell {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 250px 1fr;
+      }
+      aside {
+        background: #0d3157;
+        color: white;
+        padding: 34px 22px;
+        display: flex;
+        flex-direction: column;
+      }
+      .brand {
+        margin: 0 12px 8px;
+        font-size: 25px;
+        font-weight: 800;
+      }
+      .subtitle {
+        margin: 0 12px 30px;
+        color: #a9c5df;
+        font-size: 14px;
+      }
+      nav {
+        display: grid;
+        gap: 10px;
+      }
+      nav button {
+        border: 0;
+        border-radius: 12px;
+        padding: 15px 16px;
+        text-align: left;
+        color: #d8e8f6;
+        background: transparent;
+      }
+      nav button.active {
+        color: white;
+        background: #205990;
+        box-shadow: inset 4px 0 #34d3c1;
+      }
+      .role-box {
+        margin-top: auto;
+        padding: 16px;
+        border: 1px solid #31577b;
+        border-radius: 14px;
+        background: #11375d;
+      }
+      .role-box label {
+        display: block;
+        margin-bottom: 8px;
+        color: #abc7de;
+        font-size: 12px;
+      }
+      .role-box select {
+        width: 100%;
+        border: 0;
+        border-radius: 8px;
+        padding: 10px;
+        color: #102a4b;
+        background: white;
+      }
+      main {
+        min-width: 0;
+        padding: 36px 42px 52px;
+      }
+      header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(26px, 3vw, 40px);
+      }
+      header p {
+        margin: 10px 0 0;
+        color: #6f7f92;
+      }
+      .demo-tag {
+        flex: none;
+        padding: 9px 13px;
+        border-radius: 999px;
+        color: #0a6c61;
+        background: #dcf6f1;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .toolbar {
+        margin: 28px 0 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+      .toolbar button {
+        border: 1px solid #cad5e2;
+        border-radius: 8px;
+        padding: 9px 14px;
+        color: #52647a;
+        background: white;
+      }
+      .toolbar button.active {
+        color: white;
+        border-color: #205990;
+        background: #205990;
+      }
+      .toolbar span {
+        margin-left: auto;
+        color: #77869a;
+        font-size: 13px;
+      }
+      .view {
+        display: none;
+      }
+      .view.active {
+        display: block;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .card,
+      .panel {
+        border: 1px solid #dbe3ec;
+        border-radius: 16px;
+        background: white;
+        box-shadow: 0 8px 22px rgba(27, 54, 83, 0.04);
+      }
+      .card {
+        padding: 20px;
+      }
+      .card small {
+        color: #738398;
+      }
+      .card strong {
+        display: block;
+        margin-top: 12px;
+        font-size: 31px;
+      }
+      .up {
+        color: #0b8a76;
+        font-size: 13px;
+      }
+      .warning {
+        color: #db6436;
+      }
+      .grid {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        gap: 16px;
+      }
+      .panel {
+        padding: 22px;
+        overflow: hidden;
+      }
+      .panel h2 {
+        margin: 0 0 18px;
+        font-size: 19px;
+      }
+      .chart {
+        height: 225px;
+        display: flex;
+        align-items: end;
+        gap: 16px;
+        padding: 22px 14px 4px;
+        border-bottom: 1px solid #d8e1eb;
+      }
+      .bar {
+        flex: 1;
+        min-width: 18px;
+        height: var(--h);
+        border-radius: 8px 8px 0 0;
+        background: linear-gradient(#34bca9, #205990);
+        position: relative;
+      }
+      .bar::after {
+        content: attr(data-label);
+        position: absolute;
+        left: 50%;
+        bottom: -25px;
+        transform: translateX(-50%);
+        color: #77869a;
+        font-size: 11px;
+      }
+      .rank-list,
+      .task-list {
+        display: grid;
+        gap: 10px;
+      }
+      .rank,
+      .task {
+        display: grid;
+        grid-template-columns: 38px 1fr auto;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        border-radius: 10px;
+        background: #f5f8fb;
+      }
+      .rank button {
+        border: 0;
+        color: #205990;
+        background: transparent;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #e5eaf0;
+        text-align: left;
+      }
+      th {
+        color: #687a90;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      tbody tr {
+        cursor: pointer;
+      }
+      tbody tr:hover,
+      tbody tr.selected {
+        background: #eef8f5;
+      }
+      .pill {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 999px;
+        color: #0b7668;
+        background: #dff6f1;
+        font-size: 12px;
+      }
+      .pill.alert {
+        color: #b44c28;
+        background: #ffeadf;
+      }
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+      }
+      .step {
+        padding: 18px 10px;
+        border-radius: 12px;
+        text-align: center;
+        color: #6d7d90;
+        background: #edf2f7;
+      }
+      .step.done {
+        color: white;
+        background: #138b79;
+      }
+      .step.current {
+        color: white;
+        background: #e06c3e;
+      }
+      .action {
+        border: 0;
+        border-radius: 9px;
+        padding: 10px 15px;
+        color: white;
+        background: #174f82;
+      }
+      .toast {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        padding: 13px 17px;
+        border-radius: 10px;
+        color: white;
+        background: #153f68;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: 0.2s;
+        pointer-events: none;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 900px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+        aside {
+          padding: 18px;
+        }
+        nav {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        nav button {
+          text-align: center;
+          padding: 11px 7px;
+          font-size: 13px;
+        }
+        .role-box {
+          margin-top: 16px;
+        }
+        main {
+          padding: 24px 18px 40px;
+        }
+        .cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .flow {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside>
+        <p class="brand">汽车系统使用率</p>
+        <p class="subtitle">系统使用 × 经营转化 × 行动闭环</p>
+        <nav aria-label="平台导航">
+          <button class="active" data-view="overview">◉ 运营总览</button>
+          <button data-view="detail">▦ 详细信息</button>
+          <button data-view="action">✓ 数据与行动</button>
+          <button data-view="people">◇ 人员配置</button>
+        </nav>
+        <div class="role-box">
+          <label for="role">演示视角</label
+          ><select id="role">
+            <option>平台管理员</option>
+            <option>区域负责人</option>
+            <option>产品负责人</option>
+            <option>业务负责人</option>
+          </select>
+        </div>
+      </aside>
+      <main>
+        <header>
+          <div>
+            <h1 id="title">运营总览</h1>
+            <p id="description">先看趋势与异常，再定位到具体责任对象。</p>
+          </div>
+          <span class="demo-tag">公开脱敏交互 Demo</span>
+        </header>
+        <div class="toolbar">
+          <button class="active" data-period="week">周度</button
+          ><button data-period="month">月度</button
+          ><button data-period="recent">近 7 日</button
+          ><span id="scope">当前视角：平台管理员 · 全国</span>
+        </div>
+        <section class="view active" id="overview">
+          <div class="cards">
+            <div class="card">
+              <small>综合使用率</small><strong>92.6%</strong
+              ><span class="up">环比 +4.8%</span>
+            </div>
+            <div class="card">
+              <small>达标区域</small><strong>19 / 25</strong
+              ><span class="up">较上期 +3</span>
+            </div>
+            <div class="card">
+              <small>待整改任务</small><strong class="warning">12</strong
+              ><span>7 项即将到期</span>
+            </div>
+            <div class="card">
+              <small>本期闭环率</small><strong>86%</strong
+              ><span class="up">环比 +9.2%</span>
+            </div>
+          </div>
+          <div class="grid">
+            <div class="panel">
+              <h2>近 8 周使用趋势</h2>
+              <div class="chart">
+                <div class="bar" style="--h: 44%" data-label="W35"></div>
+                <div class="bar" style="--h: 51%" data-label="W36"></div>
+                <div class="bar" style="--h: 58%" data-label="W37"></div>
+                <div class="bar" style="--h: 63%" data-label="W38"></div>
+                <div class="bar" style="--h: 71%" data-label="W39"></div>
+                <div class="bar" style="--h: 78%" data-label="W40"></div>
+                <div class="bar" style="--h: 87%" data-label="W41"></div>
+                <div class="bar" style="--h: 93%" data-label="W42"></div>
+              </div>
+            </div>
+            <div class="panel">
+              <h2>区域排名</h2>
+              <div class="rank-list">
+                <div class="rank">
+                  <b>01</b><span>东岸区域</span><strong>96.2%</strong>
+                </div>
+                <div class="rank">
+                  <b>02</b><span>北辰区域</span><strong>94.8%</strong>
+                </div>
+                <div class="rank">
+                  <b>08</b><span>云川区域</span><strong>88.1%</strong>
+                </div>
+                <div class="rank">
+                  <b>25</b><span>南屿区域</span
+                  ><strong class="warning">72.4%</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="view" id="detail">
+          <div class="panel">
+            <h2>三级指标下钻</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>对象</th>
+                  <th>客户邀约</th>
+                  <th>线索跟进</th>
+                  <th>重点功能</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>东岸区域</td>
+                  <td>96%</td>
+                  <td>93%</td>
+                  <td>91%</td>
+                  <td><span class="pill">达标</span></td>
+                </tr>
+                <tr>
+                  <td>北辰区域</td>
+                  <td>91%</td>
+                  <td>89%</td>
+                  <td>86%</td>
+                  <td><span class="pill">达标</span></td>
+                </tr>
+                <tr>
+                  <td>云川区域</td>
+                  <td>84%</td>
+                  <td>82%</td>
+                  <td>77%</td>
+                  <td><span class="pill alert">需关注</span></td>
+                </tr>
+                <tr>
+                  <td>南屿区域</td>
+                  <td>72%</td>
+                  <td>68%</td>
+                  <td>58%</td>
+                  <td><span class="pill alert">待整改</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p id="drilldown">点击任一区域，可查看该区域的督导与门店明细。</p>
+          </div>
+        </section>
+        <section class="view" id="action">
+          <div class="panel">
+            <h2>异常整改闭环</h2>
+            <div class="flow">
+              <div class="step done">发现异常</div>
+              <div class="step done">责任定位</div>
+              <div class="step done">任务触达</div>
+              <div class="step current">提交整改</div>
+              <div class="step">审核复核</div>
+              <div class="step">结果复盘</div>
+            </div>
+          </div>
+          <div class="grid">
+            <div class="panel">
+              <h2>待处理任务</h2>
+              <div class="task-list">
+                <div class="task">
+                  <b>01</b><span>重点功能使用率低于目标值</span
+                  ><span class="pill alert">明日到期</span>
+                </div>
+                <div class="task">
+                  <b>02</b><span>客户邀约连续两周下降</span
+                  ><span class="pill">处理中</span>
+                </div>
+                <div class="task">
+                  <b>03</b><span>线索跟进数据缺失</span
+                  ><span class="pill">待核查</span>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <h2>建议动作</h2>
+              <p>
+                优先补齐 5
+                家高影响门店的培训与跟进记录，提交后由区域负责人审核。
+              </p>
+              <button class="action" id="createTask">生成整改任务</button>
+            </div>
+          </div>
+        </section>
+        <section class="view" id="people">
+          <div class="panel">
+            <h2>角色与责任范围</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>演示角色</th>
+                  <th>可见范围</th>
+                  <th>主要任务</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>平台管理员</td>
+                  <td>全国与全部指标</td>
+                  <td>指标、权限和自动触达配置</td>
+                </tr>
+                <tr>
+                  <td>区域负责人</td>
+                  <td>所属区域与门店</td>
+                  <td>查看异常、提交和审核整改</td>
+                </tr>
+                <tr>
+                  <td>产品负责人</td>
+                  <td>关联产品指标</td>
+                  <td>分析产品问题并登记方案</td>
+                </tr>
+                <tr>
+                  <td>业务负责人</td>
+                  <td>关联业务指标</td>
+                  <td>推动运营动作与结果复盘</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" role="status">已生成演示任务，不会发送真实消息</div>
+    <script>
+      const copy = {
+        overview: ["运营总览", "先看趋势与异常，再定位到具体责任对象。"],
+        detail: [
+          "详细信息",
+          "从区域逐级下钻到督导和门店，保持同一套指标口径。",
+        ],
+        action: [
+          "数据与行动",
+          "把异常变成有责任人、有证据、有审核结果的任务。",
+        ],
+        people: [
+          "人员配置",
+          "用角色、指标和数据范围控制每个人看到什么、负责什么。",
+        ],
+      };
+      document.querySelectorAll("nav button").forEach((button) =>
+        button.addEventListener("click", () => {
+          document
+            .querySelectorAll("nav button,.view")
+            .forEach((el) => el.classList.remove("active"));
+          button.classList.add("active");
+          document.getElementById(button.dataset.view).classList.add("active");
+          document.getElementById("title").textContent =
+            copy[button.dataset.view][0];
+          document.getElementById("description").textContent =
+            copy[button.dataset.view][1];
+        }),
+      );
+      document.querySelectorAll("[data-period]").forEach((button) =>
+        button.addEventListener("click", () => {
+          document
+            .querySelectorAll("[data-period]")
+            .forEach((el) => el.classList.remove("active"));
+          button.classList.add("active");
+        }),
+      );
+      document.getElementById("role").addEventListener("change", (event) => {
+        document.getElementById("scope").textContent =
+          `当前视角：${event.target.value} · ${event.target.value === "平台管理员" ? "全国" : "授权范围"}`;
+      });
+      document.querySelectorAll("#detail tbody tr").forEach((row) =>
+        row.addEventListener("click", () => {
+          document
+            .querySelectorAll("#detail tbody tr")
+            .forEach((el) => el.classList.remove("selected"));
+          row.classList.add("selected");
+          document.getElementById("drilldown").textContent =
+            `已选择 ${row.cells[0].textContent}：下一级包含 4 个督导组、28 家虚构门店。`;
+        }),
+      );
+      document.getElementById("createTask").addEventListener("click", () => {
+        const toast = document.querySelector(".toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      });
+      const initialView = new URLSearchParams(location.search).get("view");
+      if (initialView) {
+        document
+          .querySelector(`nav button[data-view="${initialView}"]`)
+          ?.click();
+        window.scrollTo(0, 0);
+      }
+    </script>
+  </body>
+</html>

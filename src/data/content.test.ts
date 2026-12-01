@@ -37,9 +37,9 @@ describe("portfolio content", () => {
 
   it("finds the sanitized usage platform entry", () => {
     expect(getItem("usage-platform")?.visualLabel).toContain("虚构数据");
-    expect(getItem("usage-platform")?.gallery).toHaveLength(5);
-    expect(getItem("usage-platform")?.gallery?.[4]?.caption).toBe(
-      "平台迁移路径",
+    expect(getItem("usage-platform")?.gallery).toHaveLength(1);
+    expect(getItem("usage-platform")?.externalUrl).toBe(
+      "./demo/usage-platform.html",
     );
   });
 
