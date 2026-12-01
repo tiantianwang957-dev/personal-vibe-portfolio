@@ -501,7 +501,7 @@ export const portfolioItems: PortfolioItem[] = [
       },
       {
         src: "./media/photography/note-performance.png",
-        alt: "单篇笔记 680541 曝光、205538 观看、18.9% 封面点击率与 67 涨粉的数据截图",
+        alt: "代表笔记 680541 曝光、205538 观看；另附其他笔记 24.6% 点击率、1394 次互动与 17 人涨粉反馈",
         caption: "代表表现｜68.05 万曝光与 20.55 万观看",
         presentation: "photo-performance",
       },

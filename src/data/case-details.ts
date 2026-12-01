@@ -848,8 +848,8 @@ export const caseDetails: Record<string, CaseDetail> = {
         {
           media: photographyMedia(
             1,
-            "代表笔记的完整数据",
-            "保留曝光、观看、点击率、观看时长、完播率和涨粉之间的对应关系。",
+            "代表表现与其他内容反馈",
+            "上方展示代表笔记的传播与转化结果，下方补充另一篇笔记的封面点击、互动与涨粉表现。",
           ),
         },
       ),

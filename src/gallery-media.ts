@@ -54,7 +54,12 @@ export function renderGalleryMedia(
       <header class="board-heading"><span class="board-eyebrow">ONE NOTE · REAL RESPONSE</span><h3>一篇内容，连接更多人。</h3><p>代表笔记 · 曝光到观看，再到关注</p></header>
       <div class="photo-key-numbers"><div><span>曝光</span><strong>680,541</strong></div><div><span>观看</span><strong>205,538</strong></div></div>
       <div class="photo-stat-strip"><div><strong>18.9%</strong><span>封面点击率</span></div><div><strong>19.1<span> 秒</span></strong><span>平均观看时长</span></div><div><strong>67<span> 人</span></strong><span>新增粉丝</span></div><div><strong>20.5%</strong><span>完播率</span></div></div>
-      <div class="photo-proof-strip">${image(media.src, media.alt)}<span>对应笔记 · 后台数据</span></div>`,
+      <section class="photo-more-feedback" aria-label="另一篇笔记的内容反馈">
+        <header><span>另一篇笔记</span><strong>封面与互动反馈</strong></header>
+        <div><strong>24.6<span>%</span></strong><span>封面点击率</span><small>超过 91% 同类</small></div>
+        <div><strong>1,394<span> 次</span></strong><span>互动</span><small>超过 99% 同类</small></div>
+        <div><strong>17<span> 人</span></strong><span>新增粉丝</span><small>超过 95% 同类</small></div>
+      </section>`,
     );
   }
   if (media.presentation === "photo-diagnosis") {

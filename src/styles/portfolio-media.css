@@ -361,25 +361,40 @@
   font-size: 1.55cqw;
   color: #5c6d61;
 }
-.photo-proof-strip {
-  position: relative;
+.photo-more-feedback {
+  display: grid;
+  grid-template-columns: 1.25fr repeat(3, 1fr);
+  align-items: center;
+  gap: 2cqw;
   height: 12.8cqw;
-  overflow: hidden;
+  padding: 1.6cqw 2cqw;
+  border-top: 1px solid #c6cebf;
+  background: #e7ebdf;
 }
-.photo-proof-strip img,
-.gallery-slide .photo-proof-strip img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-.photo-proof-strip > span {
-  position: absolute;
-  right: 1cqw;
-  bottom: 0;
-  padding: 0.3cqw 1cqw;
+.photo-more-feedback header > span,
+.photo-more-feedback > div > span,
+.photo-more-feedback small {
+  display: block;
+  font-size: 1.45cqw;
   color: #5c6d61;
-  background: #f4f6ee;
-  font-size: 1.1cqw;
+}
+.photo-more-feedback header > strong {
+  display: block;
+  margin-top: 0.6cqw;
+  font-size: 1.8cqw;
+}
+.photo-more-feedback > div > strong {
+  font:
+    600 3.4cqw/1.15 Georgia,
+    serif;
+}
+.photo-more-feedback > div > strong > span {
+  font-size: 1.5cqw;
+}
+.photo-more-feedback small {
+  margin-top: 0.5cqw;
+  color: #a45430;
+  font-size: 1.25cqw;
 }
 .photo-diagnosis .board-content {
   padding: 3.2cqw 4cqw;
