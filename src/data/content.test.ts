@@ -12,8 +12,10 @@ describe("portfolio content", () => {
     ]);
   });
 
-  it("keeps three operations entries", () => {
-    expect(getItems("operations")).toHaveLength(3);
+  it("keeps two operations entries while the home-growth case is paused", () => {
+    expect(getItems("operations")).toHaveLength(2);
+    expect(getItem("jd-home")).toBeUndefined();
+    expect(caseDetails["jd-home"]).toBeUndefined();
   });
 
   it("gives every entry a detail page and story", () => {

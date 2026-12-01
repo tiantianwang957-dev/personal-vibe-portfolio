@@ -14,7 +14,6 @@ export default defineConfig({
         park: resolve(import.meta.dirname, "cases/pocket-park.html"),
         weibo: resolve(import.meta.dirname, "cases/weibo.html"),
         photography: resolve(import.meta.dirname, "cases/photography.html"),
-        jdhome: resolve(import.meta.dirname, "cases/jd-home.html"),
       },
     },
   },

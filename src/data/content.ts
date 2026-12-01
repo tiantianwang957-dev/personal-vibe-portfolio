@@ -405,39 +405,6 @@ export const portfolioItems: PortfolioItem[] = [
       },
     ],
   },
-  {
-    id: "jd-home",
-    section: "operations",
-    order: 3,
-    title: "家装用户增长与 AI 工具运营",
-    eyebrow: "USER GROWTH · AI ADOPTION",
-    summary:
-      "把用户增长、服务流程和 AI 工具推广连接起来，提升一线团队的使用与服务效率。",
-    role: "用户运营",
-    period: "2026.01—2026.08",
-    metrics: ["增长链路", "AI 工具推广", "服务闭环"],
-    href: "./cases/jd-home.html",
-    accent: "#c65f37",
-    visualLabel: "内部素材仅做脱敏重构",
-    story: [
-      {
-        title: "业务链路",
-        body: "围绕引流、加粉、探需、报价、邀约、回访和转化拆解用户增长过程。",
-      },
-      {
-        title: "运营动作",
-        body: "通过需求入口、知识与报价口径、系统标签和派单机制连接不同服务角色。",
-      },
-      {
-        title: "AI 工具",
-        body: "参与 AI 陪练与相关工具的推广、使用反馈和迭代，让工具进入新人培训与日常服务流程。",
-      },
-      {
-        title: "公开边界",
-        body: "只展示脱敏后的能力与方法，不公开公司内部页面、用户信息、业务明细或受限数据。",
-      },
-    ],
-  },
 ];
 
 export function getItems(section: Section): PortfolioItem[] {
