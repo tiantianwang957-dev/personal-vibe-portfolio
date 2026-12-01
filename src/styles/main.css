@@ -835,10 +835,32 @@ a {
 }
 
 .gallery-slide img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
+}
+
+.gallery-slide.has-portrait-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  background-image:
+    linear-gradient(rgba(246, 242, 232, 0.38), rgba(246, 242, 232, 0.38)),
+    var(--gallery-image);
+  background-size: cover;
+  background-position: center;
+  filter: blur(16px) saturate(0.82);
+  transform: scale(1.06);
+  opacity: 0.58;
+}
+
+.gallery-slide.has-portrait-backdrop img {
+  width: min(68%, 620px);
+  margin-inline: auto;
+  filter: drop-shadow(0 12px 22px rgba(22, 65, 54, 0.2));
 }
 
 .gallery-footer {

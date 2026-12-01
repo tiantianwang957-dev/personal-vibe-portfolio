@@ -80,12 +80,17 @@ function renderStoryBody(entry: PortfolioItem["story"][number]): string {
 function renderGallery(item: PortfolioItem): string {
   if (!item.gallery?.length) return "";
   const slides = item.gallery
-    .map(
-      (image, index) => `
-        <div class="gallery-slide${index === 0 ? " is-current" : ""}" aria-label="${escapeHtml(image.caption)}" aria-hidden="${index !== 0}">
+    .map((image, index) => {
+      const usesPortraitBackdrop =
+        item.id === "weibo" &&
+        /(?:campaign-poster|topic-page|topic-data|media-hotsearch)/.test(
+          image.src,
+        );
+      return `
+        <div class="gallery-slide${index === 0 ? " is-current" : ""}${usesPortraitBackdrop ? " has-portrait-backdrop" : ""}"${usesPortraitBackdrop ? ` style="--gallery-image: url('${escapeHtml(image.src)}')"` : ""} aria-label="${escapeHtml(image.caption)}" aria-hidden="${index !== 0}">
           <img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" loading="${index === 0 ? "eager" : "lazy"}" draggable="false" />
-        </div>`,
-    )
+        </div>`;
+    })
     .join("");
   const dots = item.gallery
     .map(

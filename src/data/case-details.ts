@@ -617,6 +617,13 @@ export const caseDetails: Record<string, CaseDetail> = {
             "在参与端降低规则理解与操作成本",
             "在互动端根据行为数据调整传播节奏和内容机制",
           ],
+          media: {
+            type: "image",
+            src: "./media/weibo/campaign-poster.jpg",
+            alt: "全国青少年学法用法网上知识竞赛活动主视觉",
+            title: "法律活动主视觉",
+            description: "体现法律知识活动的视觉包装、联合指导单位与参与入口。",
+          },
         },
       ),
       section(
@@ -633,10 +640,11 @@ export const caseDetails: Record<string, CaseDetail> = {
           ],
           media: {
             type: "image",
-            src: "./media/weibo/content-operations.png",
-            alt: "微博法律账号日常运营与内容策略",
-            title: "账号与内容运营",
-            description: "展示账号维护、推广跟进、内容策略与阶段性数据结果。",
+            src: "./media/weibo/topic-page.jpg",
+            alt: "律师说法微博话题聚合页和内容入口",
+            title: "话题页与内容入口",
+            description:
+              "把热点普法、以案说法、看剧说法和博主推荐组织为可参与的内容入口。",
           },
         },
       ),
@@ -688,6 +696,14 @@ export const caseDetails: Record<string, CaseDetail> = {
             "活动参与率提升30%；关注转化率提升15%",
             "粉丝增长10%；互动量提升15%",
           ],
+          media: {
+            type: "image",
+            src: "./media/weibo/topic-data.jpg",
+            alt: "律师说法话题数据详情",
+            title: "话题数据与内容供给",
+            description:
+              "展示阅读量、讨论量、互动量、原创量和媒体参与情况，用于内容复盘。",
+          },
         },
       ),
       section(

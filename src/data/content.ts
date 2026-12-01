@@ -381,6 +381,26 @@ export const portfolioItems: PortfolioItem[] = [
         caption: "活动增长｜E法之光全流程策划",
       },
       {
+        src: "./media/weibo/campaign-poster.jpg",
+        alt: "全国青少年学法用法网上知识竞赛活动主视觉",
+        caption: "活动执行｜法律知识竞赛主视觉",
+      },
+      {
+        src: "./media/weibo/topic-page.jpg",
+        alt: "律师说法微博话题聚合页和参与入口",
+        caption: "参与链路｜话题页与内容入口",
+      },
+      {
+        src: "./media/weibo/topic-data.jpg",
+        alt: "律师说法话题阅读、讨论、互动和原创数据",
+        caption: "数据复盘｜阅读、互动与内容供给",
+      },
+      {
+        src: "./media/weibo/media-hotsearch.jpg",
+        alt: "律师与媒体联动内容进入微博热搜",
+        caption: "媒体协同｜联合内容进入热搜",
+      },
+      {
         src: "./media/weibo/content-operations.png",
         alt: "微博法律账号内容运营与数据结果",
         caption: "内容运营｜从日常维护到内容策略",

@@ -47,7 +47,7 @@ describe("portfolio content", () => {
 
   it("shows verified evidence for the Weibo operations case", () => {
     const weibo = getItem("weibo");
-    expect(weibo?.gallery).toHaveLength(3);
+    expect(weibo?.gallery).toHaveLength(7);
     expect(weibo?.metrics).toEqual([
       "话题阅读 2000万+",
       "热搜第 3 位",
