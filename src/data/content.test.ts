@@ -37,6 +37,10 @@ describe("portfolio content", () => {
 
   it("finds the sanitized usage platform entry", () => {
     expect(getItem("usage-platform")?.visualLabel).toContain("虚构数据");
+    expect(getItem("usage-platform")?.gallery).toHaveLength(5);
+    expect(getItem("usage-platform")?.gallery?.[4]?.caption).toBe(
+      "平台迁移路径",
+    );
   });
 
   it("provides the confirmed Hisense gallery and external demo", () => {

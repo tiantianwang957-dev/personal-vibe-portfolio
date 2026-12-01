@@ -226,18 +226,45 @@ export const portfolioItems: PortfolioItem[] = [
     href: "./cases/usage-platform.html",
     accent: "#1f5948",
     visualLabel: "脱敏重构演示 · 全部为虚构数据",
+    gallery: [
+      {
+        src: "./media/usage-platform/01-overview.svg",
+        alt: "使用率运营总览脱敏重构界面",
+        caption: "使用率运营总览",
+      },
+      {
+        src: "./media/usage-platform/02-drilldown.svg",
+        alt: "战区督导门店三级指标下钻脱敏重构界面",
+        caption: "三级指标下钻",
+      },
+      {
+        src: "./media/usage-platform/03-workflow.svg",
+        alt: "异常整改任务闭环脱敏重构界面",
+        caption: "异常整改闭环",
+      },
+      {
+        src: "./media/usage-platform/04-monitoring.svg",
+        alt: "任务触达提交与审核使用监控脱敏重构界面",
+        caption: "平台使用监控",
+      },
+      {
+        src: "./media/usage-platform/05-migration.svg",
+        alt: "从人工表格到统一运营平台的迁移方案图",
+        caption: "平台迁移路径",
+      },
+    ],
     story: [
       {
-        title: "问题",
-        body: "使用数据依赖人工表格汇总，发现低活跃后缺少统一的责任定位和后续整改追踪。",
+        title: "业务问题",
+        body: "数据散落在多份表格和群聊，低使用率被发现后，责任人、整改动作、审核结果和后续变化无法连成一条链。",
       },
       {
-        title: "产品判断",
-        body: "真正目标不是做一个更大的看板，而是让异常能够被发现、被负责、被处理并被复盘。",
+        title: "核心判断",
+        body: "真正目标不是做一个更大的看板，而是把数据变成任务：异常可定位、责任可触达、动作可审核、结果可复盘。",
       },
       {
-        title: "方案",
-        body: "统一战区、督导、门店三级指标，以 Web 看板和任务卡串联异常定位、触达、整改、审核与复盘。",
+        title: "我的核心动作",
+        body: "我梳理指标口径与角色权限，搭建战区—督导—门店三级体系，重构数据导入、排名下钻、整改追踪、自动触达和使用监控，并推动旧表格与历史流程迁入统一平台。",
       },
       {
         title: "结果",
