@@ -101,7 +101,7 @@ function renderGallery(item: PortfolioItem): string {
   return `
     <div class="case-gallery" data-gallery="${escapeHtml(item.id)}" tabindex="0" aria-roledescription="轮播图" aria-label="${escapeHtml(item.title)}项目图片；使用鼠标滚轮、左右拖动或键盘方向键切换">
       <div class="gallery-viewport"><div class="gallery-track">${slides}</div></div>
-      <div class="gallery-footer"><div class="gallery-dots">${dots}</div><span class="gallery-caption" data-gallery-caption>${escapeHtml(item.gallery[0]!.caption)}</span><span class="gallery-hint">滚轮 / 拖动 / ← →</span><span data-gallery-count>01 / ${twoDigits(item.gallery.length)}</span></div>
+      <div class="gallery-footer"><div class="gallery-dots">${dots}</div><strong class="gallery-caption" data-gallery-caption>${escapeHtml(item.gallery[0]!.caption)}</strong><span class="gallery-count" data-gallery-count>01 / ${twoDigits(item.gallery.length)}</span></div>
     </div>`;
 }
 

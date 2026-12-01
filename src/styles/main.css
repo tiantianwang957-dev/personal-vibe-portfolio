@@ -865,34 +865,36 @@ a {
 
 .gallery-footer {
   display: grid;
-  grid-template-columns: minmax(72px, auto) minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(72px, auto) minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  min-height: 34px;
-  padding: 7px 2px 0;
+  gap: 16px;
+  min-height: 40px;
+  padding: 9px 2px 0;
   border: 0;
   color: var(--forest);
   background: transparent;
   font-family: Georgia, serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
 
-.gallery-hint {
-  color: color-mix(in srgb, var(--ink) 55%, transparent);
-  font: 600 0.68rem/1 var(--font-sans);
-  letter-spacing: 0.06em;
+.gallery-caption {
+  overflow: hidden;
+  padding-left: 12px;
+  border-left: 3px solid var(--orange);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  text-align: left;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.gallery-caption {
-  overflow: hidden;
-  font-family: inherit;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-align: center;
-  text-overflow: ellipsis;
+.gallery-count {
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
