@@ -48,6 +48,17 @@ const photographyMedia = (
   description,
 });
 
+const weiboMedia = (
+  index: number,
+  title: string,
+  description: string,
+): CaseCompositionMedia => ({
+  type: "composition",
+  gallery: getItem("weibo")!.gallery![index]!,
+  title,
+  description,
+});
+
 export interface CaseDetail {
   status: string;
   responsibility: string;
@@ -618,14 +629,11 @@ export const caseDetails: Record<string, CaseDetail> = {
         "不只追一次曝光，而是同时经营参与、内容和关系资产",
         "法律垂类运营同时面对三类任务：让活动获得规模参与，让账号持续产出专业内容，让创作者愿意长期合作。我围绕活动参与率、话题阅读量、粉丝增长率和互动率组织运营动作。",
         {
-          media: {
-            type: "image",
-            src: "./media/weibo/case-highlight.webp",
-            alt: "法之光话题数据与本人网络普法联盟活动现场",
-            title: "传播结果与现场参与",
-            description:
-              "将话题热搜结果与本人参与的线下普法活动放在同一条证据线上。",
-          },
+          media: weiboMedia(
+            0,
+            "传播结果与现场参与",
+            "e法之光话题传播数据与网络普法联盟活动现场。",
+          ),
         },
       ),
       section(
@@ -641,13 +649,11 @@ export const caseDetails: Record<string, CaseDetail> = {
             "在参与端降低规则理解与操作成本",
             "在互动端根据行为数据调整传播节奏和内容机制",
           ],
-          media: {
-            type: "image",
-            src: "./media/weibo/campaign-alliance.webp",
-            alt: "少年田野未检普法追剧计划领域联动活动",
-            title: "跨领域联合普法活动",
-            description: "展示与媒体、教育及法律账号共同组织的内容联动机制。",
-          },
+          media: weiboMedia(
+            1,
+            "跨领域联合普法与话题运营",
+            "联动影视、媒体与法律账号开展普法活动，通过话题数据观察传播与互动表现。",
+          ),
         },
       ),
       section(
@@ -662,13 +668,11 @@ export const caseDetails: Record<string, CaseDetail> = {
             "汇总优质物料、用户反馈与运营数据用于复盘",
             "把单篇表现沉淀为下一轮可复用的内容结构",
           ],
-          media: {
-            type: "image",
-            src: "./media/weibo/content-strategy.webp",
-            alt: "法律账号内容策略、原创内容和数据表现",
-            title: "内容策略制定与执行",
-            description: "展示原创内容产出、账号内容结构与话题数据反馈。",
-          },
+          media: weiboMedia(
+            3,
+            "日常账号管理与内容策略",
+            "日常维护、活动跟进、原创内容产出和运营数据。",
+          ),
         },
       ),
       section(
@@ -683,14 +687,11 @@ export const caseDetails: Record<string, CaseDetail> = {
             "明确选题边界、交付节奏和协同方式",
             "记录回复、合作转化、内容表现与协作反馈",
           ],
-          media: {
-            type: "image",
-            src: "./media/weibo/creator-growth.webp",
-            alt: "优质法律内容创作者与账号拓展成果",
-            title: "创作者拓展与生态建设",
-            description:
-              "展示精准拓新、100+ 位外部创作者维护和 120 个活跃创作者资源池。",
-          },
+          media: weiboMedia(
+            2,
+            "创作者拓展与生态建设",
+            "精准拓新、100+ 位外部创作者维护和 120 个活跃创作者资源池。",
+          ),
         },
       ),
       section(
@@ -708,8 +709,8 @@ export const caseDetails: Record<string, CaseDetail> = {
           ],
           media: {
             type: "image",
-            src: "./media/weibo/offline-events.webp",
-            alt: "法治内容活动和网络普法联盟活动现场",
+            src: "./media/weibo/content-event-original.png",
+            alt: "法治题材影视内容活动现场",
             title: "线上内容与线下活动协同",
             description: "把内容策划、合作资源与线下活动组织成完整传播闭环。",
           },
@@ -729,7 +730,7 @@ export const caseDetails: Record<string, CaseDetail> = {
           ],
           media: {
             type: "image",
-            src: "./media/weibo/topic-performance.webp",
+            src: "./media/weibo/topic-original.png",
             alt: "律师说法话题数据详情",
             title: "话题数据与内容供给",
             description:

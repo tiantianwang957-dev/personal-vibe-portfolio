@@ -10,7 +10,10 @@ export interface GalleryItem {
     | "photo-overview"
     | "photo-performance"
     | "photo-diagnosis"
-    | "photo-experiments";
+    | "photo-experiments"
+    | "weibo-event"
+    | "weibo-portraits"
+    | "weibo-slide";
 }
 
 export interface PortfolioItem {
@@ -397,39 +400,35 @@ export const portfolioItems: PortfolioItem[] = [
     visualLabel: "职业规划路演材料 · 活动、内容与创作者三条证据线",
     gallery: [
       {
-        src: "./media/weibo/case-highlight.webp",
+        src: "./media/weibo/event-results-original.png",
+        secondarySrc: "./media/weibo/event-portrait-original.jpg",
+        presentation: "weibo-event",
         alt: "法之光话题数据与本人网络普法联盟活动现场照片组合",
         caption: "项目成果｜热搜数据与活动现场",
       },
       {
-        src: "./media/weibo/creator-growth.webp",
-        alt: "优质法律内容创作者与账号拓展成果",
-        caption: "创作者生态｜拓展 100+ 位创作者",
+        src: "./media/weibo/campaign-original.png",
+        secondarySrc: "./media/weibo/topic-original.png",
+        presentation: "weibo-portraits",
+        alt: "少年田野未检普法追剧计划活动海报",
+        caption: "内容联动｜普法活动与话题运营",
       },
       {
-        src: "./media/weibo/daily-account.webp",
-        alt: "微博法律账号日常管理、推广跟进与增长数据",
-        caption: "账号运营｜日常维护与数据增长",
+        src: "./media/weibo/ppt-creators-original.png",
+        presentation: "weibo-slide",
+        alt: "用户提供的创作者拓展 PPT：精准拓新、资源拓展与创作者生态",
+        caption: "创作者拓展｜精准拓新与资源维护",
       },
       {
-        src: "./media/weibo/content-strategy.webp",
-        alt: "法律账号内容策略、原创内容与话题数据",
-        caption: "内容策略｜50 篇原创内容",
+        src: "./media/weibo/ppt-operations-original.png",
+        presentation: "weibo-slide",
+        alt: "用户提供的运营 PPT：日常账号管理与内容策略制定执行",
+        caption: "账号与内容运营｜日常管理与策略执行",
       },
       {
-        src: "./media/weibo/offline-events.webp",
-        alt: "爱奇艺法治内容活动与本人网络普法联盟活动现场",
-        caption: "线下协同｜内容活动与普法联盟",
-      },
-      {
-        src: "./media/weibo/campaign-alliance.webp",
-        alt: "少年田野未检普法追剧计划领域联动活动内容",
-        caption: "活动策划｜跨领域联合普法",
-      },
-      {
-        src: "./media/weibo/topic-performance.webp",
-        alt: "律师说法话题阅读、讨论、互动、原创与媒体数据",
-        caption: "话题运营｜阅读、互动与内容供给",
+        src: "./media/weibo/content-event-original.png",
+        alt: "法治题材影视内容活动现场",
+        caption: "线下协同｜法治内容活动现场",
       },
     ],
     story: [

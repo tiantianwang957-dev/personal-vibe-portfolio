@@ -18,6 +18,16 @@ export function renderGalleryMedia(
   const board = (className: string, html: string) =>
     `<div class="evidence-board ${className}"><div class="board-content">${html}</div></div>`;
 
+  if (media.presentation === "weibo-event" && media.secondarySrc) {
+    return `<div class="weibo-event-pair"><div class="weibo-event-data">${image(media.src, "e法之光话题数据：2022.3 万阅读，热搜第 3 位")}</div>${image(media.secondarySrc, "本人参与网络普法联盟活动的现场照片", "weibo-event-portrait")}</div>`;
+  }
+  if (media.presentation === "weibo-portraits" && media.secondarySrc) {
+    return `<div class="weibo-portrait-pair"><div class="weibo-portrait-panel">${image(media.src, media.alt)}<span>跨领域联合普法活动</span></div><div class="weibo-portrait-panel">${image(media.secondarySrc, "律师说法话题页：17.4 亿阅读、92.5 万讨论、423.2 万互动")}<span>律师说法 · 话题运营数据</span></div></div>`;
+  }
+  if (media.presentation === "weibo-slide") {
+    return `<div class="weibo-slide-page">${image(media.src, media.alt)}</div>`;
+  }
+
   if (media.presentation === "photo-overview") {
     return board(
       "photo-overview",
