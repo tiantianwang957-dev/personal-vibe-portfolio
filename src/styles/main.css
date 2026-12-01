@@ -3213,7 +3213,8 @@ body.presentation-site {
 }
 
 /* Mid-width windows need a reading layout, not a squeezed desktop split. */
-@media (min-width: 851px) and (max-width: 1050px) {
+@media (min-width: 851px) and (max-width: 1050px),
+  (min-width: 1051px) and (max-aspect-ratio: 4 / 3) {
   .presentation-site .site-header {
     grid-template-columns: minmax(0, 1fr);
     min-height: 72px;
