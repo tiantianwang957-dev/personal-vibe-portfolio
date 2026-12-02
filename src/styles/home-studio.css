@@ -1,0 +1,416 @@
+/* One personal canvas: introduction, portrait, interests and experience. */
+.presentation-site .stage-panel[aria-hidden="true"]:not(.is-active) {
+  display: none;
+}
+.presentation-site .stage-panel.home-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 20px 4vw;
+  padding: 26px clamp(28px, 5vw, 82px) 28px;
+  align-items: center;
+  background: #f8f6ee;
+}
+.studio-intro {
+  min-width: 0;
+  max-width: 580px;
+}
+.studio-greeting {
+  margin: 0 0 14px;
+  color: #61705b;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.studio-greeting > span {
+  color: #d26d43;
+  margin-right: 7px;
+}
+.presentation-site .home-studio h1 {
+  margin: 0;
+  font: 400 22px/1.2 var(--font-sans);
+  letter-spacing: 0;
+}
+.presentation-site .home-studio h1 > span {
+  display: block;
+  margin: 8px 0 16px;
+  font: 600 clamp(48px, 4.5vw, 72px)/1.08 var(--font-display);
+  letter-spacing: -0.055em;
+}
+.home-studio h1 span::after {
+  display: none;
+}
+.name-dot {
+  color: #d96e49;
+}
+.home-studio .studio-intro h2 {
+  margin: 0 0 20px;
+  font: 500 clamp(24px, 2.5vw, 38px)/1.4 var(--font-sans);
+  letter-spacing: -0.04em;
+}
+.studio-underline {
+  background: linear-gradient(transparent 73%, #dbe6b4 73%);
+}
+.studio-bio {
+  max-width: 465px;
+  margin: 0;
+  color: #58665d;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.studio-school {
+  margin: 12px 0 0;
+  color: #7b846f;
+  font-size: 11px;
+}
+.studio-actions {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.studio-actions button {
+  min-height: 44px;
+  padding: 11px 17px;
+  font-size: 12px;
+  box-shadow: none;
+  border-radius: 5px;
+}
+.studio-actions .primary-button {
+  background: #173f35;
+  color: #fbfaf4;
+}
+.studio-actions .secondary-button {
+  border: 0;
+  background: transparent;
+  padding-inline: 0;
+}
+.studio-actions button > span {
+  margin-left: 10px;
+}
+.studio-board {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  height: min(100%, 430px);
+  min-height: 350px;
+  isolation: isolate;
+}
+.studio-orbit {
+  position: absolute;
+  inset: 8% 7% 7%;
+  border-radius: 47% 53% 52% 48%;
+  background: #e4e9d4;
+  transform: rotate(-10deg);
+}
+.studio-orbit::after {
+  content: "";
+  position: absolute;
+  inset: -14px 18px 10px -14px;
+  border: 1px dashed #b5c2a3;
+  border-radius: 49% 51% 45% 55%;
+}
+.studio-portrait {
+  position: absolute;
+  width: 48%;
+  max-width: 260px;
+  height: 77%;
+  left: 25%;
+  top: 10%;
+  margin: 0;
+  padding: 9px 9px 32px;
+  background: #fffdf7;
+  border: 1px solid #e2dfd1;
+  transform: rotate(-5deg);
+  box-shadow: 0 16px 25px #293e2c15;
+  z-index: 2;
+}
+.studio-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+}
+.studio-portrait figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  text-align: center;
+  color: #61705b;
+  font-size: 11px;
+}
+.studio-note {
+  position: absolute;
+  z-index: 3;
+  padding: 15px 18px;
+  border-radius: 3px;
+  box-shadow: 0 6px 18px #33402d0b;
+}
+.studio-note strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+}
+.studio-note p {
+  font-size: 11px;
+  margin: 6px 0 0;
+  line-height: 1.6;
+}
+.studio-note > span {
+  display: block;
+  font-size: 28px;
+  line-height: 1;
+  margin-bottom: 7px;
+}
+.note-product {
+  top: 6%;
+  left: 0;
+  background: #e8edc7;
+  transform: rotate(-9deg);
+}
+.note-ai {
+  top: 1%;
+  right: -1%;
+  background: #f5cfac;
+  transform: rotate(7deg);
+}
+.note-content {
+  bottom: 4%;
+  left: 1%;
+  background: #183f35;
+  color: #fffdf4;
+  transform: rotate(4deg);
+}
+.studio-photo-note {
+  position: absolute;
+  right: -1%;
+  bottom: 5%;
+  width: 31%;
+  height: 44%;
+  padding: 7px 7px 25px;
+  margin: 0;
+  background: #fffdf8;
+  transform: rotate(10deg);
+  z-index: 4;
+  box-shadow: 0 8px 20px #233c2717;
+}
+.studio-photo-note > div {
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  container-type: inline-size;
+}
+.studio-photo-note img {
+  position: absolute;
+  width: 208.5%;
+  left: -2.9%;
+  top: -73.4cqw;
+  max-width: none;
+  height: auto;
+  display: block;
+}
+.studio-photo-note figcaption {
+  font-size: 9px;
+  color: #677161;
+  position: absolute;
+  bottom: 7px;
+  left: 7px;
+  right: 7px;
+  text-align: center;
+}
+.studio-spark {
+  position: absolute;
+  bottom: 3%;
+  left: 48%;
+  color: #d96e49;
+  font-size: 50px;
+  z-index: 5;
+}
+.studio-records {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4vw;
+  padding-top: 18px;
+  border-top: 1px solid #dce0d0;
+}
+.studio-records article {
+  min-width: 0;
+}
+.studio-records h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+.studio-records ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.studio-records li {
+  font-size: 10px;
+  line-height: 1.65;
+  color: #65705e;
+}
+.studio-records li::before {
+  content: "·";
+  margin-right: 5px;
+  color: #c16d47;
+}
+@keyframes studio-arrive {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.home-studio.is-active .studio-intro,
+.home-studio.is-active .studio-board {
+  animation: studio-arrive 650ms ease both;
+}
+.home-studio.is-active .studio-board {
+  animation-delay: 100ms;
+}
+@media (min-width: 1051px) and (min-aspect-ratio: 4/3) and (max-height: 760px) {
+  .presentation-site .stage-panel.home-studio {
+    padding-block: 20px;
+    gap: 14px 4vw;
+  }
+  .studio-greeting {
+    margin-bottom: 10px;
+  }
+  .presentation-site .home-studio h1 > span {
+    font-size: 52px;
+    margin: 6px 0 10px;
+  }
+  .home-studio .studio-intro h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+  }
+  .studio-bio {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+  .studio-actions {
+    margin-top: 17px;
+  }
+  .studio-board {
+    min-height: 320px;
+    max-height: 350px;
+  }
+  .studio-records {
+    padding-top: 12px;
+  }
+}
+@media (max-width: 1050px), (max-aspect-ratio: 4/3) {
+  .presentation-site .stage-panel.home-studio {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-content: start;
+    gap: 36px;
+    overflow-y: auto;
+    padding: 34px clamp(24px, 6vw, 70px) 60px;
+  }
+  .studio-intro {
+    max-width: 640px;
+  }
+  .studio-board {
+    min-height: 410px;
+    max-width: 580px;
+    justify-self: center;
+  }
+  .studio-records {
+    grid-column: 1;
+    gap: 28px;
+  }
+  .studio-records ul {
+    grid-template-columns: 1fr;
+  }
+  .studio-records li {
+    font-size: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .presentation-site .stage-panel.home-studio {
+    padding: 30px 24px 50px;
+    gap: 30px;
+  }
+  .studio-greeting {
+    font-size: 10px;
+  }
+  .presentation-site .home-studio h1 {
+    font-size: 18px;
+  }
+  .presentation-site .home-studio h1 > span {
+    font-size: 54px;
+  }
+  .home-studio .studio-intro h2 {
+    font-size: 25px;
+    margin-bottom: 14px;
+  }
+  .studio-bio {
+    font-size: 13px;
+  }
+  .studio-school {
+    font-size: 10px;
+  }
+  .studio-actions {
+    gap: 16px;
+  }
+  .studio-actions button {
+    font-size: 11px;
+    padding-inline: 12px;
+  }
+  .studio-actions .secondary-button {
+    padding-inline: 0;
+  }
+  .studio-board {
+    min-height: 310px;
+  }
+  .studio-note {
+    padding: 11px 12px;
+  }
+  .studio-note strong {
+    font-size: 14px;
+  }
+  .studio-note p {
+    font-size: 9px;
+  }
+  .studio-note > span {
+    font-size: 23px;
+  }
+  .studio-photo-note figcaption {
+    font-size: 7px;
+  }
+  .studio-portrait {
+    left: 23%;
+    width: 51%;
+  }
+  .studio-portrait figcaption {
+    font-size: 9px;
+  }
+  .note-product {
+    left: -2%;
+  }
+  .note-ai {
+    right: -2%;
+  }
+  .studio-records {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-studio.is-active .studio-intro,
+  .home-studio.is-active .studio-board {
+    animation: none;
+  }
+}

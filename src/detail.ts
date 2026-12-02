@@ -1,6 +1,7 @@
 import "./styles/main.css";
 import "./styles/portfolio-media.css";
 import "./styles/portfolio-refinements.css";
+import "./styles/park-preview.css";
 import { getItem } from "./data/content";
 import { observeGalleryMotion, renderGalleryMedia } from "./gallery-media";
 
@@ -28,7 +29,6 @@ if (!root || !item) {
   root.innerHTML = `
     <header class="case-hero">
       <a class="back-link" href="../index.html">← 返回作品集</a>
-      <p class="eyebrow">${item.eyebrow}</p>
       <h1>${item.title}</h1>
       <p class="case-lead">${item.summary}</p>
       <div class="meta"><span>${item.role}</span><span>${item.period}</span></div>

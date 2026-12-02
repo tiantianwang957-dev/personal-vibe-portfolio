@@ -1,6 +1,9 @@
 import "./styles/main.css";
 import "./styles/portfolio-media.css";
 import "./styles/portfolio-refinements.css";
+import "./styles/home-studio.css";
+import "./styles/park-preview.css";
+import { bindGalleryControls } from "./gallery-controls";
 import { observeGalleryMotion, renderGalleryMedia } from "./gallery-media";
 import { getItems, type PortfolioItem, type Section } from "./data/content";
 import {
@@ -47,8 +50,7 @@ let galleryTimer: number | undefined;
 let galleryDrag:
   { gallery: HTMLElement; pointerId: number; startX: number } | undefined;
 let suppressGalleryClick = false;
-let galleryWheelLocked = false;
-let galleryWheelTimer: number | undefined;
+let lastGalleryInteraction = 0;
 let videoObserver: IntersectionObserver | undefined;
 
 function escapeHtml(value: string): string {
@@ -165,7 +167,7 @@ function renderCase(
   return `
     <article class="experience-page case-${escapeHtml(item.id)}" style="--item-accent:${item.accent}">
       <div class="experience-copy">
-        <div class="case-kicker"><span>CASE ${twoDigits(index + 1)}</span><p class="eyebrow">${escapeHtml(item.eyebrow)}</p></div>
+        <div class="case-kicker"><span>${section === "projects" ? "项目" : "运营"} ${twoDigits(index + 1)}</span></div>
         <h2>${escapeHtml(title!)}${subtitle ? `<span class="case-subtitle">${escapeHtml(subtitle)}</span>` : ""}</h2>
         <p class="slide-summary">${escapeHtml(item.summary)}</p>
         <div class="meta"><span>${escapeHtml(item.role)}</span><span>${escapeHtml(item.period)}</span></div>
@@ -249,29 +251,6 @@ function updateGallery(item: PortfolioItem, nextIndex: number): void {
   if (caption) caption.textContent = item.gallery[index]!.caption;
 }
 
-function handleGalleryWheel(event: WheelEvent, item: PortfolioItem): void {
-  event.preventDefault();
-  event.stopPropagation();
-  if (galleryWheelTimer !== undefined) window.clearTimeout(galleryWheelTimer);
-  galleryWheelTimer = window.setTimeout(() => {
-    galleryWheelLocked = false;
-    galleryWheelTimer = undefined;
-    scheduleGalleryAutoplay();
-  }, 900);
-  if (galleryWheelLocked) return;
-  const delta =
-    Math.abs(event.deltaY) >= Math.abs(event.deltaX)
-      ? event.deltaY
-      : event.deltaX;
-  if (Math.abs(delta) < 2 || !item.gallery?.length) return;
-  galleryWheelLocked = true;
-  updateGallery(
-    item,
-    (galleryIndexes.get(item.id) ?? 0) + (delta > 0 ? 1 : -1),
-  );
-  clearGalleryTimer();
-}
-
 function scheduleGalleryAutoplay(): void {
   clearGalleryTimer();
   const item = getActiveGalleryItem();
@@ -287,6 +266,10 @@ function scheduleGalleryAutoplay(): void {
   if (!gallery) return;
   galleryTimer = window.setTimeout(
     () => {
+      if (Date.now() - lastGalleryInteraction < 8000) {
+        scheduleGalleryAutoplay();
+        return;
+      }
       updateGallery(item, (galleryIndexes.get(item.id) ?? 0) + 1);
       scheduleGalleryAutoplay();
     },
@@ -346,6 +329,11 @@ function renderView(): void {
     .forEach((video) => video.pause());
   panels.forEach((panel) => {
     panel.classList.toggle("is-active", panel.dataset.panel === state.view);
+    panel.inert = panel.dataset.panel !== state.view;
+    panel.setAttribute(
+      "aria-hidden",
+      String(panel.dataset.panel !== state.view),
+    );
   });
   viewButtons.forEach((button) => {
     button.classList.toggle("is-active", button.dataset.view === state.view);
@@ -367,9 +355,7 @@ function selectView(view: View): void {
   renderView();
   if (window.matchMedia("(max-width: 850px)").matches) {
     requestAnimationFrame(() => {
-      document
-        .querySelector<HTMLElement>(`[data-panel="${view}"]`)
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.scrollTo({ top: 0, behavior: "instant" });
     });
   }
 }
@@ -448,7 +434,6 @@ function openCase(item: PortfolioItem): void {
   dialogContent.innerHTML = `
     <div class="case-study case-study-${escapeHtml(item.id)}" style="--item-accent:${item.accent}">
     <header class="dialog-header">
-      <p class="eyebrow">${escapeHtml(item.eyebrow)}</p>
       <h2 id="case-dialog-title">${escapeHtml(item.title)}</h2>
       <p>${escapeHtml(item.summary)}</p>
       <div class="case-facts"><span><small>我的角色</small>${escapeHtml(item.role)}</span><span><small>项目周期</small>${escapeHtml(item.period)}</span><span><small>当前状态</small>${escapeHtml(detail.status)}</span></div>
@@ -457,7 +442,7 @@ function openCase(item: PortfolioItem): void {
     </header>
     <div class="case-study-layout">
       <aside class="case-study-nav"><p>案例目录</p><nav>${navigation}</nav><div><small>案例要点</small><span>${escapeHtml(detail.evidence)}</span></div></aside>
-      <section class="dialog-story"><div class="responsibility"><span>MY ROLE</span><p>${escapeHtml(detail.responsibility)}</p></div>${stories}</section>
+      <section class="dialog-story"><div class="responsibility"><span>我负责的部分</span><p>${escapeHtml(detail.responsibility)}</p></div>${stories}</section>
     </div></div>`;
   clearGalleryTimer();
   dialog.setAttribute("aria-labelledby", "case-dialog-title");
@@ -495,7 +480,10 @@ document.addEventListener("click", (event) => {
     const item = findPortfolioItemById(gallery.dataset.gallery);
     if (item?.gallery?.length) {
       const dot = target.closest<HTMLButtonElement>("[data-gallery-dot]");
-      if (dot) updateGallery(item, Number(dot.dataset.galleryDot));
+      if (dot) {
+        lastGalleryInteraction = Date.now();
+        updateGallery(item, Number(dot.dataset.galleryDot));
+      }
       scheduleGalleryAutoplay();
       return;
     }
@@ -507,18 +495,42 @@ document.addEventListener("click", (event) => {
   );
   if (item) openCase(item);
 });
-window.addEventListener(
-  "wheel",
-  (event) => {
-    if (dialog?.open || window.matchMedia("(max-width: 850px)").matches) return;
+bindGalleryControls({
+  disabled: () => Boolean(dialog?.open),
+  fallback: () => {
     const item = getActiveGalleryItem();
-    if (!item?.gallery?.length) return;
-    if (!(event.target as HTMLElement).closest(`[data-gallery="${item.id}"]`))
-      return;
-    handleGalleryWheel(event, item);
+    if (!item) return;
+    const galleries = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        `.stage-panel.is-active [data-gallery]`,
+      ),
+    );
+    const visible = galleries
+      .map((gallery) => {
+        const bounds = gallery.getBoundingClientRect();
+        const height = Math.max(
+          0,
+          Math.min(bounds.bottom, window.innerHeight) -
+            Math.max(bounds.top, 80),
+        );
+        return { gallery, area: height * Math.max(0, bounds.width) };
+      })
+      .sort((a, b) => b.area - a.area);
+    return visible[0]?.area
+      ? visible[0].gallery
+      : (document.querySelector<HTMLElement>(`[data-gallery="${item.id}"]`) ??
+          undefined);
   },
-  { passive: false, capture: true },
-);
+  interact: () => {
+    lastGalleryInteraction = Date.now();
+    scheduleGalleryAutoplay();
+  },
+  navigate: (gallery, direction) => {
+    const item = findPortfolioItemById(gallery.dataset.gallery);
+    if (item)
+      updateGallery(item, (galleryIndexes.get(item.id) ?? 0) + direction);
+  },
+});
 document.addEventListener("pointerdown", (event) => {
   const gallery = (event.target as HTMLElement).closest<HTMLElement>(
     "[data-gallery]",
@@ -547,6 +559,7 @@ document.addEventListener("pointerup", (event) => {
     return;
   }
   suppressGalleryClick = true;
+  lastGalleryInteraction = Date.now();
   const item = findPortfolioItemById(gallery.dataset.gallery);
   if (!item) return;
   updateGallery(
@@ -561,38 +574,6 @@ document.addEventListener("pointercancel", (event) => {
   galleryDrag = undefined;
   scheduleGalleryAutoplay();
 });
-document.addEventListener("keydown", (event) => {
-  if (dialog?.open) return;
-  const item = getActiveGalleryItem();
-  const focusedGallery = (
-    document.activeElement as HTMLElement | null
-  )?.closest<HTMLElement>("[data-gallery]");
-  if (
-    item?.gallery?.length &&
-    focusedGallery?.dataset.gallery === item.id &&
-    (event.key === "ArrowLeft" || event.key === "ArrowRight")
-  ) {
-    event.preventDefault();
-    event.stopPropagation();
-    updateGallery(
-      item,
-      (galleryIndexes.get(item.id) ?? 0) +
-        (event.key === "ArrowRight" ? 1 : -1),
-    );
-    clearGalleryTimer();
-    scheduleGalleryAutoplay();
-    return;
-  }
-  if (event.key === "ArrowLeft") moveCase(-1);
-  if (event.key === "ArrowRight") moveCase(1);
-});
-
-document.addEventListener("pointerover", (event) => {
-  (event.target as HTMLElement)
-    .closest<HTMLElement>("[data-gallery]")
-    ?.focus({ preventScroll: true });
-});
-
 renderSection("projects");
 renderSection("operations");
 renderView();

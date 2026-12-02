@@ -18,6 +18,10 @@ export function renderGalleryMedia(
   const board = (className: string, html: string) =>
     `<div class="evidence-board ${className}"><div class="board-content">${html}</div></div>`;
 
+  if (media.presentation === "park-tour" && media.videoSrc) {
+    return `<div class="park-tour"><div class="park-tour-copy"><span>一座公园，从发现到参与。</span><ol><li><strong>附近发现</strong><p>地图查找 · 公园推荐</p></li><li><strong>了解公园</strong><p>开放信息 · 设施详情</p></li><li><strong>提前看看</strong><p>3D 全景 · 环境预览</p></li></ol></div><video class="gallery-motion" data-gallery-video src="${prefix}${escape(media.videoSrc)}" poster="${prefix}${escape(media.src)}" muted loop playsinline preload="metadata" aria-label="口袋公园原型：导航与公园详情自动循环展示"></video></div>`;
+  }
+
   if (media.presentation === "weibo-event" && media.secondarySrc) {
     return `<div class="weibo-event-pair"><div class="weibo-event-data">${image(media.src, "e法之光话题数据：2022.3 万阅读，热搜第 3 位")}</div>${image(media.secondarySrc, "本人参与网络普法联盟活动的现场照片", "weibo-event-portrait")}</div>`;
   }
@@ -33,7 +37,6 @@ export function renderGalleryMedia(
       "photo-overview",
       `
       <div class="photo-editorial">
-        <span class="board-eyebrow">PHOTOGRAPHY · CONTENT · GROWTH</span>
         <h3>让作品被看见，<br />让喜欢产生连接。</h3>
         <p>毕业季人像 / 户外写真 / 演出记录</p>
         <div class="editorial-number"><strong>100<span>+</span></strong><span>原创笔记<br />从定位到发布，独立完成</span></div>
@@ -43,7 +46,7 @@ export function renderGalleryMedia(
         <div class="photo-crop crop-graduation">${image(asset("works-original.jpg"), "毕业季双人人像")}</div>
         <div class="photo-crop crop-forest">${image(asset("works-original.jpg"), "森林光影写真")}</div>
         <div class="photo-crop crop-portrait">${image(asset("works-original.jpg"), "校园毕业人像")}</div>
-        <span class="contact-sheet-label">SELECTED WORKS / 原创摄影</span>
+        <span class="contact-sheet-label">原创摄影</span>
       </div>`,
     );
   }
@@ -51,7 +54,7 @@ export function renderGalleryMedia(
     return board(
       "photo-performance",
       `
-      <header class="board-heading"><span class="board-eyebrow">ONE NOTE · REAL RESPONSE</span><h3>一篇内容，连接更多人。</h3><p>代表笔记 · 曝光到观看，再到关注</p></header>
+      <header class="board-heading"><h3>一篇内容，连接更多人。</h3><p>代表笔记 · 曝光到观看，再到关注</p></header>
       <div class="photo-key-numbers"><div><span>曝光</span><strong>680,541</strong></div><div><span>观看</span><strong>205,538</strong></div></div>
       <div class="photo-stat-strip"><div><strong>18.9%</strong><span>封面点击率</span></div><div><strong>19.1<span> 秒</span></strong><span>平均观看时长</span></div><div><strong>67<span> 人</span></strong><span>新增粉丝</span></div><div><strong>20.5%</strong><span>完播率</span></div></div>
       <section class="photo-more-feedback" aria-label="另一篇笔记的内容反馈">
@@ -66,7 +69,7 @@ export function renderGalleryMedia(
     return board(
       "photo-diagnosis",
       `
-      <header class="board-heading"><span class="board-eyebrow">READ THE SIGNALS</span><h3>用数据理解，用户为什么停留。</h3></header>
+      <header class="board-heading"><h3>用数据理解，用户为什么停留。</h3></header>
       <div class="diagnosis-layout"><div class="diagnosis-figure">${image(media.src, media.alt)}</div><div class="diagnosis-notes">
         <div><span>封面与选题</span><h4>找到点击理由</h4><p>结合封面、标题与同类表现，识别用户愿意点开的内容。</p></div>
         <div><span>开头与节奏</span><h4>理解用户停留</h4><p>观察前几秒留存和观看时长，调整作品出现的顺序。</p></div>
@@ -78,7 +81,7 @@ export function renderGalleryMedia(
     return board(
       "photo-experiments",
       `
-      <header class="board-heading"><span class="board-eyebrow">MORE THAN ONE HIT</span><h3>不同作品，留下不同的反馈。</h3></header>
+      <header class="board-heading"><h3>不同作品，留下不同的反馈。</h3></header>
       <div class="experiment-grid">
         <article><span class="experiment-label">另一篇代表笔记</span><strong>51.92<span> 万曝光</span></strong><p>12.70 万观看 · 封面点击率 24.5%</p><dl class="experiment-results"><div><dt>平均观看</dt><dd>19.9<span> 秒</span></dd></div><div><dt>新增粉丝</dt><dd>17<span> 人</span></dd></div></dl><span class="experiment-insight">从触达到观看，观察内容吸引力。</span></article>
         <article><span class="experiment-label">互动表现样本</span><strong>392<span> 次点赞</span></strong><p>2887 次播放</p><dl class="experiment-results"><div><dt>收藏</dt><dd>14<span> 次</span></dd></div><div><dt>分享</dt><dd>10<span> 次</span></dd></div></dl><span class="experiment-insight">把点赞、收藏与分享分开看。</span></article>

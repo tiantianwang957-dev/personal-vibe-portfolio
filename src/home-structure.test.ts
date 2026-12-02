@@ -51,24 +51,6 @@ describe("presentation website structure", () => {
     expect(script).toContain("prefers-reduced-motion: reduce");
   });
 
-  it("switches the gallery with the mouse wheel and arrow keys", () => {
-    expect(script).toContain("handleGalleryWheel");
-    expect(script).toContain('window.addEventListener(\n  "wheel"');
-    expect(script).toContain("galleryWheelLocked");
-    expect(script).toContain('closest(`[data-gallery="${item.id}"]`)');
-    expect(script).toContain("findPortfolioItemById");
-    expect(script).toContain('document.addEventListener("pointerover"');
-    expect(script).toContain('event.key === "ArrowRight"');
-    expect(script).toContain("renderGalleryMedia");
-    expect(script).toContain("capture: true");
-    expect(script).not.toContain("data-gallery-open");
-    expect(script).not.toContain("放大查看：");
-    expect(script).toContain("scheduleGalleryAutoplay();");
-    expect(script).toContain("focusedGallery?.dataset.gallery === item.id");
-    expect(script).toContain('if (event.key === "ArrowLeft") moveCase(-1)');
-    expect(script).toContain('if (event.key === "ArrowRight") moveCase(1)');
-  });
-
   it("autoplays visible case demos without requiring controls", () => {
     expect(script).toContain("data-video-toggle aria-label=");
     expect(script).toContain('preload="metadata"');

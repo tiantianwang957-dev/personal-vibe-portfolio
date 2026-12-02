@@ -9,7 +9,7 @@
   <body class="presentation-site">
     <header class="site-header">
       <button class="brand" type="button" data-view="home">
-        WTT / PORTFOLIO
+        WTT <span aria-hidden="true">/</span> 王湉甜
       </button>
       <nav class="desktop-nav" aria-label="主要导航" data-view-navigation>
         <button class="is-active" type="button" data-view="home">首页</button>
@@ -22,12 +22,42 @@
 
     <main class="presentation-stage">
       <section
-        class="stage-panel hero-panel profile-panel is-active"
+        class="stage-panel hero-panel home-studio is-active"
         data-panel="home"
       >
-        <div class="profile-identity">
-          <p class="hero-label">HELLO, I'M / WANG TIANTIAN</p>
-          <figure class="profile-portrait">
+        <div class="studio-intro">
+          <p class="studio-greeting">
+            <span aria-hidden="true">✳</span> 你好，欢迎来到我的创作现场
+          </p>
+          <h1>
+            我是<span>王湉甜<span class="name-dot">。</span></span>
+          </h1>
+          <h2>
+            认真想问题，<br />也亲手把想法<span class="studio-underline"
+              >做出来。</span
+            >
+          </h2>
+          <p class="studio-bio">
+            我喜欢把复杂问题拆清楚，用 AI
+            和原型验证想法，再用内容与运营连接真实用户。产品、摄影、文创，都是我观察世界的方式。
+          </p>
+          <p class="studio-school">首都经济贸易大学 · 2023 级工商管理专业</p>
+          <div class="studio-actions">
+            <button class="primary-button" type="button" data-view="projects">
+              看我做过的项目 <span aria-hidden="true">↗</span>
+            </button>
+            <button
+              class="secondary-button"
+              type="button"
+              data-view="operations"
+            >
+              看我的运营实践 <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+        <div class="studio-board" aria-label="我的产品、创意与运营实践">
+          <div class="studio-orbit" aria-hidden="true"></div>
+          <figure class="studio-portrait">
             <img
               src="./media/profile/portrait.png"
               alt="王湉甜个人照片"
@@ -35,83 +65,58 @@
               height="1275"
               fetchpriority="high"
             />
-            <figcaption>产品思考 × 创意表达 × 运营执行</figcaption>
+            <figcaption>保持好奇，持续动手。</figcaption>
           </figure>
-          <h1>你好，我是<span>王湉甜。</span></h1>
-          <p class="profile-motto">把复杂问题，做成可用的方案。</p>
-          <div class="hero-actions">
-            <button class="primary-button" type="button" data-view="projects">
-              看我的项目 <span aria-hidden="true">→</span>
-            </button>
-            <button
-              class="secondary-button"
-              type="button"
-              data-view="operations"
-            >
-              看运营经历
-            </button>
+          <div class="studio-note note-product">
+            <span aria-hidden="true">↗</span><strong>产品思考</strong>
+            <p>从用户的问题出发</p>
           </div>
-        </div>
-        <div class="profile-details">
-          <header class="profile-intro">
-            <p class="hero-label">ABOUT ME / 个人介绍</p>
-            <h2>从理解用户，<br />到把想法做出来。</h2>
-            <p class="profile-education">
-              首都经济贸易大学 · 2023 级工商管理专业
-            </p>
-            <p>
-              我喜欢把业务问题拆成清晰的产品路径，也习惯亲手验证想法。做过 AI
-              产品与文创项目，参与内容和用户运营，还把摄影爱好发展成了自己的内容账号与服务。
-            </p>
-          </header>
-          <div class="profile-strengths">
-            <article>
-              <span>PRODUCT</span><strong>把目标拆成路径</strong>
-              <p>用户研究、产品架构<br />原型与项目推进</p>
-            </article>
-            <article>
-              <span>AI & BUILD</span><strong>让想法快速可见</strong>
-              <p>AI 工具与 Vibe Coding<br />Demo 验证与迭代</p>
-            </article>
-            <article>
-              <span>CONTENT</span><strong>让内容产生连接</strong>
-              <p>摄影、剪辑、账号运营<br />数据复盘与用户沟通</p>
-            </article>
+          <div class="studio-note note-ai">
+            <span aria-hidden="true">✳</span><strong>AI × 实践</strong>
+            <p>把想法变成可用的原型</p>
           </div>
-          <section class="profile-records" aria-label="竞赛与校园经历">
-            <div class="profile-record-title">
-              <h3>在实践中，积累判断。</h3>
-              <span>SELECTED EXPERIENCE</span>
+          <figure class="studio-photo-note">
+            <div>
+              <img
+                src="./media/photography/works-original.jpg"
+                alt="我拍摄的毕业季人像作品"
+              />
             </div>
-            <div class="profile-record-grid">
-              <article>
-                <span class="profile-record-label">竞赛与项目</span>
-                <ul>
-                  <li>海信 AI 全链路服务闭环 · 全国铜奖</li>
-                  <li>安永 ESG 案例大赛 · 一等奖</li>
-                  <li>北京市企业模拟竞赛决策赛道 · 一等奖</li>
-                  <li>大学生 ESG 创新创业比赛 · 一等奖</li>
-                  <li>GMC 国际企业管理挑战赛 · 二等奖</li>
-                </ul>
-              </article>
-              <article>
-                <span class="profile-record-label">校园与个人实践</span>
-                <ul>
-                  <li>学生会宣传部长 · 摄影剪辑、视觉排版、公众号运营</li>
-                  <li>辩论协会外联部部长 · 赞助沟通与合作推进</li>
-                  <li>ESG 训练营 · 优秀营员</li>
-                  <li>3 项科研创新奖学金</li>
-                  <li>个人摄影账号 · 百余篇原创笔记与约拍服务</li>
-                </ul>
-              </article>
-            </div>
-          </section>
+            <figcaption>镜头里，也有我的观察。</figcaption>
+          </figure>
+          <div class="studio-note note-content">
+            <strong>内容与运营</strong>
+            <p>让作品被看见<br />让喜欢产生连接</p>
+          </div>
+          <span class="studio-spark" aria-hidden="true">✳</span>
         </div>
+        <section class="studio-records" aria-label="竞赛与校园经历">
+          <article>
+            <h3>把热爱，做成一些成绩</h3>
+            <ul>
+              <li>海信 AI 全链路服务闭环 · 全国铜奖</li>
+              <li>安永 ESG 案例大赛 · 一等奖</li>
+              <li>北京市企业模拟竞赛决策赛道 · 一等奖</li>
+              <li>大学生 ESG 创新创业比赛 · 一等奖</li>
+              <li>GMC 国际企业管理挑战赛 · 二等奖</li>
+            </ul>
+          </article>
+          <article>
+            <h3>也在团队和生活里，认真实践</h3>
+            <ul>
+              <li>学生会宣传部长 · 摄影剪辑、视觉排版、公众号运营</li>
+              <li>辩论协会外联部部长 · 赞助沟通与合作推进</li>
+              <li>ESG 训练营 · 优秀营员</li>
+              <li>3 项科研创新奖学金</li>
+              <li>个人摄影账号 · 百余篇原创笔记与约拍服务</li>
+            </ul>
+          </article>
+        </section>
       </section>
 
       <section class="stage-panel case-panel" data-panel="projects">
         <div class="panel-heading">
-          <p class="hero-label">PROJECT EXPERIENCE</p>
+          <p class="hero-label">项目经历</p>
           <p>从用户问题，到可演示、可落地的产品方案。</p>
         </div>
         <div data-slide="projects" aria-live="polite"></div>
@@ -119,7 +124,7 @@
 
       <section class="stage-panel case-panel" data-panel="operations">
         <div class="panel-heading">
-          <p class="hero-label">OPERATION EXPERIENCE</p>
+          <p class="hero-label">运营经历</p>
           <p>内容策略、创作者协同与个人品牌实践。</p>
         </div>
         <div data-slide="operations" aria-live="polite"></div>
@@ -127,7 +132,7 @@
 
       <section class="stage-panel resume-panel" data-panel="resume">
         <div class="resume-copy">
-          <p class="hero-label">RESUME · PROFILE</p>
+          <p class="hero-label">简历与能力</p>
           <h2>王湉甜<br />产品、AI 与运营。</h2>
           <p class="resume-education">
             首都经济贸易大学<br />2023 级 · 工商管理专业
@@ -151,21 +156,21 @@
         </div>
         <div class="resume-board">
           <article>
-            <span>PRODUCT</span><strong>产品与服务设计</strong>
+            <strong>产品与服务设计</strong>
             <p>
               海信售后服务闭环、口袋公园 APP<br />用户研究 · 产品流程 ·
               角色与异常设计
             </p>
           </article>
           <article>
-            <span>AI & BUILD</span><strong>AI 与 Vibe Coding</strong>
+            <strong>AI 与 Vibe Coding</strong>
             <p>
               AIGC 非遗文创、使用率 AI 平台<br />PRD 与原型 · 模型协同 · 交互
               Demo
             </p>
           </article>
           <article>
-            <span>CONTENT & GROWTH</span><strong>运营与增长</strong>
+            <strong>运营与增长</strong>
             <p>微博法律垂类、摄影自媒体<br />活动策划 · 内容生态 · 数据复盘</p>
           </article>
           <p class="resume-download-status">简历 PDF 待补充</p>

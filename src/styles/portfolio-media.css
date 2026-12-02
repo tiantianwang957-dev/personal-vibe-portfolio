@@ -136,24 +136,25 @@
 }
 
 .paired-media {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
   height: 100%;
   min-height: 0;
-  padding: 8px 4%;
-  background: #edf0e5;
+  padding: 0;
+  background: transparent;
 }
 .paired-media img,
 .gallery-slide .paired-media img {
-  width: 100%;
+  width: auto;
+  max-width: calc(50% - 9px);
   height: 100%;
   min-height: 0;
   object-fit: contain;
 }
 .case-image .paired-media {
   max-height: 640px;
-  padding: 20px;
+  padding: 0;
 }
 .case-image .paired-media img {
   max-height: 600px;

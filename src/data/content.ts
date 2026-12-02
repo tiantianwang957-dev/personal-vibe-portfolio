@@ -13,7 +13,8 @@ export interface GalleryItem {
     | "photo-experiments"
     | "weibo-event"
     | "weibo-portraits"
-    | "weibo-slide";
+    | "weibo-slide"
+    | "park-tour";
 }
 
 export interface PortfolioItem {
@@ -356,8 +357,10 @@ export const portfolioItems: PortfolioItem[] = [
     visualLabel: "调研证据 · APP 原型 · 社区共治",
     gallery: [
       {
-        src: "./media/pocket-park/app-navigation.jpeg",
+        src: "./media/pocket-park/app-walkthrough-poster.jpg",
         secondarySrc: "./media/pocket-park/app-information.jpeg",
+        videoSrc: "./media/pocket-park/app-walkthrough.mp4",
+        presentation: "park-tour",
         alt: "团队制作的口袋公园 APP 地图检索、公园详情和三维全景界面",
         caption: "APP 导航与公园信息",
       },
