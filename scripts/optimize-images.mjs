@@ -4,6 +4,7 @@ import {
   readFileSync,
   writeFileSync,
   statSync,
+  existsSync,
 } from "node:fs";
 import { resolve, relative, extname } from "node:path";
 import { execFileSync } from "node:child_process";
@@ -53,31 +54,32 @@ for (const file of readdirSync(media, { recursive: true }).sort()) {
   ];
   const variants = widths.map((width) => {
     const output = resolve(destination, `${stem}-${hash}-${width}.webp`);
-    execFileSync(
-      "ffmpeg",
-      [
-        "-hide_banner",
-        "-loglevel",
-        "error",
-        "-y",
-        "-i",
-        input,
-        "-frames:v",
-        "1",
-        "-vf",
-        `scale=${width}:-1:flags=lanczos`,
-        "-c:v",
-        "libwebp",
-        "-quality",
-        "84",
-        "-compression_level",
-        "6",
-        "-threads",
-        "2",
-        output,
-      ],
-      { windowsHide: true },
-    );
+    if (!existsSync(output))
+      execFileSync(
+        "ffmpeg",
+        [
+          "-hide_banner",
+          "-loglevel",
+          "error",
+          "-y",
+          "-i",
+          input,
+          "-frames:v",
+          "1",
+          "-vf",
+          `scale=${width}:-1:flags=lanczos`,
+          "-c:v",
+          "libwebp",
+          "-quality",
+          "84",
+          "-compression_level",
+          "6",
+          "-threads",
+          "2",
+          output,
+        ],
+        { windowsHide: true },
+      );
     return {
       src: `./${relative(resolve(root, "public"), output).replaceAll("\\", "/")}`,
       width,

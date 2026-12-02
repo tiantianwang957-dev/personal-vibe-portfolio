@@ -19,18 +19,26 @@ describe("responsive media on slow mobile connections", () => {
       for (const variant of image.variants)
         expect(existsSync(resolve("public", variant.src))).toBe(true);
     }
-    const portrait = manifest["./media/profile/portrait.png"].variants[0]!;
-    const collection =
-      manifest["./media/photography/portrait-collection.jpg"].variants[0]!;
-    expect(portrait.bytes + collection.bytes).toBeLessThan(100_000);
-    const html = renderEdition(readFileSync("index.html", "utf8"), "life");
-    const doc = new DOMParser().parseFromString(html, "text/html");
-    for (const image of doc.querySelectorAll<HTMLImageElement>(
-      ".studio-board img",
-    )) {
-      expect(image.getAttribute("srcset")).toContain("480w");
-      expect(image.getAttribute("src")).not.toBeNull();
-      expect(image.getAttribute("width")).not.toBeNull();
+    const award = manifest["./media/profile/award-moment.jpg"].variants[0]!;
+    const life = manifest["./media/profile/life-moments.jpg"].variants[0]!;
+    expect(award.bytes + life.bytes).toBeLessThan(100_000);
+    for (const edition of ["career", "life"] as const) {
+      const html = renderEdition(readFileSync("index.html", "utf8"), edition);
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const images =
+        doc.querySelectorAll<HTMLImageElement>(".studio-board img");
+      expect(images).toHaveLength(2);
+      expect(images[0]!.src).toContain(
+        edition === "career" ? "award-moment" : "life-moments",
+      );
+      expect(images[1]!.src).toContain(
+        edition === "career" ? "life-moments" : "award-moment",
+      );
+      for (const image of images) {
+        expect(image.getAttribute("srcset")).toContain("480w");
+        expect(image.getAttribute("src")).not.toBeNull();
+        expect(image.getAttribute("width")).not.toBeNull();
+      }
     }
   });
 

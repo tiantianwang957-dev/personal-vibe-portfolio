@@ -937,6 +937,48 @@
       }
     ]
   },
+  "./media/profile/award-moment.jpg": {
+    "width": 1024,
+    "height": 1366,
+    "variants": [
+      {
+        "src": "./media/responsive/profile-award-moment-a3fa67ad8b-480.webp",
+        "width": 480,
+        "bytes": 27650
+      },
+      {
+        "src": "./media/responsive/profile-award-moment-a3fa67ad8b-960.webp",
+        "width": 960,
+        "bytes": 64388
+      },
+      {
+        "src": "./media/responsive/profile-award-moment-a3fa67ad8b-1024.webp",
+        "width": 1024,
+        "bytes": 69224
+      }
+    ]
+  },
+  "./media/profile/life-moments.jpg": {
+    "width": 1024,
+    "height": 1366,
+    "variants": [
+      {
+        "src": "./media/responsive/profile-life-moments-9afbb3eb2f-480.webp",
+        "width": 480,
+        "bytes": 25574
+      },
+      {
+        "src": "./media/responsive/profile-life-moments-9afbb3eb2f-960.webp",
+        "width": 960,
+        "bytes": 71902
+      },
+      {
+        "src": "./media/responsive/profile-life-moments-9afbb3eb2f-1024.webp",
+        "width": 1024,
+        "bytes": 77582
+      }
+    ]
+  },
   "./media/profile/portrait.png": {
     "width": 1079,
     "height": 1275,

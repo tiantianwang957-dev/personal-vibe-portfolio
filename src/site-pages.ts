@@ -121,24 +121,36 @@ export function renderLifePage(): string {
 }
 
 export function renderEdition(html: string, edition: SiteEdition): string {
+  const awardPhoto = {
+    src: "./media/profile/award-moment.jpg",
+    alt: "王湉甜手持奖杯的获奖现场照片",
+    caption: "获奖现场",
+  };
+  const lifePhoto = {
+    src: "./media/profile/life-moments.jpg",
+    alt: "王湉甜穿白色外套的两张生活照片",
+    caption: "生活片段",
+  };
+  const [primaryPhoto, secondaryPhoto] =
+    edition === "career" ? [awardPhoto, lifePhoto] : [lifePhoto, awardPhoto];
   let result = html
     .replace('data-edition="career"', `data-edition="${edition}"`)
     .replace("<!-- HOME_INTRO -->", renderHomeIntro(edition))
     .replace(
       "<!-- HOME_PORTRAIT -->",
-      renderImage("./media/profile/portrait.png", "王湉甜个人照片", {
+      renderImage(primaryPhoto.src, primaryPhoto.alt, {
         priority: true,
-        sizes: "(max-width: 600px) 170px, 280px",
+        sizes: "(max-width: 600px) 48vw, 260px",
       }),
     )
+    .replace("<!-- HOME_PORTRAIT_CAPTION -->", primaryPhoto.caption)
     .replace(
-      "<!-- HOME_PHOTOGRAPHY -->",
-      renderImage(
-        "./media/photography/portrait-collection.jpg",
-        "我的摄影作品合集：校园、花树、节日、户外与夜景人像",
-        { sizes: "(max-width: 600px) 140px, 240px" },
-      ),
+      "<!-- HOME_SECONDARY_PHOTO -->",
+      renderImage(secondaryPhoto.src, secondaryPhoto.alt, {
+        sizes: "(max-width: 600px) 36vw, (max-width: 1050px) 220px, 190px",
+      }),
     )
+    .replace("<!-- HOME_SECONDARY_CAPTION -->", secondaryPhoto.caption)
     .replace("<!-- HOME_RECORDS -->", renderHomeRecords())
     .replace(
       "<!-- PROFILE_PAGE -->",

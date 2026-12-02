@@ -70,7 +70,8 @@ describe("presentation website structure", () => {
     const life = renderEdition(home, "life");
     expect(life).toContain("王湉甜的个人主页");
     expect(life).toContain("三个小红书账号");
-    expect(life).toContain('alt="王湉甜个人照片"');
+    expect(life).toContain('alt="王湉甜穿白色外套的两张生活照片"');
+    expect(life).toContain('alt="王湉甜手持奖杯的获奖现场照片"');
   });
 
   it("does not use separate case pages as primary navigation", () => {
