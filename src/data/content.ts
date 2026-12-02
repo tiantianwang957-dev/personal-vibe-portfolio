@@ -43,6 +43,12 @@ export interface PortfolioItem {
     title: string;
     body: string;
     overview?: string;
+    outcome?: {
+      value: string;
+      label: string;
+      context: string;
+      steps: string[];
+    };
     emphasis?: Array<{
       text: string;
       tone: "forest" | "orange" | "mustard";
@@ -662,6 +668,12 @@ export const portfolioItems: PortfolioItem[] = [
         body: "代表笔记获得 680541 次曝光、205538 次观看及 67 位新增粉丝，封面点击率 18.9%。将内容创作、用户沟通与摄影服务连接起来，形成可复用的个人品牌运营经验。",
         overview:
           "代表笔记 68.05 万曝光、20.55 万观看，新增 67 位粉丝；将作品展示连接到用户沟通与摄影服务。",
+        outcome: {
+          value: "67",
+          label: "位新增粉丝",
+          context: "来自一篇代表笔记",
+          steps: ["作品展示", "用户沟通", "摄影服务"],
+        },
         emphasis: [
           { text: "68.05 万曝光", tone: "orange" },
           { text: "摄影服务", tone: "forest" },

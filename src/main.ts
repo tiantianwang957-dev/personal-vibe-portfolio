@@ -156,13 +156,23 @@ function renderCase(
   const [title, subtitle] = item.title.split("｜");
   const highlights = item.story
     .slice(0, usesExpandedStory ? 4 : 3)
-    .map(
-      (entry) => `
-        <li class="${/核心动作|真正做的事情/.test(entry.title) ? "is-core-action" : ""}">
+    .map((entry) => {
+      const outcome = entry.outcome;
+      const body = outcome
+        ? `<div class="story-outcome">
+            <p class="story-outcome-stat"><b>${escapeHtml(outcome.value)}</b><span>${escapeHtml(outcome.label)}</span></p>
+            <p class="story-outcome-context">${escapeHtml(outcome.context)}</p>
+            <div class="story-outcome-flow" aria-label="作品与服务的连接路径">${outcome.steps
+              .map((step) => `<span>${escapeHtml(step)}</span>`)
+              .join('<i aria-hidden="true">→</i>')}</div>
+          </div>`
+        : `<span>${renderStoryBody(entry)}</span>`;
+      return `
+        <li class="${outcome ? "is-outcome" : /核心动作|真正做的事情/.test(entry.title) ? "is-core-action" : ""}">
           <strong>${escapeHtml(entry.title)}</strong>
-          <span>${renderStoryBody(entry)}</span>
-        </li>`,
-    )
+          ${body}
+        </li>`;
+    })
     .join("");
 
   return `

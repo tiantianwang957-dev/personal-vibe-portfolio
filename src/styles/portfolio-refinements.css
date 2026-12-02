@@ -1055,3 +1055,105 @@ a:focus-visible {
     transform: none;
   }
 }
+
+/* Photography: make the evidence and the service outcome easy to scan. */
+.case-photography .experience-copy {
+  font-synthesis: weight;
+}
+.case-photography .result-metrics strong {
+  font: 800 clamp(21px, 1.9vw, 28px) / 1.2 var(--font-sans);
+  letter-spacing: -0.035em;
+}
+.case-photography .result-metrics > li > span {
+  color: #365342;
+  font-weight: 700;
+}
+.presentation-site
+  .experience-page.case-photography
+  .experience-copy
+  .slide-highlights.is-expanded
+  > li {
+  gap: 3px;
+}
+.presentation-site
+  .experience-page.case-photography
+  .experience-copy
+  .slide-highlights.is-expanded
+  > li
+  > strong {
+  margin-bottom: 3px;
+  font: 800 13px / 1.4 var(--font-sans);
+  color: #173f35;
+}
+.case-photography .story-keyword {
+  font-weight: 800;
+}
+.case-photography .story-keyword.is-forest {
+  background: linear-gradient(transparent 55%, #dce7cc 55%);
+}
+.presentation-site
+  .experience-page.case-photography
+  .experience-copy
+  .slide-highlights.is-expanded
+  > .is-outcome {
+  padding: 8px 10px;
+  border-top: 2px solid #ae512e;
+  border-radius: 2px 12px 12px 2px;
+  background: #f4ecdb;
+}
+.case-photography .story-outcome-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  color: #ae512e;
+}
+.case-photography .story-outcome-stat b {
+  font: 800 32px / 1.1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+}
+.case-photography .story-outcome-stat > span {
+  font: 700 12px / 1.4 var(--font-sans);
+  color: #173f35;
+}
+.case-photography .story-outcome-context {
+  margin: 2px 0 7px;
+  font: 400 10px / 1.5 var(--font-sans);
+  color: #625e4f;
+}
+.case-photography .story-outcome-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding-top: 6px;
+  border-top: 1px solid #ded2ba;
+}
+.case-photography .story-outcome-flow span {
+  font: 750 10px / 1.5 var(--font-sans);
+  color: #173f35;
+  white-space: nowrap;
+}
+.case-photography .story-outcome-flow i {
+  font: 400 10px / 1.5 var(--font-sans);
+  color: #ae512e;
+}
+@media (max-width: 600px) {
+  .case-photography .result-metrics strong {
+    font-size: clamp(17px, 4.7vw, 22px);
+  }
+  .presentation-site
+    .experience-page.case-photography
+    .experience-copy
+    .slide-highlights.is-expanded
+    > .is-outcome {
+    padding: 14px;
+  }
+  .case-photography .story-outcome-flow span {
+    font-size: 12px;
+  }
+  .case-photography .story-outcome-context {
+    font-size: 11px;
+  }
+}
