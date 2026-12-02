@@ -66,7 +66,8 @@ describe("presentation website structure", () => {
   });
 
   it("retains the personal introduction and photo area", () => {
-    expect(home).toContain("把复杂问题");
+    expect(home).toContain("你好，我是");
+    expect(home).toContain("三个小红书账号");
     expect(home).toContain('alt="王湉甜个人照片"');
   });
 

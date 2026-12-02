@@ -24,6 +24,21 @@ describe("independently shareable portfolio editions", () => {
     expect(resume.textContent).toContain("5000");
     expect(resume.textContent).toContain("新浪微博");
     expect(resume.querySelectorAll(".resume-entry")).toHaveLength(8);
+    for (const entry of resume.querySelectorAll(".resume-entry")) {
+      expect(entry.querySelectorAll("h5").length).toBeGreaterThan(0);
+      for (const topic of entry.querySelectorAll(".resume-topic")) {
+        expect(topic.querySelectorAll("li").length).toBeGreaterThanOrEqual(2);
+      }
+    }
+    expect(resume.textContent).toContain("Vibe Coding");
+    expect(resume.querySelectorAll(".resume-awards li")).toHaveLength(8);
+    expect(resume.querySelector("[data-open-honors]")).toBeNull();
+    expect(resume.querySelector(".resume-awards")?.textContent).toContain(
+      "全国铜奖",
+    );
+    expect(resume.querySelector(".story-keyword.is-orange")?.textContent).toBe(
+      "4 级权限",
+    );
     expect(
       doc.querySelector('[data-view-navigation] [data-view="resume"]')
         ?.textContent,
@@ -45,6 +60,25 @@ describe("independently shareable portfolio editions", () => {
     expect(profile.textContent).toContain("陶喆");
     expect(profile.textContent).toContain("追星日常");
     expect(profile.querySelector("[data-open-photography]")).not.toBeNull();
+    const accounts = Array.from(
+      profile.querySelectorAll<HTMLAnchorElement>(".account-card"),
+    );
+    expect(accounts).toHaveLength(3);
+    const mappings = [
+      ["咸咸喜欢草莓🥛", "880", "https://xhslink.cn/o/9ogzrEqCeCT"],
+      ["📸咸咸最喜欢草莓🍓", "3,479", "https://xhslink.cn/o/4dPvUjZ4bcR"],
+      ["咸咸呀", "1.4 万", "https://xhslink.cn/o/6iCzGiX2utT"],
+    ];
+    for (const [name, appreciation, href] of mappings) {
+      const account = accounts.find(
+        (item) => item.querySelector("h4")?.textContent === name,
+      )!;
+      expect(account.getAttribute("href")).toBe(href);
+      expect(account.querySelector("dd")?.textContent).toBe(appreciation);
+      expect(account.rel).toContain("noopener");
+    }
+    expect(profile.textContent).not.toContain("私密笔记");
+    expect(profile.textContent).not.toContain("草稿箱");
     expect(doc.querySelector(".dossier-page")).toBeNull();
     expect(doc.body.textContent).not.toContain("4 级权限、6 大模块、31 项功能");
     expect(doc.querySelector(".edition-link")?.getAttribute("data-view")).toBe(
