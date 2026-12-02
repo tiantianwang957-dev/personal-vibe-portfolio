@@ -44,7 +44,7 @@
 }
 .home-studio .studio-intro h2 {
   margin: 0 0 20px;
-  font: 500 clamp(24px, 2.5vw, 38px)/1.4 var(--font-sans);
+  font: 650 clamp(24px, 2.5vw, 38px)/1.4 var(--font-sans);
   letter-spacing: -0.04em;
 }
 .studio-underline {
@@ -53,14 +53,19 @@
 .studio-bio {
   max-width: 465px;
   margin: 0;
-  color: #58665d;
+  color: #485a4d;
   font-size: 13px;
   line-height: 1.9;
 }
+.studio-bio strong {
+  color: #173f35;
+  font-weight: 750;
+}
 .studio-school {
   margin: 12px 0 0;
-  color: #7b846f;
+  color: #53654d;
   font-size: 11px;
+  font-weight: 600;
 }
 .studio-actions {
   display: flex;
@@ -151,7 +156,7 @@
 .studio-note strong {
   display: block;
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 750;
 }
 .studio-note p {
   font-size: 11px;
@@ -187,8 +192,8 @@
   position: absolute;
   right: -1%;
   bottom: 5%;
-  width: 35%;
-  height: 57%;
+  width: 38%;
+  height: auto;
   padding: 7px 7px 25px;
   margin: 0;
   background: #fffdf8;
@@ -197,7 +202,7 @@
   box-shadow: 0 8px 20px #233c2717;
 }
 .studio-photo-note > div {
-  height: 100%;
+  aspect-ratio: 1279 / 1706;
   overflow: hidden;
   position: relative;
   container-type: inline-size;
@@ -205,13 +210,14 @@
 .studio-photo-note img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 53% 55%;
+  object-fit: contain;
+  object-position: center;
   display: block;
 }
 .studio-photo-note figcaption {
   font-size: 9px;
-  color: #677161;
+  color: #42563f;
+  font-weight: 650;
   position: absolute;
   bottom: 7px;
   left: 7px;
@@ -238,8 +244,8 @@
   min-width: 0;
 }
 .studio-records h3 {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 750;
   margin: 0 0 10px;
 }
 .studio-records ul {
@@ -251,9 +257,16 @@
   list-style: none;
 }
 .studio-records li {
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.65;
-  color: #65705e;
+  color: #4c5e4c;
+}
+.studio-records strong {
+  color: #173f35;
+  font-weight: 750;
+}
+.studio-records article:first-child strong {
+  color: #a34826;
 }
 .studio-records li::before {
   content: "·";
@@ -276,6 +289,16 @@
 }
 .home-studio.is-active .studio-board {
   animation-delay: 100ms;
+}
+@media (min-width: 1051px) and (min-aspect-ratio: 4/3) {
+  .studio-photo-note {
+    width: 31%;
+    max-width: 190px;
+    bottom: 1%;
+  }
+  .note-ai {
+    top: -10%;
+  }
 }
 @media (min-width: 1051px) and (min-aspect-ratio: 4/3) and (max-height: 760px) {
   .presentation-site .stage-panel.home-studio {
