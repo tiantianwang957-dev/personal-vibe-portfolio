@@ -68,14 +68,24 @@
             />
             <figcaption>保持好奇，持续动手。</figcaption>
           </figure>
-          <div class="studio-note note-product">
+          <button
+            class="studio-note note-product"
+            type="button"
+            data-jump-case="hisense"
+            aria-label="产品思考：查看海信项目"
+          >
             <span aria-hidden="true">↗</span><strong>产品思考</strong>
-            <p>从用户的问题出发</p>
-          </div>
-          <div class="studio-note note-ai">
+            <span class="note-copy">从用户的问题出发</span>
+          </button>
+          <button
+            class="studio-note note-ai"
+            type="button"
+            data-jump-case="usage-platform"
+            aria-label="AI 实践：查看使用率平台"
+          >
             <span aria-hidden="true">✳</span><strong>AI × 实践</strong>
-            <p>把想法变成可用的原型</p>
-          </div>
+            <span class="note-copy">把想法变成可用的原型</span>
+          </button>
           <figure class="studio-photo-note">
             <div>
               <img
@@ -87,10 +97,15 @@
             </div>
             <figcaption>我的镜头，装得下很多种故事。</figcaption>
           </figure>
-          <div class="studio-note note-content">
+          <button
+            class="studio-note note-content"
+            type="button"
+            data-jump-case="weibo"
+            aria-label="内容与运营：查看微博经历"
+          >
             <strong>内容与运营</strong>
-            <p>让作品被看见<br />让喜欢产生连接</p>
-          </div>
+            <span class="note-copy">让作品被看见<br />让喜欢产生连接</span>
+          </button>
           <span class="studio-spark" aria-hidden="true">✳</span>
         </div>
         <section class="studio-records" aria-label="竞赛与校园经历">
@@ -163,6 +178,13 @@
         <div class="resume-board">
           <article>
             <strong>产品与服务设计</strong>
+            <button
+              type="button"
+              class="resume-case-link"
+              data-jump-case="hisense"
+            >
+              查看案例 ↗
+            </button>
             <p>
               <b>海信售后服务闭环、口袋公园 APP</b><br />用户研究 · 产品流程 ·
               角色与异常设计
@@ -170,6 +192,13 @@
           </article>
           <article>
             <strong>AI 与 Vibe Coding</strong>
+            <button
+              type="button"
+              class="resume-case-link"
+              data-jump-case="aigc"
+            >
+              查看案例 ↗
+            </button>
             <p>
               <b>AIGC 非遗文创、使用率 AI 平台</b><br />PRD 与原型 · 模型协同 ·
               交互 Demo
@@ -177,6 +206,13 @@
           </article>
           <article>
             <strong>运营与增长</strong>
+            <button
+              type="button"
+              class="resume-case-link"
+              data-jump-case="photography"
+            >
+              查看案例 ↗
+            </button>
             <p>
               <b>微博法律垂类、摄影自媒体</b><br />活动策划 · 内容生态 ·
               数据复盘
@@ -188,12 +224,16 @@
     </main>
 
     <div class="case-controls" data-case-controls hidden>
+      <nav class="case-index" data-case-index aria-label="直接选择案例"></nav>
       <button type="button" data-previous aria-label="上一个案例">←</button>
       <span data-page-count>01 / 04</span>
       <button type="button" data-next aria-label="下一个案例">→</button>
     </div>
 
     <dialog class="case-dialog" data-case-dialog>
+      <div class="dialog-reading-progress" aria-hidden="true">
+        <span></span>
+      </div>
       <div class="dialog-shell">
         <button
           class="dialog-close"

@@ -31,7 +31,13 @@ describe("presentation website structure", () => {
   it("opens full cases in an in-page dialog", () => {
     expect(home).toContain("data-case-dialog");
     expect(home).toContain("data-dialog-content");
-    expect(script).toContain("showModal()");
+    expect(script).toContain("bindCaseDialog");
+    expect(
+      readFileSync(
+        new URL("./portfolio-interactions.ts", import.meta.url),
+        "utf8",
+      ),
+    ).toContain("showModal()");
     expect(script).toContain("[data-open-case]");
     expect(script).toContain("case-study-nav");
     expect(script).toContain("caseDetails");

@@ -1,0 +1,36 @@
+/* One title weight across all page, gallery and case-reading surfaces. */
+:root {
+  --title-weight: 800;
+}
+body.presentation-site
+  .presentation-stage
+  .stage-panel
+  :is(h1, h2, h3, h4, h5, h6),
+body.presentation-site .case-dialog :is(h1, h2, h3, h4, h5, h6),
+body .case-page :is(h1, h2, h3, h4, h5, h6),
+body.presentation-site .home-studio h1 > span,
+body.presentation-site .experience-page .experience-copy h2 .case-subtitle {
+  font-weight: var(--title-weight);
+}
+body
+  :is(
+    .gallery-caption,
+    .studio-note strong,
+    .park-tour-copy > span,
+    .park-tour-copy strong,
+    .photo-more-feedback header > strong,
+    .resume-board article > strong,
+    .case-image figcaption strong,
+    .case-video figcaption strong,
+    .case-composition figcaption strong,
+    .case-visual-gallery > figure > figcaption,
+    .case-study-nav > p,
+    .responsibility > span,
+    .panel-heading .hero-label,
+    .story-grid h2
+  ) {
+  font-weight: var(--title-weight);
+}
+body.presentation-site .desktop-nav button {
+  font-weight: 800;
+}

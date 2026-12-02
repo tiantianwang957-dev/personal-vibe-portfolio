@@ -158,12 +158,13 @@
   font-size: 17px;
   font-weight: 750;
 }
-.studio-note p {
+.studio-note .note-copy {
+  display: block;
   font-size: 11px;
   margin: 6px 0 0;
   line-height: 1.6;
 }
-.studio-note > span {
+.studio-note > span[aria-hidden] {
   display: block;
   font-size: 28px;
   line-height: 1;
@@ -402,10 +403,10 @@
   .studio-note strong {
     font-size: 14px;
   }
-  .studio-note p {
+  .studio-note .note-copy {
     font-size: 9px;
   }
-  .studio-note > span {
+  .studio-note > span[aria-hidden] {
     font-size: 23px;
   }
   .studio-photo-note figcaption {

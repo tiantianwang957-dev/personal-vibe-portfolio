@@ -4,6 +4,12 @@ import "./styles/portfolio-refinements.css";
 import "./styles/home-studio.css";
 import "./styles/park-preview.css";
 import "./styles/portfolio-motion.css";
+import "./styles/portfolio-typography.css";
+import {
+  animateArrival,
+  bindNavigationIndicator,
+  bindCaseDialog,
+} from "./portfolio-interactions";
 import { bindGalleryControls } from "./gallery-controls";
 import { observeGalleryMotion, renderGalleryMedia } from "./gallery-media";
 import { getItems, type PortfolioItem, type Section } from "./data/content";
@@ -48,6 +54,12 @@ const dialogClose = document.querySelector<HTMLButtonElement>(
   "[data-dialog-close]",
 );
 const galleryIndexes = new Map<string, number>();
+const pausedGalleries = new Set<string>();
+const caseIndex = document.querySelector<HTMLElement>("[data-case-index]");
+const navigationMotion = bindNavigationIndicator(
+  document.querySelector<HTMLElement>("[data-view-navigation]")!,
+);
+const dialogMotion = dialog ? bindCaseDialog(dialog) : undefined;
 let galleryTimer: number | undefined;
 let galleryDrag:
   { gallery: HTMLElement; pointerId: number; startX: number } | undefined;
@@ -87,7 +99,7 @@ function renderGallery(item: PortfolioItem): string {
   return `
     <div class="case-gallery" data-gallery="${escapeHtml(item.id)}" tabindex="0" aria-roledescription="轮播图" aria-label="${escapeHtml(item.title)}项目图片；使用鼠标滚轮、左右拖动或键盘方向键切换">
       <div class="gallery-viewport"><div class="gallery-track">${slides}</div></div>
-      <div class="gallery-footer"><div class="gallery-dots">${dots}</div><strong class="gallery-caption" data-gallery-caption>${escapeHtml(item.gallery[0]!.caption)}</strong><span class="gallery-count" data-gallery-count>01 / ${twoDigits(item.gallery.length)}</span></div>
+      <div class="gallery-footer"><div class="gallery-dots">${dots}</div><strong class="gallery-caption" data-gallery-caption>${escapeHtml(item.gallery[0]!.caption)}</strong><div class="gallery-status"><span class="gallery-count" data-gallery-count>01 / ${twoDigits(item.gallery.length)}</span><button class="gallery-autoplay" type="button" data-gallery-autoplay aria-label="${pausedGalleries.has(item.id) ? "继续自动轮播" : "暂停自动轮播"}" aria-pressed="${pausedGalleries.has(item.id)}">${pausedGalleries.has(item.id) ? "▶" : "Ⅱ"}</button></div></div>
     </div>`;
 }
 
@@ -210,7 +222,7 @@ function updateGallery(item: PortfolioItem, nextIndex: number): void {
   if (!gallery) return;
   gallery
     .querySelector<HTMLElement>(".gallery-track")
-    ?.style.setProperty("transform", `translateX(-${index * 100}%)`);
+    ?.style.setProperty("--gallery-offset", `-${index * 100}%`);
   gallery
     .querySelectorAll<HTMLElement>(".gallery-slide")
     .forEach((slide, slideIndex) => {
@@ -247,6 +259,7 @@ function scheduleGalleryAutoplay(): void {
   const item = getActiveGalleryItem();
   if (
     !item?.gallery?.length ||
+    pausedGalleries.has(item.id) ||
     dialog?.open ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
   )
@@ -298,6 +311,30 @@ function updateChrome(): void {
     const section = state.view as Section;
     const items = getItems(section);
     const index = state.indexes[section];
+    if (caseIndex) {
+      if (caseIndex.dataset.section !== section) {
+        const names: Record<string, string> = {
+          hisense: "海信 AI",
+          aigc: "AIGC 文创",
+          "usage-platform": "使用率平台",
+          "pocket-park": "口袋公园",
+          weibo: "微博运营",
+          photography: "摄影运营",
+        };
+        caseIndex.innerHTML = items
+          .map(
+            (item, number) =>
+              `<button type="button" data-jump-case="${item.id}" aria-label="切换至${escapeHtml(item.title)}"><span>${twoDigits(number + 1)}</span>${names[item.id]}</button>`,
+          )
+          .join("");
+        caseIndex.dataset.section = section;
+      }
+      caseIndex
+        .querySelectorAll<HTMLButtonElement>("button")
+        .forEach((button, number) =>
+          button.setAttribute("aria-current", String(number === index)),
+        );
+    }
     if (pageCount) {
       pageCount.textContent = `${twoDigits(index + 1)} / ${twoDigits(items.length)}`;
     }
@@ -312,6 +349,7 @@ function updateChrome(): void {
     resume: "简历 · 01",
   };
   if (headerStatus) headerStatus.textContent = labels[state.view];
+  requestAnimationFrame(navigationMotion.sync);
 }
 
 function renderView(): void {
@@ -342,8 +380,12 @@ function renderView(): void {
 }
 
 function selectView(view: View): void {
+  const order: View[] = ["home", "projects", "operations", "resume"];
+  const direction = Math.sign(order.indexOf(view) - order.indexOf(state.view));
   state.view = view;
   renderView();
+  if (direction)
+    animateArrival(document.querySelector(`[data-panel="${view}"]`), direction);
   if (window.matchMedia("(max-width: 850px)").matches) {
     requestAnimationFrame(() => {
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -355,17 +397,36 @@ function moveCase(direction: number): void {
   if (state.view !== "projects" && state.view !== "operations") return;
   const items = getItems(state.view);
   const current = state.indexes[state.view];
-  state.indexes[state.view] = Math.max(
-    0,
-    Math.min(items.length - 1, current + direction),
-  );
-  renderSection(state.view);
-  updateChrome();
-  setupActiveGallery();
+  const target = Math.max(0, Math.min(items.length - 1, current + direction));
+  if (target !== current) jumpToCase(items[target]!.id);
   const activePanel = document.querySelector<HTMLElement>(
     `[data-panel="${state.view}"]`,
   );
   if (activePanel) activePanel.scrollTop = 0;
+}
+
+function jumpToCase(id: string): void {
+  const item = findPortfolioItemById(id);
+  if (!item) return;
+  const section = item.section;
+  const index = getItems(section).findIndex((entry) => entry.id === id);
+  const direction = Math.sign(index - state.indexes[section]) || 1;
+  state.indexes[section] = index;
+  if (state.view !== section) selectView(section);
+  else {
+    renderSection(section);
+    updateChrome();
+    setupActiveGallery();
+  }
+  const article = document.querySelector<HTMLElement>(`.case-${id}`);
+  const desktop = window.matchMedia(
+    "(min-width: 1051px) and (min-aspect-ratio: 4/3)",
+  ).matches;
+  if (desktop) animateArrival(article, direction);
+  else
+    requestAnimationFrame(() =>
+      article?.scrollIntoView({ behavior: "instant", block: "start" }),
+    );
 }
 
 function setupCaseVideos(): void {
@@ -401,7 +462,7 @@ function setupCaseVideos(): void {
   videos.forEach((video) => videoObserver?.observe(video));
 }
 
-function openCase(item: PortfolioItem): void {
+function openCase(item: PortfolioItem, trigger?: HTMLElement): void {
   if (!dialog || !dialogContent) return;
   const detail = caseDetails[item.id];
   if (!detail) return;
@@ -445,7 +506,7 @@ function openCase(item: PortfolioItem): void {
     </div></div>`;
   clearGalleryTimer();
   dialog.setAttribute("aria-labelledby", "case-dialog-title");
-  dialog.showModal();
+  dialogMotion?.open(trigger);
   observeGalleryMotion();
   requestAnimationFrame(setupCaseVideos);
 }
@@ -457,7 +518,7 @@ viewButtons.forEach((button) => {
 });
 previous?.addEventListener("click", () => moveCase(-1));
 next?.addEventListener("click", () => moveCase(1));
-dialogClose?.addEventListener("click", () => dialog?.close());
+dialogClose?.addEventListener("click", () => dialogMotion?.close());
 dialog?.addEventListener("close", () => {
   videoObserver?.disconnect();
   scheduleGalleryAutoplay();
@@ -466,10 +527,15 @@ dialog?.addEventListener("close", () => {
     .forEach((video) => video.pause());
 });
 dialog?.addEventListener("click", (event) => {
-  if (event.target === dialog) dialog.close();
+  if (event.target === dialog) dialogMotion?.close();
 });
 document.addEventListener("click", (event) => {
   const target = event.target as HTMLElement;
+  const jump = target.closest<HTMLButtonElement>("[data-jump-case]");
+  if (jump) {
+    jumpToCase(jump.dataset.jumpCase!);
+    return;
+  }
   const gallery = target.closest<HTMLElement>("[data-gallery]");
   if (gallery) {
     if (suppressGalleryClick) {
@@ -478,6 +544,23 @@ document.addEventListener("click", (event) => {
     }
     const item = findPortfolioItemById(gallery.dataset.gallery);
     if (item?.gallery?.length) {
+      state.indexes[item.section] = getItems(item.section).findIndex(
+        (entry) => entry.id === item.id,
+      );
+      if (target.closest("[data-gallery-autoplay]")) {
+        if (pausedGalleries.has(item.id)) pausedGalleries.delete(item.id);
+        else pausedGalleries.add(item.id);
+        const toggle = gallery.querySelector<HTMLButtonElement>(
+          "[data-gallery-autoplay]",
+        )!;
+        const paused = pausedGalleries.has(item.id);
+        toggle.setAttribute(
+          "aria-label",
+          paused ? "继续自动轮播" : "暂停自动轮播",
+        );
+        toggle.setAttribute("aria-pressed", String(paused));
+        toggle.textContent = paused ? "▶" : "Ⅱ";
+      }
       const dot = target.closest<HTMLButtonElement>("[data-gallery-dot]");
       if (dot) {
         lastGalleryInteraction = Date.now();
@@ -492,7 +575,7 @@ document.addEventListener("click", (event) => {
   const item = [...getItems("projects"), ...getItems("operations")].find(
     (entry) => entry.id === button.dataset.openCase,
   );
-  if (item) openCase(item);
+  if (item) openCase(item, button);
 });
 bindGalleryControls({
   disabled: () => Boolean(dialog?.open),
@@ -520,7 +603,12 @@ bindGalleryControls({
       : (document.querySelector<HTMLElement>(`[data-gallery="${item.id}"]`) ??
           undefined);
   },
-  interact: () => {
+  interact: (gallery) => {
+    const item = findPortfolioItemById(gallery.dataset.gallery);
+    if (item)
+      state.indexes[item.section] = getItems(item.section).findIndex(
+        (entry) => entry.id === item.id,
+      );
     lastGalleryInteraction = Date.now();
     scheduleGalleryAutoplay();
   },
@@ -534,8 +622,7 @@ document.addEventListener("pointerdown", (event) => {
   const gallery = (event.target as HTMLElement).closest<HTMLElement>(
     "[data-gallery]",
   );
-  if (!gallery || (event.target as HTMLElement).closest("[data-gallery-dot]"))
-    return;
+  if (!gallery || (event.target as HTMLElement).closest("button, a")) return;
   galleryDrag = {
     gallery,
     pointerId: event.pointerId,
@@ -545,12 +632,19 @@ document.addEventListener("pointerdown", (event) => {
   gallery.classList.add("is-dragging");
   clearGalleryTimer();
 });
+
+document.addEventListener("pointermove", (event) => {
+  if (!galleryDrag || galleryDrag.pointerId !== event.pointerId) return;
+  const delta = Math.max(-56, Math.min(56, event.clientX - galleryDrag.startX));
+  galleryDrag.gallery.style.setProperty("--drag-offset", `${delta}px`);
+});
 document.addEventListener("pointerup", (event) => {
   if (!galleryDrag || galleryDrag.pointerId !== event.pointerId) return;
   const { gallery, startX } = galleryDrag;
   const delta = event.clientX - startX;
   galleryDrag = undefined;
   gallery.classList.remove("is-dragging");
+  gallery.style.removeProperty("--drag-offset");
   if (gallery.hasPointerCapture(event.pointerId))
     gallery.releasePointerCapture(event.pointerId);
   if (Math.abs(delta) < 45) {
@@ -570,6 +664,7 @@ document.addEventListener("pointerup", (event) => {
 document.addEventListener("pointercancel", (event) => {
   if (!galleryDrag || galleryDrag.pointerId !== event.pointerId) return;
   galleryDrag.gallery.classList.remove("is-dragging");
+  galleryDrag.gallery.style.removeProperty("--drag-offset");
   galleryDrag = undefined;
   scheduleGalleryAutoplay();
 });
