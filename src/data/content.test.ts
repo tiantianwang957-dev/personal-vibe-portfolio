@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { getItem, getItems, portfolioItems } from "./content";
 import { caseDetails } from "./case-details";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { renderGalleryMedia } from "../gallery-media";
 
 describe("portfolio content", () => {
   it("keeps four projects in the confirmed order", () => {
@@ -137,9 +140,28 @@ describe("portfolio content", () => {
     expect(caseDetails["pocket-park"]?.evidence).toContain("3D 改造模型");
     expect(
       caseDetails["pocket-park"]?.sections.filter(
-        (entry) =>
-          typeof entry.media === "object" && entry.media.type === "image",
+        (entry) => typeof entry.media === "object",
       ),
     ).toHaveLength(4);
+    for (const page of pocketPark!.gallery!.slice(0, 3)) {
+      expect(page.videoSrc).toMatch(/walkthrough\.mp4$/);
+      expect(page.tour?.steps).toHaveLength(3);
+    }
+  });
+
+  it("resolves every displayed gallery image and motion asset", () => {
+    for (const item of portfolioItems) {
+      for (const media of item.gallery ?? []) {
+        const html = renderGalleryMedia(media);
+        for (const match of html.matchAll(
+          /(?:src|poster)="(\.\/media\/[^\"]+)"/g,
+        )) {
+          expect(
+            existsSync(resolve("public", match[1]!)),
+            `${item.id}: ${match[1]}`,
+          ).toBe(true);
+        }
+      }
+    }
   });
 });

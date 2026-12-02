@@ -2,6 +2,7 @@ import "./styles/main.css";
 import "./styles/portfolio-media.css";
 import "./styles/portfolio-refinements.css";
 import "./styles/park-preview.css";
+import "./styles/portfolio-motion.css";
 import { getItem } from "./data/content";
 import { observeGalleryMotion, renderGalleryMedia } from "./gallery-media";
 

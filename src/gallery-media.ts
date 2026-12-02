@@ -18,18 +18,27 @@ export function renderGalleryMedia(
   const board = (className: string, html: string) =>
     `<div class="evidence-board ${className}"><div class="board-content">${html}</div></div>`;
 
-  if (media.presentation === "park-tour" && media.videoSrc) {
-    return `<div class="park-tour"><div class="park-tour-copy"><span>一座公园，从发现到参与。</span><ol><li><strong>附近发现</strong><p>地图查找 · 公园推荐</p></li><li><strong>了解公园</strong><p>开放信息 · 设施详情</p></li><li><strong>提前看看</strong><p>3D 全景 · 环境预览</p></li></ol></div><video class="gallery-motion" data-gallery-video src="${prefix}${escape(media.videoSrc)}" poster="${prefix}${escape(media.src)}" muted loop playsinline preload="metadata" aria-label="口袋公园原型：导航与公园详情自动循环展示"></video></div>`;
+  if (media.presentation === "park-tour" && media.videoSrc && media.tour) {
+    const steps = media.tour.steps
+      .map(
+        (step) =>
+          `<li><strong>${escape(step.title)}</strong><p>${escape(step.detail)}</p></li>`,
+      )
+      .join("");
+    return `<div class="park-tour"><div class="park-tour-copy"><span>${escape(media.tour.intro)}</span><ol>${steps}</ol></div><video class="gallery-motion" data-gallery-video src="${prefix}${escape(media.videoSrc)}" poster="${prefix}${escape(media.src)}" muted loop playsinline preload="metadata" aria-label="${escape(media.alt)}自动循环展示"></video></div>`;
   }
 
   if (media.presentation === "weibo-event" && media.secondarySrc) {
     return `<div class="weibo-event-pair"><div class="weibo-event-data">${image(media.src, "e法之光话题数据：2022.3 万阅读，热搜第 3 位")}</div>${image(media.secondarySrc, "本人参与网络普法联盟活动的现场照片", "weibo-event-portrait")}</div>`;
   }
   if (media.presentation === "weibo-portraits" && media.secondarySrc) {
-    return `<div class="weibo-portrait-pair"><div class="weibo-portrait-panel">${image(media.src, media.alt)}<span>跨领域联合普法活动</span></div><div class="weibo-portrait-panel">${image(media.secondarySrc, "律师说法话题页：17.4 亿阅读、92.5 万讨论、423.2 万互动")}<span>律师说法 · 话题运营数据</span></div></div>`;
+    return `<div class="weibo-portrait-pair"><div class="weibo-portrait-panel">${image(media.src, media.alt)}<span>跨领域普法活动</span></div><div class="weibo-portrait-panel">${image(media.secondarySrc, "律师说法话题页：17.4 亿阅读、92.5 万讨论、423.2 万互动")}<span>律师说法话题运营</span></div>${media.tertiarySrc ? `<div class="weibo-portrait-panel">${image(media.tertiarySrc, "李浩源参与普法知识竞答的号召海报")}<span>KOL 普法内容联动</span></div>` : ""}</div>`;
   }
   if (media.presentation === "weibo-slide") {
     return `<div class="weibo-slide-page">${image(media.src, media.alt)}</div>`;
+  }
+  if (media.presentation === "photo-series" && media.secondarySrc) {
+    return `<div class="photo-series"><div class="photo-sheet">${image(media.src, media.alt)}</div><div class="photo-sheet">${image(media.secondarySrc, media.alt + "，第二组")}</div></div>`;
   }
 
   if (media.presentation === "photo-overview") {
@@ -38,15 +47,14 @@ export function renderGalleryMedia(
       `
       <div class="photo-editorial">
         <h3>让作品被看见，<br />让喜欢产生连接。</h3>
-        <p>毕业季人像 / 户外写真 / 演出记录</p>
+        <p>毕业季 / 四季人像 / 氛围写真</p>
         <div class="editorial-number"><strong>100<span>+</span></strong><span>原创笔记<br />从定位到发布，独立完成</span></div>
         <div class="editorial-path"><span>发现需求</span><i>→</i><span>创作内容</span><i>→</i><span>约拍服务</span></div>
       </div>
-      <div class="photo-contact-sheet" aria-label="原创摄影作品拼贴">
-        <div class="photo-crop crop-graduation">${image(asset("works-original.jpg"), "毕业季双人人像")}</div>
-        <div class="photo-crop crop-forest">${image(asset("works-original.jpg"), "森林光影写真")}</div>
-        <div class="photo-crop crop-portrait">${image(asset("works-original.jpg"), "校园毕业人像")}</div>
-        <span class="contact-sheet-label">原创摄影</span>
+      <div class="photo-contact-sheet photo-selected" aria-label="原创毕业季摄影作品">
+        <div class="selected-photo selected-photo-blue">${image(media.src, media.alt)}</div>
+        <div class="selected-photo selected-photo-light">${image(media.secondarySrc ?? asset("graduation-light.jpg"), "校园树影中的红裙人像摄影作品")}</div>
+        <span class="contact-sheet-label">镜头里的光，也成为被看见的内容。</span>
       </div>`,
     );
   }

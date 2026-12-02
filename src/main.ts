@@ -3,6 +3,7 @@ import "./styles/portfolio-media.css";
 import "./styles/portfolio-refinements.css";
 import "./styles/home-studio.css";
 import "./styles/park-preview.css";
+import "./styles/portfolio-motion.css";
 import { bindGalleryControls } from "./gallery-controls";
 import { observeGalleryMotion, renderGalleryMedia } from "./gallery-media";
 import { getItems, type PortfolioItem, type Section } from "./data/content";

@@ -1,0 +1,109 @@
+/* A little movement around the work; the work itself stays readable. */
+body.presentation-site {
+  background: #f6f5ed;
+}
+.presentation-site .experience-page {
+  border-color: #dfe3d8;
+  border-radius: 18px;
+  box-shadow: 0 12px 32px #173f3506;
+}
+.presentation-site .experience-page .case-kicker > span {
+  border: 0;
+  border-radius: 20px;
+  padding: 5px 10px;
+  background: #e8eee2;
+  color: #45644c;
+}
+.presentation-site .desktop-nav button {
+  transition:
+    color 180ms,
+    background 180ms;
+  border-radius: 8px 8px 0 0;
+}
+.presentation-site .desktop-nav button:hover {
+  background: #e8eee255;
+}
+.gallery-viewport {
+  border-radius: 10px;
+}
+.presentation-site .experience-copy .slide-highlights .is-core-action {
+  border-radius: 2px 14px 14px 2px;
+}
+.studio-photo-note::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 36%;
+  height: 17px;
+  top: -6px;
+  left: 32%;
+  background: #c5d8b9a8;
+  transform: rotate(-4deg);
+}
+.studio-portrait,
+.studio-photo-note,
+.studio-note {
+  transition:
+    translate 400ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 400ms;
+}
+@keyframes studio-breathe {
+  0%,
+  100% {
+    scale: 1;
+    rotate: -2deg;
+  }
+  50% {
+    scale: 1.025;
+    rotate: 2deg;
+  }
+}
+@keyframes studio-paper-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+@keyframes gallery-reveal {
+  from {
+    opacity: 0.3;
+    scale: 0.985;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-studio.is-active .studio-orbit {
+    animation: studio-breathe 18s ease-in-out infinite;
+  }
+  .home-studio.is-active .studio-photo-note {
+    animation: studio-paper-float 7s ease-in-out infinite;
+  }
+  .gallery-slide.is-current > :first-child {
+    animation: gallery-reveal 500ms ease both;
+  }
+  .studio-actions button > span {
+    display: inline-block;
+    transition: translate 250ms ease;
+  }
+  .studio-actions button:hover > span {
+    translate: 3px -2px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .studio-note:hover,
+  .studio-portrait:hover {
+    translate: 0 -5px;
+    box-shadow: 0 16px 26px #173f3518;
+  }
+}
+@media (max-width: 600px) {
+  .presentation-site .experience-page {
+    border-radius: 14px;
+  }
+}

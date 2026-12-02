@@ -59,6 +59,17 @@ const weiboMedia = (
   description,
 });
 
+const parkMedia = (
+  index: number,
+  title: string,
+  description: string,
+): CaseCompositionMedia => ({
+  type: "composition",
+  gallery: getItem("pocket-park")!.gallery![index]!,
+  title,
+  description,
+});
+
 export interface CaseDetail {
   status: string;
   responsibility: string;
@@ -551,14 +562,11 @@ export const caseDetails: Record<string, CaseDetail> = {
             "健身器材使用说明、注意事项与八段锦等运动建议",
             "绿色积分商城承接参与激励，社区共治模块闭环问题与建议反馈",
           ],
-          media: {
-            type: "image",
-            src: "./media/pocket-park/app-navigation.jpeg",
-            secondarySrc: "./media/pocket-park/app-information.jpeg",
-            alt: "口袋公园 APP 地图导航、公园详情与三维全景界面",
-            title: "居民端：发现与了解附近公园",
-            description: "将 LBS 导航、公园信息和三维展示放进同一条发现链路。",
-          },
+          media: parkMedia(
+            0,
+            "居民端：发现与了解附近公园",
+            "将 LBS 导航、公园信息和三维展示放进同一条发现链路。",
+          ),
         },
       ),
       section(
@@ -567,15 +575,11 @@ export const caseDetails: Record<string, CaseDetail> = {
         "APP 不是终点，而是居民参与和管理反馈的接口",
         "产品之外，报告还提出卫生与设施维护、主题活动、生态科普、大学生志愿参与和社区宣传等协作机制。核心是让居民提出问题后能看到处理结果，让活动和维护形成长期循环。",
         {
-          media: {
-            type: "image",
-            src: "./media/pocket-park/app-feedback.jpeg",
-            secondarySrc: "./media/pocket-park/app-profile.jpeg",
-            alt: "口袋公园 APP 意见反馈中心与个人中心界面",
-            title: "社区共治：问题提交与结果回应",
-            description:
-              "居民提交问题或建议，管理人员回应处理状态，形成可见闭环。",
-          },
+          media: parkMedia(
+            2,
+            "社区共治：问题提交与个人管理",
+            "动态查看意见反馈与个人中心原型，了解问题提交、参与记录和积分管理入口。",
+          ),
         },
       ),
       section(
@@ -766,7 +770,7 @@ export const caseDetails: Record<string, CaseDetail> = {
           media: photographyMedia(
             0,
             "摄影作品与内容定位",
-            "从原始笔记中提取代表作品，展示毕业季、人像与户外场景。",
+            "用毕业季真实作品展示拍摄风格，连接作品内容与约拍服务。",
           ),
         },
       ),
@@ -782,14 +786,11 @@ export const caseDetails: Record<string, CaseDetail> = {
             "内容制作：完成拍摄、选片、修图或剪辑，统一作品呈现。",
             "发布与跟进：观察点击、观看、评论和私信，积累下一轮内容线索。",
           ],
-          media: {
-            type: "image",
-            src: "./media/photography/cover-diagnosis.png",
-            alt: "内容诊断样本：封面点击率 24.6%、互动数 1394、涨粉 17、平均观看时长 8.6 秒",
-            title: "封面与内容反馈｜另一篇笔记的诊断",
-            description:
-              "封面点击率 24.6%，互动 1394 次，新增 17 位粉丝；结合各项表现寻找下一轮内容调整方向。",
-          },
+          media: photographyMedia(
+            1,
+            "毕业季：蓝天与树影",
+            "同一组毕业季主题，用开阔的蓝天和树影中的光线呈现不同人物状态。",
+          ),
         },
       ),
       section(
@@ -806,6 +807,11 @@ export const caseDetails: Record<string, CaseDetail> = {
             "拍摄服务",
             "内容复盘",
           ],
+          media: photographyMedia(
+            2,
+            "四季人像：银杏与花树",
+            "用秋日银杏、春日花树与校园环境组织写真主题，让用户直观看到不同场景的成片效果。",
+          ),
         },
       ),
       section(
@@ -821,7 +827,7 @@ export const caseDetails: Record<string, CaseDetail> = {
             "迭代：把数据和用户反馈带回下一轮拍摄、封面与文案。",
           ],
           media: photographyMedia(
-            2,
+            5,
             "平台诊断与复盘重点",
             "这组诊断对应单独一篇笔记，展示封面、开头留存与互动的不同信号。",
           ),
@@ -838,6 +844,11 @@ export const caseDetails: Record<string, CaseDetail> = {
             "通过用户反馈反向调整内容和服务表达。",
             "独立承担内容制作、用户沟通和拍摄交付，积累从获客到履约的完整经验。",
           ],
+          media: photographyMedia(
+            3,
+            "氛围写真与更多作品",
+            "室内暖光与不同场景的人像合集，用真实成片帮助用户判断风格与拍摄需求。",
+          ),
         },
       ),
       section(
@@ -847,7 +858,7 @@ export const caseDetails: Record<string, CaseDetail> = {
         "一篇代表笔记获得 680541 次曝光、205538 次观看，封面点击率 18.9%，平均观看时长 19.1 秒，完播率 20.5%，带来 67 位新增粉丝。另一篇笔记获得 519217 次曝光、126972 次观看，封面点击率 24.5%。",
         {
           media: photographyMedia(
-            1,
+            4,
             "代表表现与其他内容反馈",
             "上方展示代表笔记的传播与转化结果，下方补充另一篇笔记的封面点击、互动与涨粉表现。",
           ),
@@ -860,7 +871,7 @@ export const caseDetails: Record<string, CaseDetail> = {
         "持续运营让我形成了从作品到数据、再回到内容的习惯。曝光帮助我理解传播，观看与互动帮助我判断内容吸引力，评论和约拍沟通则补充了用户需求。把这些信号组合起来，才能决定下一篇做什么，以及如何把内容经验带到其他产品与运营场景。",
         {
           media: photographyMedia(
-            3,
+            6,
             "多篇内容的表现记录",
             "分别展示不同笔记的曝光、点击、点赞、收藏和分享表现。",
           ),

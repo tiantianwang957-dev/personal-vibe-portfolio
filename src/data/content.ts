@@ -6,8 +6,14 @@ export interface GalleryItem {
   caption: string;
   videoSrc?: string;
   secondarySrc?: string;
+  tertiarySrc?: string;
+  tour?: {
+    intro: string;
+    steps: Array<{ title: string; detail: string }>;
+  };
   presentation?:
     | "photo-overview"
+    | "photo-series"
     | "photo-performance"
     | "photo-diagnosis"
     | "photo-experiments"
@@ -361,18 +367,44 @@ export const portfolioItems: PortfolioItem[] = [
         secondarySrc: "./media/pocket-park/app-information.jpeg",
         videoSrc: "./media/pocket-park/app-walkthrough.mp4",
         presentation: "park-tour",
+        tour: {
+          intro: "一座公园，从发现到参与。",
+          steps: [
+            { title: "附近发现", detail: "地图查找 · 公园推荐" },
+            { title: "了解公园", detail: "开放信息 · 设施详情" },
+            { title: "提前看看", detail: "3D 全景 · 环境预览" },
+          ],
+        },
         alt: "团队制作的口袋公园 APP 地图检索、公园详情和三维全景界面",
         caption: "APP 导航与公园信息",
       },
       {
-        src: "./media/pocket-park/app-activities.jpeg",
-        secondarySrc: "./media/pocket-park/app-sports.jpeg",
+        src: "./media/pocket-park/activities-walkthrough-poster.jpg",
+        videoSrc: "./media/pocket-park/activities-walkthrough.mp4",
+        presentation: "park-tour",
+        tour: {
+          intro: "走进公园，也找到自己的活动。",
+          steps: [
+            { title: "挑选活动", detail: "健身运动 · 文化艺术" },
+            { title: "查看与报名", detail: "时间地点 · 参与入口" },
+            { title: "运动指导", detail: "动作说明 · 使用建议" },
+          ],
+        },
         alt: "团队制作的口袋公园活动中心和运动指导界面",
         caption: "活动预约与运动指导",
       },
       {
-        src: "./media/pocket-park/app-feedback.jpeg",
-        secondarySrc: "./media/pocket-park/app-profile.jpeg",
+        src: "./media/pocket-park/feedback-walkthrough-poster.jpg",
+        videoSrc: "./media/pocket-park/feedback-walkthrough.mp4",
+        presentation: "park-tour",
+        tour: {
+          intro: "让每一次参与，都有记录。",
+          steps: [
+            { title: "提交建议", detail: "问题分类 · 图文反馈" },
+            { title: "查看记录", detail: "历史反馈 · 参与轨迹" },
+            { title: "个人中心", detail: "积分与活动 · 个人管理" },
+          ],
+        },
         alt: "团队制作的口袋公园意见反馈中心和个人中心界面",
         caption: "居民反馈与个人中心",
       },
@@ -457,9 +489,10 @@ export const portfolioItems: PortfolioItem[] = [
       {
         src: "./media/weibo/campaign-original.png",
         secondarySrc: "./media/weibo/topic-original.png",
+        tertiarySrc: "./media/weibo/creator-quiz-poster.jpg",
         presentation: "weibo-portraits",
         alt: "少年田野未检普法追剧计划活动海报",
-        caption: "内容联动｜普法活动与话题运营",
+        caption: "内容联动｜活动海报、话题运营与 KOL 协同",
       },
       {
         src: "./media/weibo/ppt-creators-original.png",
@@ -547,10 +580,32 @@ export const portfolioItems: PortfolioItem[] = [
     visualLabel: "摄影作品、笔记数据与内容诊断",
     gallery: [
       {
-        src: "./media/photography/works-original.jpg",
-        alt: "毕业季人像、校园约拍、户外写真与演出记录的原创摄影笔记",
+        src: "./media/photography/graduation-blue.jpg",
+        secondarySrc: "./media/photography/graduation-light.jpg",
+        alt: "原创毕业季摄影：蓝天下的学士服与树影中的红裙人像",
         caption: "内容定位｜从摄影作品到个人品牌",
         presentation: "photo-overview",
+      },
+      {
+        src: "./media/photography/graduation-blue.jpg",
+        secondarySrc: "./media/photography/graduation-light.jpg",
+        alt: "毕业季摄影作品：蓝天、学士服、红裙与校园树影",
+        caption: "摄影作品｜把毕业季拍成一段明亮的记忆",
+        presentation: "photo-series",
+      },
+      {
+        src: "./media/photography/autumn-portraits.jpg",
+        secondarySrc: "./media/photography/spring-portraits.jpg",
+        alt: "四季人像作品：秋日银杏与春日花树下的校园写真",
+        caption: "摄影作品｜银杏与花树，四季里的校园人像",
+        presentation: "photo-series",
+      },
+      {
+        src: "./media/photography/warm-portraits.jpg",
+        secondarySrc: "./media/photography/portrait-collection.jpg",
+        alt: "氛围写真与人像作品合集：室内暖光、节日、户外与夜景",
+        caption: "摄影作品｜不同光线下的人物与情绪",
+        presentation: "photo-series",
       },
       {
         src: "./media/photography/note-performance.png",
