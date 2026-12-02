@@ -1,3 +1,4 @@
 .tmp-*/
+tmp/
 dist/
 public/demo/usage-platform-full/

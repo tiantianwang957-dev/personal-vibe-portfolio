@@ -232,12 +232,21 @@ body .feature-tour h3 {
   opacity: 1;
   transform: none;
 }
+.feature-frame.feature-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 14px;
+  padding: 10px;
+}
 body .feature-screen .feature-frame > :is(img, video) {
   display: block;
   width: 100%;
   height: 100%;
   max-width: 100%;
   max-height: 100%;
+  min-height: 0;
+  min-width: 0;
   object-fit: contain;
   border: 0;
   border-radius: 0;
@@ -482,8 +491,35 @@ body .photography-header h2 {
 }
 
 @media (min-width: 1051px) and (min-aspect-ratio: 4/3) {
-  .gallery-viewport:has(.gallery-slide.is-current .feature-tour) {
-    min-height: min(440px, calc(100dvh - 240px));
+  /* The case owns the height. Images must not size the stage from their width. */
+  .presentation-site .experience-page:has(.case-gallery) {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .presentation-site .experience-page .case-gallery {
+    height: 100%;
+    max-height: 100%;
+    align-self: stretch;
+    grid-template-rows: minmax(0, 1fr) auto;
+    row-gap: 10px;
+  }
+  .presentation-site .experience-page .case-gallery .gallery-viewport {
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    aspect-ratio: auto;
+  }
+  .presentation-site .experience-page .gallery-footer {
+    min-height: 36px;
+    height: auto;
+    margin: 0;
+  }
+  .presentation-site .experience-page .gallery-slide {
+    display: grid;
+    align-items: center;
+  }
+  .presentation-site .experience-page .feature-tour {
+    min-height: 0;
+    max-height: 100%;
   }
   .presentation-site .case-usage-platform .experience-copy {
     gap: 10px;
@@ -500,9 +536,6 @@ body .photography-header h2 {
   }
   .case-usage-platform .case-actions {
     margin-top: 0;
-  }
-  .case-usage-platform .gallery-viewport:has(.feature-tour) {
-    height: 100%;
   }
 }
 @media (min-width: 1051px) and (max-height: 780px) and (min-aspect-ratio: 4/3) {

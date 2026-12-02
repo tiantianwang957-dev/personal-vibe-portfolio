@@ -12,11 +12,11 @@ export function renderFeatureTour(
     <div class="feature-screen">${tour.steps
       .map(
         (step, i) =>
-          `<div class="feature-frame${i === 0 ? " is-current" : ""}" data-tour-frame aria-hidden="${i !== 0}">${
+          `<div class="feature-frame${i === 0 ? " is-current" : ""}${step.companionSrc ? " feature-pair" : ""}" data-tour-frame aria-hidden="${i !== 0}">${
             step.videoSrc
               ? `<video data-tour-video src="${prefix}${esc(step.videoSrc)}" poster="${prefix}${esc(step.src)}" muted loop playsinline preload="none" aria-label="${esc(step.title)}操作演示"></video>`
               : `<img src="${prefix}${esc(step.src)}" alt="${esc(step.title)}：${esc(step.detail)}" loading="${eager && i === 0 ? "eager" : "lazy"}" decoding="async" draggable="false" />`
-          }</div>`,
+          }${step.companionSrc ? `<img src="${prefix}${esc(step.companionSrc)}" alt="${esc(step.title)}相关素材" loading="lazy" decoding="async" draggable="false" />` : ""}</div>`,
       )
       .join("")}</div>
     <div class="feature-notes">${tour.steps.map((step, i) => `<p data-tour-note${i ? " hidden" : ""}><strong>${esc(step.title)}</strong><span>${esc(step.detail)}</span></p>`).join("")}</div>

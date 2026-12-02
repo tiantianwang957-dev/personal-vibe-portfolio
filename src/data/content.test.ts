@@ -119,11 +119,13 @@ describe("portfolio content", () => {
     expect(aigc?.gallery).toHaveLength(5);
     expect(aigc?.gallery?.[0]?.caption).toBe("核心链路图");
     expect(aigc?.gallery?.slice(1).map((item) => item.src)).toEqual([
-      "./media/aigc/latest-brief.gif",
-      "./media/aigc/latest-generate.gif",
-      "./media/aigc/latest-product.gif",
-      "./media/aigc/latest-3d-ar.gif",
+      "./media/aigc/latest-brief-poster.jpg",
+      "./media/aigc/design-experience.jpg",
+      "./media/aigc/ip-products.jpg",
+      "./media/aigc/audience-channels.jpg",
     ]);
+    expect(aigc?.gallery?.[1]?.walkthrough?.steps).toHaveLength(4);
+    expect(aigc?.gallery?.slice(2).some((item) => item.videoSrc)).toBe(false);
     expect(aigc?.metrics).toEqual([
       "MVP 原型",
       "AR 展示验证",

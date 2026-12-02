@@ -17,6 +17,83 @@
 }
 
 /* Weibo originals use their own proportions, without a padded image canvas. */
+.weibo-event-story {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+}
+.weibo-event-story figure {
+  margin: 0;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 7px;
+}
+.weibo-event-person {
+  grid-row: 1 / -1;
+}
+.weibo-event-story figure img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.weibo-event-story figcaption {
+  font-size: 11px;
+  color: #52614d;
+}
+.weibo-event-results {
+  padding: 16px;
+  background: #e9eedf;
+  border-radius: 12px;
+}
+.weibo-event-results p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.weibo-event-results > div {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.weibo-event-results strong {
+  font: 800 clamp(26px, 3vw, 44px)/1.2 var(--font-display);
+  color: #a74b2b;
+}
+.weibo-event-results small {
+  font: 700 13px var(--font-sans);
+}
+.weibo-event-results span {
+  font-size: 11px;
+}
+.weibo-event-results dl {
+  margin: 12px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.weibo-event-results dt {
+  font-size: 10px;
+  color: #52614d;
+}
+.weibo-event-results dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+.case-weibo .gallery-viewport:has(.is-current .weibo-event-story) {
+  aspect-ratio: 1.5;
+}
+.case-composition .weibo-event-story {
+  height: auto;
+  min-height: 480px;
+}
 .weibo-event-pair {
   display: grid;
   grid-template-columns: 55% 45%;
@@ -79,10 +156,20 @@
   color: var(--forest);
 }
 .weibo-slide-page {
+  display: grid;
+  place-items: center;
   width: 100%;
   height: 100%;
+  min-height: 0;
 }
 .weibo-slide-page img,
+.gallery-slide .weibo-slide-page img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
 .case-composition > img {
   display: block;
   width: 100%;
@@ -96,7 +183,7 @@
   max-height: min(560px, calc(100dvh - 260px));
 }
 .case-weibo .gallery-viewport:has(.is-current .weibo-slide-page) {
-  aspect-ratio: 2.4;
+  aspect-ratio: 2.27;
 }
 .case-composition .weibo-portrait-pair,
 .case-visual-gallery .weibo-portrait-pair {

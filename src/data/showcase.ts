@@ -5,6 +5,7 @@ export interface FeatureTour {
     detail: string;
     src: string;
     videoSrc?: string;
+    companionSrc?: string;
     fit?: "contain" | "cover";
   }>;
 }
@@ -65,25 +66,25 @@ export const aigcTour: FeatureTour = {
     {
       title: "创意输入",
       detail: "选择参考方案、描述创意，让设计从用户的想法开始。",
-      src: "./media/aigc/latest-brief.gif",
+      src: "./media/aigc/latest-brief-poster.jpg",
       videoSrc: "./media/aigc/latest-brief-hd.mp4",
     },
     {
       title: "AI 生成",
       detail: "比较多套生成结果，选择值得继续调整的设计方向。",
-      src: "./media/aigc/latest-generate.gif",
+      src: "./media/aigc/latest-generate-poster.jpg",
       videoSrc: "./media/aigc/latest-generate-hd.mp4",
     },
     {
       title: "产品预览",
       detail: "将设计放到产品载体上，提前查看应用效果。",
-      src: "./media/aigc/latest-product.gif",
+      src: "./media/aigc/latest-product-poster.jpg",
       videoSrc: "./media/aigc/latest-product-hd.mp4",
     },
     {
       title: "3D／AR",
       detail: "从平面方案进入立体预览，理解造型和展示效果。",
-      src: "./media/aigc/latest-3d-ar.gif",
+      src: "./media/aigc/latest-3d-ar-poster.jpg",
       videoSrc: "./media/aigc/latest-3d-ar-hd.mp4",
     },
   ],
@@ -101,11 +102,13 @@ export const weiboTour: FeatureTour = {
       title: "参与设计",
       detail: "把活动主题转成清晰的参与方式，推进传播物料与发布节奏。",
       src: "./media/weibo/campaign-original.png",
+      companionSrc: "./media/weibo/creator-quiz-poster.jpg",
     },
     {
       title: "传播复盘",
       detail: "结合话题阅读、讨论与互动表现，回看内容传播与参与路径。",
-      src: "./media/weibo/topic-original.png",
+      src: "./media/weibo/topic-data-view.webp",
+      companionSrc: "./media/weibo/event-portrait-original.jpg",
     },
   ],
 };

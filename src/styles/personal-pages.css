@@ -1,0 +1,598 @@
+/* Two editions, one visual language: a working notebook and a personal journal. */
+.record-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+.record-heading button,
+.edition-link {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #a74b2b;
+  font: 700 12px var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.edition-link {
+  display: inline-block;
+  margin-top: 14px;
+}
+.studio-records .home-honors ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 20px;
+}
+.studio-records .home-honors li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0;
+  font-size: 11px;
+}
+.home-honors li::before {
+  display: none;
+}
+.home-honors li strong {
+  flex-shrink: 0;
+  color: #a74b2b;
+}
+.home-interests p {
+  margin: 8px 0 12px;
+  max-width: 440px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #52614d;
+}
+.interest-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.interest-tags span {
+  padding: 5px 11px;
+  border-radius: 40px;
+  background: #e7eddc;
+  color: #284e3e;
+  font-size: 12px;
+  font-weight: 700;
+}
+.home-interests .home-campus {
+  margin-bottom: 0;
+  font-size: 10px;
+}
+.home-studio.is-active .studio-intro,
+.home-studio.is-active .studio-board {
+  animation-duration: 300ms;
+  animation-delay: 0ms;
+}
+
+.presentation-site .stage-panel.dossier-page,
+.presentation-site .stage-panel.life-page {
+  display: block;
+  padding: 32px clamp(24px, 6vw, 100px) 64px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #faf9f2;
+}
+.dossier-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto 32px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid #cbd3c1;
+  gap: 30px;
+}
+.dossier-header h2 {
+  margin: 10px 0 0;
+  font: 800 48px/1.15 var(--font-display);
+}
+.dossier-header h2 span {
+  display: block;
+  margin-top: 10px;
+  font: 650 17px/1.5 var(--font-sans);
+  color: #b25530;
+}
+.dossier-header > p {
+  color: #5e6c59;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0;
+}
+.dossier-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.28fr) minmax(0, 0.72fr);
+  gap: clamp(32px, 5vw, 72px);
+  max-width: 1200px;
+  margin: auto;
+  align-items: start;
+}
+.dossier-sidebar {
+  position: sticky;
+  top: 0;
+  padding: 24px;
+  border-radius: 16px;
+  background: #edf0e5;
+}
+.dossier-sidebar section + section {
+  margin-top: 26px;
+}
+.dossier-sidebar h3 {
+  margin: 0 0 12px;
+  font: 800 14px var(--font-sans);
+}
+.dossier-sidebar strong {
+  font-size: 16px;
+}
+.dossier-sidebar p,
+.dossier-sidebar dl {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.9;
+  color: #52614d;
+}
+.dossier-sidebar dt {
+  margin-top: 10px;
+  font-weight: 800;
+  color: #173f35;
+}
+.dossier-sidebar dd {
+  margin: 3px 0 0;
+}
+.dossier-honors {
+  margin-top: 20px;
+  border: 0;
+  border-bottom: 1px solid #b25530;
+  padding: 0 0 5px;
+  background: none;
+  color: #a74b2b;
+  font: 700 12px var(--font-sans);
+  cursor: pointer;
+}
+.dossier-body {
+  min-width: 0;
+}
+.dossier-section > h3 {
+  margin: 0 0 24px;
+  color: #a74b2b;
+  font: 800 22px var(--font-sans);
+}
+.dossier-section + .dossier-section {
+  margin-top: 42px;
+}
+.resume-entry {
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #dce0d3;
+}
+.resume-entry:last-child {
+  margin-bottom: 0;
+}
+.resume-entry header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.resume-entry h4 {
+  margin: 0;
+  font: 800 22px/1.5 var(--font-sans);
+  letter-spacing: -0.03em;
+}
+.resume-entry header p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+.resume-entry time,
+.resume-period {
+  font-size: 12px;
+  color: #67765e;
+  white-space: nowrap;
+}
+.resume-entry p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #4c5d4f;
+  margin: 10px 0 0;
+}
+.resume-entry .resume-intro {
+  margin: 16px 0;
+}
+.resume-entry ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 15px;
+}
+.resume-entry li {
+  padding-left: 16px;
+  border-left: 3px solid #d4dfc8;
+}
+.resume-entry li > strong {
+  font-size: 14px;
+  color: #173f35;
+  font-weight: 800;
+}
+.resume-entry li > p {
+  margin-top: 4px;
+}
+.resume-project header button {
+  flex-shrink: 0;
+  border: 0;
+  background: none;
+  color: #a74b2b;
+  padding: 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.life-heading {
+  max-width: 1200px;
+  margin: 0 auto 32px;
+  position: relative;
+}
+.life-heading h2 {
+  margin: 16px 0 20px;
+  font: 800 clamp(38px, 4.7vw, 66px)/1.22 var(--font-display);
+  letter-spacing: -0.04em;
+}
+.life-heading h2 span {
+  color: #b25530;
+}
+.life-heading > p:last-child {
+  color: #5e6c59;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.life-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.life-card {
+  min-width: 0;
+  border-radius: 22px;
+  padding: 30px;
+  background: #eaf0e1;
+  overflow: hidden;
+  position: relative;
+}
+.life-category {
+  font-size: 12px;
+  font-weight: 750;
+  color: #61705b;
+}
+.life-card h3 {
+  margin: 16px 0 14px;
+  font: 800 29px/1.45 var(--font-display);
+}
+.life-card p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #52614d;
+}
+.life-card button {
+  border: 0;
+  background: none;
+  border-bottom: 1px solid currentColor;
+  padding: 0 0 5px;
+  margin-top: 12px;
+  cursor: pointer;
+  font: 750 12px var(--font-sans);
+  color: #a74b2b;
+}
+.life-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
+  gap: 24px;
+  align-items: center;
+}
+.life-photo img {
+  width: 100%;
+  height: auto;
+  border: 8px solid #fffef8;
+  box-shadow: 0 10px 20px #173f3518;
+  transform: rotate(3deg);
+}
+.life-music {
+  background: #f2e6d2;
+  padding-right: 155px;
+}
+.record-art {
+  position: absolute;
+  right: -46px;
+  top: 42px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #213d34 0 2px, #163027 3px 5px);
+  display: grid;
+  place-items: center;
+  transform: rotate(-14deg);
+}
+.record-art span {
+  width: 78px;
+  height: 78px;
+  border: 4px solid #ead4b6;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #bf613c;
+  color: #fff9eb;
+  font: 800 19px var(--font-display);
+}
+.life-content {
+  background: #f1eee2;
+}
+.life-content .interest-tags {
+  margin: 22px 0;
+}
+.life-content .interest-tags span {
+  background: #dfe8d2;
+}
+.life-method {
+  background: #e4ece9;
+}
+.life-method ol {
+  padding: 0;
+  margin: 22px 0 0;
+  list-style: none;
+  display: grid;
+  gap: 18px;
+}
+.life-method li {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 16px;
+}
+.life-method li strong {
+  font-size: 14px;
+}
+.life-method li span {
+  font-size: 13px;
+  color: #52614d;
+  line-height: 1.7;
+}
+
+.honors-dialog {
+  max-width: 880px;
+  width: calc(100vw - 44px);
+  max-height: calc(100dvh - 60px);
+  margin: auto;
+  border-radius: 22px;
+}
+.honors-dialog .dialog-shell {
+  max-height: calc(100dvh - 64px);
+  padding: 30px;
+  overflow-y: auto;
+}
+.honors-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.honors-dialog header p {
+  margin: 0 0 6px;
+  color: #a74b2b;
+  font-size: 12px;
+}
+.honors-dialog h2 {
+  margin: 0;
+  font: 800 32px var(--font-display);
+}
+.honors-list {
+  display: grid;
+  gap: 0;
+}
+.honors-list article {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 18px 0;
+  border-top: 1px solid #dce0d3;
+}
+.honors-list article > span {
+  color: #bb6938;
+  font-size: 26px;
+}
+.honors-list h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+.honors-list p {
+  font-size: 12px;
+  margin: 6px 0 0;
+  color: #66755f;
+}
+.honors-list strong {
+  font-size: 17px;
+  color: #a74b2b;
+}
+
+@media (max-width: 1050px), (max-aspect-ratio: 4/3) {
+  .dossier-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dossier-sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .dossier-sidebar section + section {
+    margin-top: 0;
+  }
+  .life-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .life-photo img {
+    max-height: 320px;
+    width: auto;
+    max-width: 100%;
+    justify-self: end;
+  }
+  .studio-records .home-honors li {
+    font-size: 12px;
+  }
+}
+@media (min-width: 1051px) and (min-aspect-ratio: 4/3) and (max-height: 760px) {
+  .home-interests p {
+    font-size: 11px;
+    margin-block: 6px;
+  }
+  .studio-records .home-honors ul {
+    gap: 6px 14px;
+  }
+  .studio-records .home-honors li {
+    font-size: 10px;
+  }
+  .studio-records .home-honors h3,
+  .home-interests h3 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .presentation-site .stage-panel.dossier-page,
+  .presentation-site .stage-panel.life-page {
+    padding: 28px 22px 50px;
+  }
+  .dossier-header {
+    display: block;
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+  }
+  .dossier-header h2 {
+    font-size: 37px;
+  }
+  .dossier-header > p {
+    margin-top: 16px;
+    font-size: 13px;
+  }
+  .dossier-layout {
+    gap: 28px;
+  }
+  .dossier-sidebar {
+    display: block;
+    padding: 22px;
+  }
+  .dossier-sidebar section + section {
+    margin-top: 22px;
+  }
+  .resume-entry header {
+    display: block;
+  }
+  .resume-entry h4 {
+    font-size: 20px;
+  }
+  .resume-entry header time {
+    display: block;
+    margin-top: 8px;
+  }
+  .resume-entry p {
+    font-size: 13px;
+  }
+  .resume-entry .resume-period {
+    white-space: normal;
+    font-size: 11px;
+  }
+  .resume-project header button {
+    margin-top: 8px;
+  }
+  .life-card {
+    padding: 24px;
+  }
+  .life-card h3 {
+    font-size: 26px;
+  }
+  .life-photo {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .life-photo img {
+    width: 80%;
+    max-height: none;
+    justify-self: center;
+  }
+  .life-music {
+    padding-right: 90px;
+  }
+  .record-art {
+    width: 130px;
+    height: 130px;
+    right: -54px;
+    top: 40px;
+  }
+  .record-art span {
+    width: 60px;
+    height: 60px;
+    font-size: 15px;
+  }
+  .life-method li {
+    grid-template-columns: 64px 1fr;
+    gap: 12px;
+  }
+  .studio-records .home-honors ul {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .honors-dialog {
+    width: calc(100vw - 20px);
+  }
+  .honors-dialog .dialog-shell {
+    padding: 22px 18px;
+  }
+  .honors-list article {
+    grid-template-columns: 20px 1fr;
+    gap: 8px 12px;
+  }
+  .honors-list strong {
+    grid-column: 2;
+    font-size: 15px;
+  }
+  .honors-list h3 {
+    font-size: 14px;
+  }
+  .weibo-event-story {
+    gap: 8px;
+  }
+  .weibo-event-results {
+    padding: 10px;
+  }
+  .weibo-event-results p {
+    font-size: 10px;
+  }
+  .weibo-event-results > div {
+    gap: 4px;
+  }
+  .weibo-event-results strong {
+    font-size: 25px;
+  }
+  .weibo-event-results dl {
+    margin-top: 8px;
+    gap: 6px;
+  }
+  .weibo-event-results dd {
+    font-size: 12px;
+  }
+  .weibo-event-results dt {
+    font-size: 9px;
+  }
+  .weibo-event-story figcaption {
+    font-size: 9px;
+  }
+  .case-weibo .gallery-viewport:has(.is-current .weibo-event-story) {
+    aspect-ratio: 0.95;
+  }
+}

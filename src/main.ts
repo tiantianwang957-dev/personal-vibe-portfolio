@@ -6,6 +6,7 @@ import "./styles/park-preview.css";
 import "./styles/portfolio-motion.css";
 import "./styles/portfolio-typography.css";
 import "./styles/showcase.css";
+import "./styles/personal-pages.css";
 import { renderUsageBrief } from "./usage-brief";
 import { mountPhotographyPortfolio } from "./photography-portfolio";
 import {
@@ -62,6 +63,17 @@ const navigationMotion = bindNavigationIndicator(
   document.querySelector<HTMLElement>("[data-view-navigation]")!,
 );
 const dialogMotion = dialog ? bindCaseDialog(dialog) : undefined;
+const honorsDialog = document.querySelector<HTMLDialogElement>(
+  "[data-honors-dialog]",
+);
+const honorsMotion = honorsDialog ? bindCaseDialog(honorsDialog) : undefined;
+document.addEventListener("click", (event) => {
+  const target = event.target as Element;
+  if (target.closest("[data-open-honors]"))
+    honorsMotion?.open(target.closest<HTMLElement>("button") ?? undefined);
+  if (target === honorsDialog || target.closest("[data-close-honors]"))
+    honorsMotion?.close();
+});
 let galleryTimer: number | undefined;
 let galleryDrag:
   { gallery: HTMLElement; pointerId: number; startX: number } | undefined;
@@ -86,7 +98,7 @@ function renderStoryBody(entry: PortfolioItem["story"][number]): string {
   return renderEmphasis(entry.overview ?? entry.body, entry.emphasis);
 }
 
-function renderGallery(item: PortfolioItem): string {
+function renderGallery(item: PortfolioItem, eager: boolean): string {
   if (!item.gallery?.length) return "";
   const slides = item.gallery
     .map((image, index) => {
@@ -97,7 +109,7 @@ function renderGallery(item: PortfolioItem): string {
         );
       return `
         <div class="gallery-slide${index === 0 ? " is-current" : ""}${usesPortraitBackdrop ? " has-portrait-backdrop" : ""}"${usesPortraitBackdrop ? ` style="--gallery-image: url('${escapeHtml(image.src)}')"` : ""} aria-label="${escapeHtml(image.caption)}" aria-hidden="${index !== 0}"${index !== 0 ? " inert" : ""}>
-          ${renderGalleryMedia(image, "", index === 0)}
+          ${renderGalleryMedia(image, "", eager && index === 0)}
         </div>`;
     })
     .join("");
@@ -194,7 +206,7 @@ function renderCase(
       </div>
       ${
         item.gallery?.length
-          ? renderGallery(item)
+          ? renderGallery(item, index === state.indexes[section])
           : `<div class="experience-visual" role="img" aria-label="${escapeHtml(item.visualLabel)}">
         <span class="visual-index">${twoDigits(index + 1)}</span>
         <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
@@ -369,7 +381,7 @@ function updateChrome(): void {
     home: "首页 · 01",
     projects: "项目经历",
     operations: "运营经历",
-    resume: "简历 · 01",
+    resume: document.body.dataset.edition === "life" ? "个人简介" : "简历",
   };
   if (headerStatus) headerStatus.textContent = labels[state.view];
   requestAnimationFrame(navigationMotion.sync);
@@ -589,7 +601,7 @@ document.addEventListener("click", (event) => {
   if (item) openCase(item, button);
 });
 bindGalleryControls({
-  disabled: () => Boolean(dialog?.open) || photographyPortfolio.isOpen(),
+  disabled: () => Boolean(document.querySelector("dialog[open]")),
   fallback: () => {
     const item = getActiveGalleryItem();
     if (!item) return;
@@ -679,6 +691,4 @@ document.addEventListener("pointercancel", (event) => {
   galleryDrag = undefined;
   scheduleGalleryAutoplay();
 });
-renderSection("projects");
-renderSection("operations");
 renderView();

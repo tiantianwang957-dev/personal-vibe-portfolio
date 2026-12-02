@@ -32,7 +32,11 @@ export function renderGalleryMedia(
   }
 
   if (media.presentation === "weibo-event" && media.secondarySrc) {
-    return `<div class="weibo-event-pair"><div class="weibo-event-data">${image(media.src, "e法之光话题数据：2022.3 万阅读，热搜第 3 位")}</div>${image(media.secondarySrc, "本人参与网络普法联盟活动的现场照片", "weibo-event-portrait")}</div>`;
+    return `<div class="weibo-event-story">
+      <figure class="weibo-event-person">${image(media.secondarySrc, "本人参与网络普法联盟活动的现场照片")}<figcaption>网络普法联盟 · 活动现场</figcaption></figure>
+      <figure class="weibo-event-scene">${image(media.tertiarySrc ?? "./media/weibo/content-event-original.png", "法治题材影视内容活动现场")}<figcaption>法治内容 · 跨领域联动</figcaption></figure>
+      <section class="weibo-event-results" aria-label="e法之光话题数据"><p>#e法之光#</p><div><strong>2022.3<small> 万</small></strong><span>阅读量</span></div><dl><div><dt>讨论</dt><dd>4,535</dd></div><div><dt>互动</dt><dd>1.3 万</dd></div><div><dt>热搜最高</dt><dd>第 3 位</dd></div><div><dt>在榜时长</dt><dd>31 分钟</dd></div></dl></section>
+    </div>`;
   }
   if (media.presentation === "weibo-portraits" && media.secondarySrc) {
     return `<div class="weibo-portrait-pair"><div class="weibo-portrait-panel">${image(media.src, media.alt)}<span>跨领域普法活动</span></div><div class="weibo-portrait-panel">${image(media.secondarySrc, "律师说法话题页：17.4 亿阅读、92.5 万讨论、423.2 万互动")}<span>律师说法话题运营</span></div>${media.tertiarySrc ? `<div class="weibo-portrait-panel">${image(media.tertiarySrc, "李浩源参与普法知识竞答的号召海报")}<span>KOL 普法内容联动</span></div>` : ""}</div>`;
