@@ -32,6 +32,16 @@ describe("visible feature walkthrough lifecycle", () => {
     );
     document.body.innerHTML = renderFeatureTour(usageTour);
     root = document.querySelector("[data-feature-tour]")!;
+    for (const image of root.querySelectorAll("img")) {
+      Object.defineProperty(image, "complete", {
+        configurable: true,
+        value: true,
+      });
+      Object.defineProperty(image, "naturalWidth", {
+        configurable: true,
+        value: 960,
+      });
+    }
     controller = bindFeatureTour(root);
   });
   afterEach(() => {
@@ -110,5 +120,21 @@ describe("visible feature walkthrough lifecycle", () => {
     reveal();
     vi.advanceTimersByTime(20000);
     expect(root.dataset.tourIndex).toBe("0");
+  });
+  it("waits for a slow image instead of rotating away before it can be seen", () => {
+    const image = root.querySelector("img")!;
+    Object.defineProperty(image, "complete", {
+      configurable: true,
+      value: false,
+    });
+    reveal();
+    vi.advanceTimersByTime(22000);
+    expect(root.dataset.tourIndex).toBe("0");
+    Object.defineProperty(image, "complete", {
+      configurable: true,
+      value: true,
+    });
+    vi.advanceTimersByTime(5500);
+    expect(root.dataset.tourIndex).toBe("1");
   });
 });

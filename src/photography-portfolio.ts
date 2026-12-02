@@ -1,6 +1,8 @@
 import { photographyCollections } from "./data/showcase";
 import { bindCaseDialog } from "./portfolio-interactions";
 import { escapeHtml as esc } from "./text-emphasis";
+import { renderImage } from "./image-markup";
+import { observeMedia } from "./media-loading";
 
 export function mountPhotographyPortfolio(
   options: { prefix?: string; onOpen?: () => void; onClose?: () => void } = {},
@@ -32,9 +34,10 @@ export function mountPhotographyPortfolio(
     stage.innerHTML = collection.photos
       .map(
         (photo) =>
-          `<figure><img src="${options.prefix ?? ""}${esc(photo.src)}" alt="${esc(photo.title)}" draggable="false" decoding="async" /><figcaption>${esc(photo.title)}</figcaption></figure>`,
+          `<figure>${renderImage(photo.src, photo.title, { prefix: options.prefix, deferred: true, sizes: "(max-width: 600px) 88vw, 45vw" })}<figcaption>${esc(photo.title)}</figcaption></figure>`,
       )
       .join("");
+    observeMedia();
     description.textContent = collection.subtitle;
     count.textContent = `0${index + 1} / 0${photographyCollections.length}`;
     dialog
@@ -50,6 +53,7 @@ export function mountPhotographyPortfolio(
     if (!trigger) return;
     render(0);
     motion.open(trigger);
+    observeMedia();
     options.onOpen?.();
   };
   const onClick = (event: Event) => {

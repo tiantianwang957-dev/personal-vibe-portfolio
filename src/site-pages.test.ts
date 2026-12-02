@@ -81,9 +81,9 @@ describe("independently shareable portfolio editions", () => {
     expect(profile.textContent).not.toContain("草稿箱");
     expect(doc.querySelector(".dossier-page")).toBeNull();
     expect(doc.body.textContent).not.toContain("4 级权限、6 大模块、31 项功能");
-    expect(doc.querySelector(".edition-link")?.getAttribute("data-view")).toBe(
-      "resume",
-    );
+    expect(
+      doc.querySelector(".studio-actions [data-open-photography]"),
+    ).not.toBeNull();
   });
 
   it.each(["career", "life"] as const)(
@@ -105,4 +105,17 @@ describe("independently shareable portfolio editions", () => {
       expect(doc.body.innerHTML).not.toContain("<!-- PROFILE_PAGE -->");
     },
   );
+
+  it("gives career and life distinct introductions and useful primary actions", () => {
+    const work = page("career").querySelector(".studio-intro")!;
+    const life = page("life").querySelector(".studio-intro")!;
+    expect(work.textContent).toContain("Vibe Coding 从 0 到 1");
+    expect(work.textContent).toContain("新浪微博");
+    expect(work.querySelector('[data-view="resume"]')).not.toBeNull();
+    expect(work.textContent).not.toContain("追星");
+    expect(life.textContent).toContain("听陶喆");
+    expect(life.querySelector("[data-open-photography]")).not.toBeNull();
+    expect(life.textContent).not.toContain("实习");
+    expect(work.textContent).not.toBe(life.textContent);
+  });
 });

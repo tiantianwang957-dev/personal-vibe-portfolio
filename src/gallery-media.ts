@@ -1,5 +1,7 @@
 import type { GalleryItem } from "./data/content";
 import { observeFeatureTours, renderFeatureTour } from "./feature-tour";
+import { renderImage, renderVideo } from "./image-markup";
+import { activateMedia, observeMedia } from "./media-loading";
 
 const escape = (value: string): string =>
   value
@@ -16,7 +18,7 @@ export function renderGalleryMedia(
   if (media.walkthrough)
     return renderFeatureTour(media.walkthrough, prefix, eager);
   const image = (file: string, alt: string, className = "") =>
-    `<img class="${className}" src="${prefix}${escape(file)}" alt="${escape(alt)}" loading="${eager ? "eager" : "lazy"}" decoding="async" draggable="false" />`;
+    renderImage(file, alt, { prefix, className, deferred: true });
   const asset = (name: string) => `./media/photography/${name}`;
   const board = (className: string, html: string) =>
     `<div class="evidence-board ${className}"><div class="board-content">${html}</div></div>`;
@@ -28,7 +30,7 @@ export function renderGalleryMedia(
           `<li><strong>${escape(step.title)}</strong><p>${escape(step.detail)}</p></li>`,
       )
       .join("");
-    return `<div class="park-tour"><div class="park-tour-copy"><span>${escape(media.tour.intro)}</span><ol>${steps}</ol></div><video class="gallery-motion" data-gallery-video src="${prefix}${escape(media.videoSrc)}" poster="${prefix}${escape(media.src)}" muted loop playsinline preload="metadata" aria-label="${escape(media.alt)}自动循环展示"></video></div>`;
+    return `<div class="park-tour"><div class="park-tour-copy"><span>${escape(media.tour.intro)}</span><ol>${steps}</ol></div>${renderVideo(media.videoSrc, media.src, media.alt, { prefix, className: "gallery-motion", attributes: "data-gallery-video" })}</div>`;
   }
 
   if (media.presentation === "weibo-event" && media.secondarySrc) {
@@ -107,7 +109,11 @@ export function renderGalleryMedia(
     return `<div class="paired-media">${image(media.src, media.alt)}${image(media.secondarySrc, media.alt + "，第二幅")}</div>`;
   }
   if (media.videoSrc) {
-    return `<video class="gallery-motion" data-gallery-video src="${prefix}${escape(media.videoSrc)}" poster="${prefix}${escape(media.src)}" muted loop playsinline preload="none" aria-label="${escape(media.alt)}"></video>`;
+    return renderVideo(media.videoSrc, media.src, media.alt, {
+      prefix,
+      className: "gallery-motion",
+      attributes: "data-gallery-video",
+    });
   }
   return image(media.src, media.alt);
 }
@@ -116,6 +122,7 @@ let motionObserver: IntersectionObserver | undefined;
 let evidenceObserver: IntersectionObserver | undefined;
 
 export function observeGalleryMotion(): void {
+  observeMedia();
   observeFeatureTours();
   evidenceObserver?.disconnect();
   evidenceObserver = new IntersectionObserver(
@@ -152,6 +159,7 @@ export function observeGalleryMotion(): void {
           !reduceMotion
         ) {
           video.muted = true;
+          activateMedia(video);
           void video.play().catch(() => undefined);
         } else video.pause();
       });

@@ -5,6 +5,7 @@ import "./styles/park-preview.css";
 import "./styles/portfolio-motion.css";
 import "./styles/portfolio-typography.css";
 import "./styles/showcase.css";
+import "./styles/media-loading.css";
 import { mountPhotographyPortfolio } from "./photography-portfolio";
 import { getItem } from "./data/content";
 import { observeGalleryMotion, renderGalleryMedia } from "./gallery-media";

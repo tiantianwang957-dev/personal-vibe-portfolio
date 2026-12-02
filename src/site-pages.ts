@@ -4,9 +4,31 @@ import {
   type ResumeTopic,
 } from "./data/resume.ts";
 import { escapeHtml, renderEmphasis } from "./text-emphasis.ts";
+import { renderImage } from "./image-markup.ts";
 
 /** Shared content for the two public editions. No contact details or internal files. */
 export type SiteEdition = "career" | "life";
+
+export function renderHomeIntro(edition: SiteEdition): string {
+  if (edition === "career")
+    return `<div class="studio-intro">
+    <p class="studio-greeting"><span aria-hidden="true">✳</span> 产品与运营作品集</p>
+    <h1><span>王湉甜</span></h1>
+    <h2>产品 <span class="studio-underline">× AI ×</span> 运营</h2>
+    <p class="studio-bio">在<strong>京东做产品</strong>，在<strong>新浪微博做策略运营</strong>。做过 AI 售后服务、使用率平台和 AIGC 文创项目，负责需求分析、产品设计，也用 <strong>Vibe Coding 从 0 到 1 搭建 Demo</strong>。</p>
+    <p class="studio-school">首都经济贸易大学 · 工商管理本科 · 2027 届</p>
+    <div class="studio-actions"><button class="primary-button" type="button" data-view="projects">查看项目作品 <span aria-hidden="true">↗</span></button><button class="secondary-button" type="button" data-view="resume">查看完整简历 <span aria-hidden="true">→</span></button></div>
+    <a class="edition-link" href="./life.html">生活与创作 ↗</a>
+  </div>`;
+  return `<div class="studio-intro">
+    <p class="studio-greeting"><span aria-hidden="true">✳</span> 王湉甜的个人主页</p>
+    <h1><span>咸咸</span></h1>
+    <p class="studio-bio">喜欢<strong>拍人像、跳舞、听陶喆</strong>，也爱追星看现场。拍过的照片、做过的项目，还有平时想记录的事，都收在这里。</p>
+    <p class="studio-school">北京 · ENFP · 相机和小红书都没闲着</p>
+    <div class="studio-actions"><button class="primary-button" type="button" data-open-photography>看看我拍的照片 <span aria-hidden="true">↗</span></button><button class="secondary-button" type="button" data-view="resume">日常与小红书 <span aria-hidden="true">→</span></button></div>
+    <button class="edition-link" type="button" data-view="projects">我做过的项目 ↗</button>
+  </div>`;
+}
 
 const awards = [
   ["飞书 AI 先锋未来人才大赛", "全国铜奖", "海信全链路售后服务闭环引擎"],
@@ -90,9 +112,9 @@ function renderSocialAccounts(): string {
 }
 
 export function renderLifePage(): string {
-  return `<header class="life-heading"><p class="hero-label">生活里的我</p><h2>朋友们叫我<span>咸咸</span>。</h2><p>在读工商管理，做过产品和运营。<br />平时喜欢摄影、跳舞、听陶喆，偶尔追追现场。也爱在小红书分享实习经历和日常。</p></header>
+  return `<header class="life-heading"><p class="hero-label">生活里的我</p><h2>我是王湉甜，<span>也是咸咸</span>。</h2><p>在北京读大学，工商管理专业。<br />爱拍照、跳舞、听陶喆，也爱分享。三个小红书账号分别放实习与校园生活、摄影作品、追星日常。</p></header>
   ${renderSocialAccounts()}
-  <div class="life-grid"><article class="life-card life-photo"><div><span class="life-category">摄影</span><h3>这些是我拍的。</h3><p>喜欢拍人像，毕业季会背着相机跑校园。拍摄、修图、发笔记都自己来，也一直在接约拍。</p><button type="button" data-open-photography>打开我的摄影作品集 ↗</button></div><img src="./media/photography/portrait-collection.jpg" alt="校园、节日、自然光与室内人像摄影作品合集" loading="lazy" width="1279" height="1706" /></article>
+  <div class="life-grid"><article class="life-card life-photo"><div><span class="life-category">摄影</span><h3>这些是我拍的。</h3><p>喜欢拍人像，毕业季会背着相机跑校园。拍摄、修图、发笔记都自己来，也一直在接约拍。</p><button type="button" data-open-photography>打开我的摄影作品集 ↗</button></div>${renderImage("./media/photography/portrait-collection.jpg", "校园、节日、自然光与室内人像摄影作品合集", { deferred: true })}</article>
   <article class="life-card life-music"><span class="life-category">音乐 · 追星</span><div class="record-art" aria-hidden="true"><span>陶喆</span></div><h3>喜欢陶喆，<br />喜欢看现场。</h3><p>听歌、跳舞、追星，是我做项目和实习之外的日常。这些内容大多发在“咸咸呀”。</p><a class="life-text-link" href="https://xhslink.cn/o/6iCzGiX2utT" target="_blank" rel="noopener noreferrer">去看看我的日常 ↗</a></article>
   <article class="life-card life-method"><span class="life-category">性格与做事</span><h3>ENFP，爱聊天，也爱折腾。</h3><p>想试的事情不少：做产品、用 AI 搭东西、拍照、写内容。这个网站就是其中一件，边做边改，也把以前做过的项目整理在这里。</p><button type="button" data-view="projects">看我做过的项目 ↗</button></article>
   <article class="life-card life-content"><span class="life-category">自媒体运营</span><h3>发内容，也会看数据。</h3><p>选题、拍摄和发布之外，我也会看封面点击、观看时长和互动，琢磨下次怎么做。这些尝试和复盘放在运营经历里。</p><button type="button" data-jump-case="photography">看看我的账号运营经历 ↗</button></article></div>`;
@@ -101,6 +123,22 @@ export function renderLifePage(): string {
 export function renderEdition(html: string, edition: SiteEdition): string {
   let result = html
     .replace('data-edition="career"', `data-edition="${edition}"`)
+    .replace("<!-- HOME_INTRO -->", renderHomeIntro(edition))
+    .replace(
+      "<!-- HOME_PORTRAIT -->",
+      renderImage("./media/profile/portrait.png", "王湉甜个人照片", {
+        priority: true,
+        sizes: "(max-width: 600px) 170px, 280px",
+      }),
+    )
+    .replace(
+      "<!-- HOME_PHOTOGRAPHY -->",
+      renderImage(
+        "./media/photography/portrait-collection.jpg",
+        "我的摄影作品合集：校园、花树、节日、户外与夜景人像",
+        { sizes: "(max-width: 600px) 140px, 240px" },
+      ),
+    )
     .replace("<!-- HOME_RECORDS -->", renderHomeRecords())
     .replace(
       "<!-- PROFILE_PAGE -->",
@@ -111,6 +149,10 @@ export function renderEdition(html: string, edition: SiteEdition): string {
     result = result
       .replace("王湉甜｜作品与履历", "王湉甜｜作品与日常")
       .replace(
+        'content="王湉甜的求职作品集：产品、AI 与运营经历，项目作品及简历"',
+        'content="咸咸的个人主页：摄影、音乐、追星日常与我的作品"',
+      )
+      .replace(
         'data-view="resume">简历</button>',
         'data-view="resume">个人简介</button>',
       )
@@ -119,8 +161,13 @@ export function renderEdition(html: string, edition: SiteEdition): string {
         'class="stage-panel resume-panel life-page"',
       )
       .replace(
-        '<a class="edition-link" href="./life.html">生活与创作 ↗</a>',
-        '<button class="edition-link" type="button" data-view="resume">生活里的我 ↗</button>',
+        'data-jump-case="weibo"\n            aria-label="内容与运营：查看微博经历"',
+        'data-view="resume" aria-label="看看我的三个小红书账号"',
+      )
+      .replace("<strong>内容与运营</strong>", "<strong>三个小红书</strong>")
+      .replace(
+        "让作品被看见<br />让喜欢产生连接",
+        "摄影、日常<br />还有追星现场",
       );
   }
   return result;

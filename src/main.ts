@@ -7,6 +7,14 @@ import "./styles/portfolio-motion.css";
 import "./styles/portfolio-typography.css";
 import "./styles/showcase.css";
 import "./styles/personal-pages.css";
+import "./styles/media-loading.css";
+import { renderVideo } from "./image-markup";
+import {
+  activateMedia,
+  observeMedia,
+  mediaIsVisible,
+  visibleMediaReady,
+} from "./media-loading";
 import { renderCaseBrief } from "./case-brief";
 import { mountPhotographyPortfolio } from "./photography-portfolio";
 import {
@@ -138,9 +146,7 @@ function renderCaseMedia(media: string | CaseMedia): string {
   }
   return `
     <figure class="case-video">
-      <video muted loop playsinline preload="metadata" poster="${escapeHtml(media.poster)}" tabindex="0" role="button" data-video-toggle aria-label="${escapeHtml(media.title)}；点击暂停或继续播放">
-        <source src="${escapeHtml(media.src)}" type="video/mp4" />
-      </video>
+      ${renderVideo(media.src, media.poster, `${media.title}；点击暂停或继续播放`, { attributes: 'tabindex="0" role="button" data-video-toggle' })}
       <figcaption><strong>${escapeHtml(media.title)}</strong><span>${escapeHtml(media.description)}</span></figcaption>
     </figure>`;
 }
@@ -220,9 +226,11 @@ function updateGallery(item: PortfolioItem, nextIndex: number): void {
       if (video) {
         if (
           slideIndex === index &&
+          mediaIsVisible(slide) &&
           !window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ) {
           video.muted = true;
+          activateMedia(slide);
           void video.play().catch(() => undefined);
         } else video.pause();
       }
@@ -238,6 +246,7 @@ function updateGallery(item: PortfolioItem, nextIndex: number): void {
     count.textContent = `${twoDigits(index + 1)} / ${twoDigits(item.gallery.length)}`;
   const caption = gallery.querySelector<HTMLElement>("[data-gallery-caption]");
   if (caption) caption.textContent = item.gallery[index]!.caption;
+  observeMedia();
 }
 
 function scheduleGalleryAutoplay(): void {
@@ -260,6 +269,11 @@ function scheduleGalleryAutoplay(): void {
         ".gallery-slide.is-current [data-feature-tour]",
       );
       if (
+        document.hidden ||
+        !mediaIsVisible(gallery) ||
+        !visibleMediaReady(
+          gallery.querySelector(".gallery-slide.is-current")!,
+        ) ||
         Date.now() - lastGalleryInteraction < 8000 ||
         tour?.matches(":hover") ||
         tour?.contains(document.activeElement)
@@ -277,6 +291,17 @@ function scheduleGalleryAutoplay(): void {
         : 5000,
   );
 }
+
+// Count the reading time after the current picture arrives, even on a slow link.
+document.addEventListener("mediaready", (event) => {
+  const item = getActiveGalleryItem();
+  const target = event.target as Element;
+  if (
+    item &&
+    target.closest(`[data-gallery="${item.id}"] .gallery-slide.is-current`)
+  )
+    scheduleGalleryAutoplay();
+});
 
 function setupActiveGallery(): void {
   clearGalleryTimer();
@@ -374,6 +399,7 @@ function renderView(): void {
   }
   updateChrome();
   setupActiveGallery();
+  observeMedia();
 }
 
 function selectView(view: View): void {
@@ -448,6 +474,7 @@ function setupCaseVideos(): void {
       entries.forEach((entry) => {
         const video = entry.target as HTMLVideoElement;
         if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+          activateMedia(video);
           void video.play().catch(() => undefined);
         } else {
           video.pause();

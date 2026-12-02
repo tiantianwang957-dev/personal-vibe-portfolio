@@ -1,0 +1,86 @@
+// @vitest-environment happy-dom
+import { afterEach, describe, expect, it } from "vitest";
+import { readFileSync, existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { renderEdition } from "./site-pages";
+import { renderImage, renderVideo } from "./image-markup";
+import { activateMedia, visibleMediaReady } from "./media-loading";
+import manifest from "./data/image-manifest.json";
+
+afterEach(() => {
+  document.body.innerHTML = "";
+});
+
+describe("responsive media on slow mobile connections", () => {
+  it("ships real size variants and keeps the two mobile homepage pictures below 100 KB", () => {
+    for (const image of Object.values(manifest)) {
+      expect(image.width).toBeGreaterThan(0);
+      expect(image.height).toBeGreaterThan(0);
+      for (const variant of image.variants)
+        expect(existsSync(resolve("public", variant.src))).toBe(true);
+    }
+    const portrait = manifest["./media/profile/portrait.png"].variants[0]!;
+    const collection =
+      manifest["./media/photography/portrait-collection.jpg"].variants[0]!;
+    expect(portrait.bytes + collection.bytes).toBeLessThan(100_000);
+    const html = renderEdition(readFileSync("index.html", "utf8"), "life");
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    for (const image of doc.querySelectorAll<HTMLImageElement>(
+      ".studio-board img",
+    )) {
+      expect(image.getAttribute("srcset")).toContain("480w");
+      expect(image.getAttribute("src")).not.toBeNull();
+      expect(image.getAttribute("width")).not.toBeNull();
+    }
+  });
+
+  it("does not request hidden slides until the viewer selects them", () => {
+    document.body.innerHTML = `<div id="gallery"><section>${renderImage("./media/hisense/five-modules.webp", "总览", { deferred: true })}</section><section aria-hidden="true" inert>${renderImage("./media/aigc/core-chain.webp", "链路", { deferred: true })}</section></div>`;
+    const root = document.querySelector("#gallery")!;
+    const images = root.querySelectorAll("img");
+    expect(images[0]!.getAttribute("src")).toBeNull();
+    activateMedia(root);
+    expect(images[0]!.src).toContain("responsive/");
+    expect(images[1]!.getAttribute("src")).toBeNull();
+    images[1]!.parentElement!.removeAttribute("aria-hidden");
+    images[1]!.parentElement!.removeAttribute("inert");
+    activateMedia(root);
+    expect(images[1]!.src).toContain("aigc-core-chain");
+  });
+
+  it("keeps a standalone poster when mobile video cannot autoplay", () => {
+    document.body.innerHTML = renderVideo(
+      "./media/hisense/prediagnosis.mp4",
+      "./media/hisense/five-modules.webp",
+      "智能预诊",
+    );
+    const wrapper = document.querySelector(".video-preview")!;
+    activateMedia(wrapper);
+    expect(wrapper.querySelector("img")!.getAttribute("src")).toContain(
+      "responsive",
+    );
+    expect(wrapper.classList.contains("is-playing")).toBe(false);
+    const video = wrapper.querySelector("video")!;
+    video.dispatchEvent(new Event("playing"));
+    expect(wrapper.classList.contains("is-playing")).toBe(true);
+    video.dispatchEvent(new Event("error"));
+    expect(wrapper.classList.contains("is-playing")).toBe(false);
+    expect(visibleMediaReady(wrapper)).toBe(false);
+  });
+
+  it("offers a retry for failed images and removes it after recovery", () => {
+    document.body.innerHTML = `<figure>${renderImage("./media/hisense/five-modules.webp", "功能总览", { deferred: true })}</figure>`;
+    const root = document.querySelector("figure")!;
+    activateMedia(root);
+    const image = root.querySelector("img")!;
+    image.dispatchEvent(new Event("error"));
+    expect(root.querySelector("button")?.textContent).toBe(
+      "图片未加载，点此重试",
+    );
+    root.querySelector("button")!.click();
+    expect(image.dataset.mediaState).toBe("loading");
+    image.dispatchEvent(new Event("load"));
+    expect(root.querySelector("button")).toBeNull();
+    expect(image.dataset.mediaState).toBe("ready");
+  });
+});

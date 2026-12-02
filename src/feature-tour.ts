@@ -1,5 +1,7 @@
 import type { FeatureTour } from "./data/showcase";
 import { escapeHtml as esc } from "./text-emphasis";
+import { renderImage, renderVideo } from "./image-markup";
+import { activateMedia, visibleMediaReady } from "./media-loading";
 
 export function renderFeatureTour(
   tour: FeatureTour,
@@ -14,9 +16,15 @@ export function renderFeatureTour(
         (step, i) =>
           `<div class="feature-frame${i === 0 ? " is-current" : ""}${step.companionSrc ? " feature-pair" : ""}" data-tour-frame aria-hidden="${i !== 0}">${
             step.videoSrc
-              ? `<video data-tour-video src="${prefix}${esc(step.videoSrc)}" poster="${prefix}${esc(step.src)}" muted loop playsinline preload="none" aria-label="${esc(step.title)}操作演示"></video>`
-              : `<img src="${prefix}${esc(step.src)}" alt="${esc(step.title)}：${esc(step.detail)}" loading="${eager && i === 0 ? "eager" : "lazy"}" decoding="async" draggable="false" />`
-          }${step.companionSrc ? `<img src="${prefix}${esc(step.companionSrc)}" alt="${esc(step.title)}相关素材" loading="lazy" decoding="async" draggable="false" />` : ""}</div>`,
+              ? renderVideo(step.videoSrc, step.src, `${step.title}操作演示`, {
+                  prefix,
+                  attributes: "data-tour-video",
+                })
+              : renderImage(step.src, `${step.title}：${step.detail}`, {
+                  prefix,
+                  deferred: true,
+                })
+          }${step.companionSrc ? renderImage(step.companionSrc, `${step.title}相关素材`, { prefix, deferred: true }) : ""}</div>`,
       )
       .join("")}</div>
     <div class="feature-notes">${tour.steps.map((step, i) => `<p data-tour-note${i ? " hidden" : ""}><strong>${esc(step.title)}</strong><span>${esc(step.detail)}</span></p>`).join("")}</div>
@@ -51,6 +59,8 @@ export function bindFeatureTour(root: HTMLElement) {
   };
   const sync = () => {
     stop();
+    if (visible && !root.closest('[aria-hidden="true"], [inert]'))
+      activateMedia(frames[index]!);
     frames.forEach((frame, i) => {
       const video = frame.querySelector<HTMLVideoElement>("video");
       if (!video) return;
@@ -64,7 +74,10 @@ export function bindFeatureTour(root: HTMLElement) {
       frames[index]?.querySelector("video") ? 8500 : 5500,
       manualUntil - Date.now(),
     );
-    timer = setTimeout(() => select((index + 1) % frames.length), delay);
+    timer = setTimeout(() => {
+      if (!visibleMediaReady(frames[index]!)) sync();
+      else select((index + 1) % frames.length);
+    }, delay);
   };
   const select = (next: number, manual = false) => {
     index = (next + frames.length) % frames.length;
@@ -122,6 +135,7 @@ export function bindFeatureTour(root: HTMLElement) {
   root.addEventListener("focusin", onFocus);
   root.addEventListener("focusout", onBlur);
   document.addEventListener("visibilitychange", sync);
+  root.addEventListener("mediaready", sync);
   reduced.addEventListener("change", sync);
   return {
     sync,
@@ -136,6 +150,7 @@ export function bindFeatureTour(root: HTMLElement) {
       root.removeEventListener("focusin", onFocus);
       root.removeEventListener("focusout", onBlur);
       document.removeEventListener("visibilitychange", sync);
+      root.removeEventListener("mediaready", sync);
       reduced.removeEventListener("change", sync);
       frames.forEach((frame) =>
         frame.querySelector<HTMLVideoElement>("video")?.pause(),

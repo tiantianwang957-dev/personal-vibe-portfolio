@@ -33,7 +33,9 @@ describe("photography collection separated from operations", () => {
   it("opens full originals in a separate dialog, outside the operations carousel", () => {
     expect(viewer.isOpen()).toBe(true);
     expect(dialog.querySelectorAll("img")).toHaveLength(2);
-    expect(dialog.querySelector("img")?.src).toContain("graduation-blue.jpg");
+    expect(dialog.querySelector("img")?.getAttribute("data-src")).toContain(
+      "photography-graduation-blue-",
+    );
     expect(
       getItem("photography")!.gallery!.every(
         (media) => !/graduation|portraits|portrait-collection/.test(media.src),
@@ -47,7 +49,9 @@ describe("photography collection separated from operations", () => {
     expect(dialog.querySelector('[aria-pressed="true"]')?.textContent).toBe(
       "四季人像",
     );
-    expect(dialog.querySelector("img")?.src).toContain("autumn-portraits.jpg");
+    expect(dialog.querySelector("img")?.getAttribute("data-src")).toContain(
+      "photography-autumn-portraits-",
+    );
     dialog.querySelector<HTMLButtonElement>('[data-photo-group="2"]')!.click();
     expect(dialog.querySelector("[data-photo-count]")?.textContent).toBe(
       "03 / 03",

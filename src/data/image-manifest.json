@@ -1,0 +1,1395 @@
+{
+  "./media/aigc/ar-preview.webp": {
+    "width": 720,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-ar-preview-d494732922-480.webp",
+        "width": 480,
+        "bytes": 14474
+      },
+      {
+        "src": "./media/responsive/aigc-ar-preview-d494732922-720.webp",
+        "width": 720,
+        "bytes": 23190
+      }
+    ]
+  },
+  "./media/aigc/audience-channels.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-audience-channels-6a60b5e0b3-480.webp",
+        "width": 480,
+        "bytes": 34684
+      },
+      {
+        "src": "./media/responsive/aigc-audience-channels-6a60b5e0b3-960.webp",
+        "width": 960,
+        "bytes": 93118
+      },
+      {
+        "src": "./media/responsive/aigc-audience-channels-6a60b5e0b3-1600.webp",
+        "width": 1600,
+        "bytes": 174824
+      }
+    ]
+  },
+  "./media/aigc/bookmark.webp": {
+    "width": 1600,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-bookmark-c0c3ff94a9-480.webp",
+        "width": 480,
+        "bytes": 6134
+      },
+      {
+        "src": "./media/responsive/aigc-bookmark-c0c3ff94a9-960.webp",
+        "width": 960,
+        "bytes": 18172
+      },
+      {
+        "src": "./media/responsive/aigc-bookmark-c0c3ff94a9-1600.webp",
+        "width": 1600,
+        "bytes": 41012
+      }
+    ]
+  },
+  "./media/aigc/core-chain.webp": {
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-core-chain-75dad24aec-480.webp",
+        "width": 480,
+        "bytes": 33888
+      },
+      {
+        "src": "./media/responsive/aigc-core-chain-75dad24aec-960.webp",
+        "width": 960,
+        "bytes": 92370
+      },
+      {
+        "src": "./media/responsive/aigc-core-chain-75dad24aec-1600.webp",
+        "width": 1600,
+        "bytes": 184844
+      }
+    ]
+  },
+  "./media/aigc/design-experience.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-design-experience-ee3865d89b-480.webp",
+        "width": 480,
+        "bytes": 37500
+      },
+      {
+        "src": "./media/responsive/aigc-design-experience-ee3865d89b-960.webp",
+        "width": 960,
+        "bytes": 105572
+      },
+      {
+        "src": "./media/responsive/aigc-design-experience-ee3865d89b-1600.webp",
+        "width": 1600,
+        "bytes": 196954
+      }
+    ]
+  },
+  "./media/aigc/fridge-magnet.webp": {
+    "width": 1600,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-fridge-magnet-4b12fb9ae4-480.webp",
+        "width": 480,
+        "bytes": 69640
+      },
+      {
+        "src": "./media/responsive/aigc-fridge-magnet-4b12fb9ae4-960.webp",
+        "width": 960,
+        "bytes": 211962
+      },
+      {
+        "src": "./media/responsive/aigc-fridge-magnet-4b12fb9ae4-1600.webp",
+        "width": 1600,
+        "bytes": 432516
+      }
+    ]
+  },
+  "./media/aigc/ip-products.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-ip-products-d52216f34d-480.webp",
+        "width": 480,
+        "bytes": 38572
+      },
+      {
+        "src": "./media/responsive/aigc-ip-products-d52216f34d-960.webp",
+        "width": 960,
+        "bytes": 112050
+      },
+      {
+        "src": "./media/responsive/aigc-ip-products-d52216f34d-1600.webp",
+        "width": 1600,
+        "bytes": 218718
+      }
+    ]
+  },
+  "./media/aigc/latest-3d-ar-poster.jpg": {
+    "width": 1280,
+    "height": 608,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-latest-3d-ar-poster-720140c9f8-480.webp",
+        "width": 480,
+        "bytes": 7012
+      },
+      {
+        "src": "./media/responsive/aigc-latest-3d-ar-poster-720140c9f8-960.webp",
+        "width": 960,
+        "bytes": 20654
+      },
+      {
+        "src": "./media/responsive/aigc-latest-3d-ar-poster-720140c9f8-1280.webp",
+        "width": 1280,
+        "bytes": 30766
+      }
+    ]
+  },
+  "./media/aigc/latest-brief-poster.jpg": {
+    "width": 1280,
+    "height": 608,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-latest-brief-poster-392686fa4e-480.webp",
+        "width": 480,
+        "bytes": 12190
+      },
+      {
+        "src": "./media/responsive/aigc-latest-brief-poster-392686fa4e-960.webp",
+        "width": 960,
+        "bytes": 39150
+      },
+      {
+        "src": "./media/responsive/aigc-latest-brief-poster-392686fa4e-1280.webp",
+        "width": 1280,
+        "bytes": 59324
+      }
+    ]
+  },
+  "./media/aigc/latest-generate-poster.jpg": {
+    "width": 1280,
+    "height": 608,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-latest-generate-poster-3f27339255-480.webp",
+        "width": 480,
+        "bytes": 8046
+      },
+      {
+        "src": "./media/responsive/aigc-latest-generate-poster-3f27339255-960.webp",
+        "width": 960,
+        "bytes": 24702
+      },
+      {
+        "src": "./media/responsive/aigc-latest-generate-poster-3f27339255-1280.webp",
+        "width": 1280,
+        "bytes": 36250
+      }
+    ]
+  },
+  "./media/aigc/latest-product-poster.jpg": {
+    "width": 1280,
+    "height": 608,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-latest-product-poster-65fa9acf19-480.webp",
+        "width": 480,
+        "bytes": 9098
+      },
+      {
+        "src": "./media/responsive/aigc-latest-product-poster-65fa9acf19-960.webp",
+        "width": 960,
+        "bytes": 27226
+      },
+      {
+        "src": "./media/responsive/aigc-latest-product-poster-65fa9acf19-1280.webp",
+        "width": 1280,
+        "bytes": 39436
+      }
+    ]
+  },
+  "./media/aigc/necklace.webp": {
+    "width": 1600,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-necklace-7a765a8be8-480.webp",
+        "width": 480,
+        "bytes": 11780
+      },
+      {
+        "src": "./media/responsive/aigc-necklace-7a765a8be8-960.webp",
+        "width": 960,
+        "bytes": 33406
+      },
+      {
+        "src": "./media/responsive/aigc-necklace-7a765a8be8-1600.webp",
+        "width": 1600,
+        "bytes": 64246
+      }
+    ]
+  },
+  "./media/aigc/platform.webp": {
+    "width": 1600,
+    "height": 1108,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-platform-c95dc4e736-480.webp",
+        "width": 480,
+        "bytes": 15790
+      },
+      {
+        "src": "./media/responsive/aigc-platform-c95dc4e736-960.webp",
+        "width": 960,
+        "bytes": 44122
+      },
+      {
+        "src": "./media/responsive/aigc-platform-c95dc4e736-1600.webp",
+        "width": 1600,
+        "bytes": 83484
+      }
+    ]
+  },
+  "./media/aigc/seal.webp": {
+    "width": 1600,
+    "height": 1334,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-seal-79cad9ab3e-480.webp",
+        "width": 480,
+        "bytes": 21856
+      },
+      {
+        "src": "./media/responsive/aigc-seal-79cad9ab3e-960.webp",
+        "width": 960,
+        "bytes": 81260
+      },
+      {
+        "src": "./media/responsive/aigc-seal-79cad9ab3e-1600.webp",
+        "width": 1600,
+        "bytes": 190020
+      }
+    ]
+  },
+  "./media/hisense/ai-badge.webp": {
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "src": "./media/responsive/hisense-ai-badge-dbbddcebc9-480.webp",
+        "width": 480,
+        "bytes": 10538
+      },
+      {
+        "src": "./media/responsive/hisense-ai-badge-dbbddcebc9-960.webp",
+        "width": 960,
+        "bytes": 28478
+      },
+      {
+        "src": "./media/responsive/hisense-ai-badge-dbbddcebc9-1600.webp",
+        "width": 1600,
+        "bytes": 55756
+      }
+    ]
+  },
+  "./media/hisense/closed-loop-poster.webp": {
+    "width": 1280,
+    "height": 714,
+    "variants": [
+      {
+        "src": "./media/responsive/hisense-closed-loop-poster-478851ba01-480.webp",
+        "width": 480,
+        "bytes": 9018
+      },
+      {
+        "src": "./media/responsive/hisense-closed-loop-poster-478851ba01-960.webp",
+        "width": 960,
+        "bytes": 27352
+      },
+      {
+        "src": "./media/responsive/hisense-closed-loop-poster-478851ba01-1280.webp",
+        "width": 1280,
+        "bytes": 41218
+      }
+    ]
+  },
+  "./media/hisense/five-modules.webp": {
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "src": "./media/responsive/hisense-five-modules-1f61b2d4ca-480.webp",
+        "width": 480,
+        "bytes": 12648
+      },
+      {
+        "src": "./media/responsive/hisense-five-modules-1f61b2d4ca-960.webp",
+        "width": 960,
+        "bytes": 36344
+      },
+      {
+        "src": "./media/responsive/hisense-five-modules-1f61b2d4ca-1600.webp",
+        "width": 1600,
+        "bytes": 70922
+      }
+    ]
+  },
+  "./media/hisense/four-innovations.webp": {
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "src": "./media/responsive/hisense-four-innovations-a54ec11694-480.webp",
+        "width": 480,
+        "bytes": 9986
+      },
+      {
+        "src": "./media/responsive/hisense-four-innovations-a54ec11694-960.webp",
+        "width": 960,
+        "bytes": 27166
+      },
+      {
+        "src": "./media/responsive/hisense-four-innovations-a54ec11694-1600.webp",
+        "width": 1600,
+        "bytes": 51458
+      }
+    ]
+  },
+  "./media/hisense/full-demo.webp": {
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "src": "./media/responsive/hisense-full-demo-e34c2735a0-480.webp",
+        "width": 480,
+        "bytes": 11268
+      },
+      {
+        "src": "./media/responsive/hisense-full-demo-e34c2735a0-960.webp",
+        "width": 960,
+        "bytes": 32494
+      },
+      {
+        "src": "./media/responsive/hisense-full-demo-e34c2735a0-1600.webp",
+        "width": 1600,
+        "bytes": 62742
+      }
+    ]
+  },
+  "./media/hisense/prediagnosis-poster.webp": {
+    "width": 1280,
+    "height": 754,
+    "variants": [
+      {
+        "src": "./media/responsive/hisense-prediagnosis-poster-7a3d9c4532-480.webp",
+        "width": 480,
+        "bytes": 9870
+      },
+      {
+        "src": "./media/responsive/hisense-prediagnosis-poster-7a3d9c4532-960.webp",
+        "width": 960,
+        "bytes": 28258
+      },
+      {
+        "src": "./media/responsive/hisense-prediagnosis-poster-7a3d9c4532-1280.webp",
+        "width": 1280,
+        "bytes": 44156
+      }
+    ]
+  },
+  "./media/hisense/voc-diagnosis-poster.webp": {
+    "width": 1280,
+    "height": 754,
+    "variants": [
+      {
+        "src": "./media/responsive/hisense-voc-diagnosis-poster-b1ae3671ef-480.webp",
+        "width": 480,
+        "bytes": 9998
+      },
+      {
+        "src": "./media/responsive/hisense-voc-diagnosis-poster-b1ae3671ef-960.webp",
+        "width": 960,
+        "bytes": 29414
+      },
+      {
+        "src": "./media/responsive/hisense-voc-diagnosis-poster-b1ae3671ef-1280.webp",
+        "width": 1280,
+        "bytes": 45732
+      }
+    ]
+  },
+  "./media/hisense/voc-diagnosis.webp": {
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "src": "./media/responsive/hisense-voc-diagnosis-bbdb5a245a-480.webp",
+        "width": 480,
+        "bytes": 13710
+      },
+      {
+        "src": "./media/responsive/hisense-voc-diagnosis-bbdb5a245a-960.webp",
+        "width": 960,
+        "bytes": 38446
+      },
+      {
+        "src": "./media/responsive/hisense-voc-diagnosis-bbdb5a245a-1600.webp",
+        "width": 1600,
+        "bytes": 75956
+      }
+    ]
+  },
+  "./media/photography/autumn-portraits.jpg": {
+    "width": 1279,
+    "height": 1921,
+    "variants": [
+      {
+        "src": "./media/responsive/photography-autumn-portraits-f0270e19db-480.webp",
+        "width": 480,
+        "bytes": 81330
+      },
+      {
+        "src": "./media/responsive/photography-autumn-portraits-f0270e19db-960.webp",
+        "width": 960,
+        "bytes": 192356
+      },
+      {
+        "src": "./media/responsive/photography-autumn-portraits-f0270e19db-1279.webp",
+        "width": 1279,
+        "bytes": 264254
+      }
+    ]
+  },
+  "./media/photography/cover-diagnosis.png": {
+    "width": 386,
+    "height": 265,
+    "variants": [
+      {
+        "src": "./media/responsive/photography-cover-diagnosis-275fd0f82c-386.webp",
+        "width": 386,
+        "bytes": 7730
+      }
+    ]
+  },
+  "./media/photography/engagement.png": {
+    "width": 426,
+    "height": 180,
+    "variants": [
+      {
+        "src": "./media/responsive/photography-engagement-21382c1d68-426.webp",
+        "width": 426,
+        "bytes": 3828
+      }
+    ]
+  },
+  "./media/photography/graduation-blue.jpg": {
+    "width": 1280,
+    "height": 1920,
+    "variants": [
+      {
+        "src": "./media/responsive/photography-graduation-blue-ec16199937-480.webp",
+        "width": 480,
+        "bytes": 37940
+      },
+      {
+        "src": "./media/responsive/photography-graduation-blue-ec16199937-960.webp",
+        "width": 960,
+        "bytes": 91116
+      },
+      {
+        "src": "./media/responsive/photography-graduation-blue-ec16199937-1280.webp",
+        "width": 1280,
+        "bytes": 121858
+      }
+    ]
+  },
+  "./media/photography/graduation-light.jpg": {
+    "width": 1280,
+    "height": 1920,
+    "variants": [
+      {
+        "src": "./media/responsive/photography-graduation-light-1e08ac441a-480.webp",
+        "width": 480,
+        "bytes": 103728
+      },
+      {
+        "src": "./media/responsive/photography-graduation-light-1e08ac441a-960.webp",
+        "width": 960,
+        "bytes": 260610
+      },
+      {
+        "src": "./media/responsive/photography-graduation-light-1e08ac441a-1280.webp",
+        "width": 1280,
+        "bytes": 347912
+      }
+    ]
+  },
+  "./media/photography/note-diagnosis.png": {
+    "width": 2030,
+    "height": 840,
+    "variants": [
+      {
+        "src": "./media/responsive/photography-note-diagnosis-ee7472886b-480.webp",
+        "width": 480,
+        "bytes": 3628
+      },
+      {
+        "src": "./media/responsive/photography-note-diagnosis-ee7472886b-960.webp",
+        "width": 960,
+        "bytes": 12346
+      },
+      {
+        "src": "./media/responsive/photography-note-diagnosis-ee7472886b-1600.webp",
+        "width": 1600,
+        "bytes": 30236
+      }
+    ]
+  },
+  "./media/photography/note-performance.png": {
+    "width": 2030,
+    "height": 496,
+    "variants": [
+      {
+        "src": "./media/responsive/photography-note-performance-c65b9d1800-480.webp",
+        "width": 480,
+        "bytes": 2322
+      },
+      {
+        "src": "./media/responsive/photography-note-performance-c65b9d1800-960.webp",
+        "width": 960,
+        "bytes": 7280
+      },
+      {
+        "src": "./media/responsive/photography-note-performance-c65b9d1800-1600.webp",
+        "width": 1600,
+        "bytes": 17914
+      }
+    ]
+  },
+  "./media/photography/portrait-collection.jpg": {
+    "width": 1279,
+    "height": 1706,
+    "variants": [
+      {
+        "src": "./media/responsive/photography-portrait-collection-148d464ce3-480.webp",
+        "width": 480,
+        "bytes": 80350
+      },
+      {
+        "src": "./media/responsive/photography-portrait-collection-148d464ce3-960.webp",
+        "width": 960,
+        "bytes": 199962
+      },
+      {
+        "src": "./media/responsive/photography-portrait-collection-148d464ce3-1279.webp",
+        "width": 1279,
+        "bytes": 271996
+      }
+    ]
+  },
+  "./media/photography/second-note.png": {
+    "width": 386,
+    "height": 283,
+    "variants": [
+      {
+        "src": "./media/responsive/photography-second-note-041ff36809-386.webp",
+        "width": 386,
+        "bytes": 7800
+      }
+    ]
+  },
+  "./media/photography/spring-portraits.jpg": {
+    "width": 1280,
+    "height": 2275,
+    "variants": [
+      {
+        "src": "./media/responsive/photography-spring-portraits-27e8f57720-480.webp",
+        "width": 480,
+        "bytes": 110254
+      },
+      {
+        "src": "./media/responsive/photography-spring-portraits-27e8f57720-960.webp",
+        "width": 960,
+        "bytes": 267294
+      },
+      {
+        "src": "./media/responsive/photography-spring-portraits-27e8f57720-1280.webp",
+        "width": 1280,
+        "bytes": 362040
+      }
+    ]
+  },
+  "./media/photography/warm-portraits.jpg": {
+    "width": 1279,
+    "height": 1706,
+    "variants": [
+      {
+        "src": "./media/responsive/photography-warm-portraits-74ef050c2a-480.webp",
+        "width": 480,
+        "bytes": 53658
+      },
+      {
+        "src": "./media/responsive/photography-warm-portraits-74ef050c2a-960.webp",
+        "width": 960,
+        "bytes": 127782
+      },
+      {
+        "src": "./media/responsive/photography-warm-portraits-74ef050c2a-1279.webp",
+        "width": 1279,
+        "bytes": 175610
+      }
+    ]
+  },
+  "./media/photography/works-original.jpg": {
+    "width": 1080,
+    "height": 2412,
+    "variants": [
+      {
+        "src": "./media/responsive/photography-works-original-c8e967d018-480.webp",
+        "width": 480,
+        "bytes": 69156
+      },
+      {
+        "src": "./media/responsive/photography-works-original-c8e967d018-960.webp",
+        "width": 960,
+        "bytes": 167264
+      },
+      {
+        "src": "./media/responsive/photography-works-original-c8e967d018-1080.webp",
+        "width": 1080,
+        "bytes": 184818
+      }
+    ]
+  },
+  "./media/pocket-park/activities-walkthrough-poster.jpg": {
+    "width": 392,
+    "height": 520,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-activities-walkthrough-poster-bb0611c0e6-392.webp",
+        "width": 392,
+        "bytes": 27448
+      }
+    ]
+  },
+  "./media/pocket-park/activity-sports.webp": {
+    "width": 450,
+    "height": 400,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-activity-sports-7e7c70d5be-450.webp",
+        "width": 450,
+        "bytes": 28966
+      }
+    ]
+  },
+  "./media/pocket-park/activity-zone-models.webp": {
+    "width": 718,
+    "height": 820,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-activity-zone-models-26cd2ea036-480.webp",
+        "width": 480,
+        "bytes": 54038
+      },
+      {
+        "src": "./media/responsive/pocket-park-activity-zone-models-26cd2ea036-718.webp",
+        "width": 718,
+        "bytes": 103454
+      }
+    ]
+  },
+  "./media/pocket-park/app-activities.jpeg": {
+    "width": 391,
+    "height": 793,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-app-activities-f7a84edbf5-391.webp",
+        "width": 391,
+        "bytes": 53316
+      }
+    ]
+  },
+  "./media/pocket-park/app-feedback.jpeg": {
+    "width": 379,
+    "height": 751,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-app-feedback-8158f7b318-379.webp",
+        "width": 379,
+        "bytes": 12418
+      }
+    ]
+  },
+  "./media/pocket-park/app-information.jpeg": {
+    "width": 391,
+    "height": 797,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-app-information-0f008a7c88-391.webp",
+        "width": 391,
+        "bytes": 58486
+      }
+    ]
+  },
+  "./media/pocket-park/app-navigation.jpeg": {
+    "width": 395,
+    "height": 803,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-app-navigation-55a7f40eb5-395.webp",
+        "width": 395,
+        "bytes": 55206
+      }
+    ]
+  },
+  "./media/pocket-park/app-overview.webp": {
+    "width": 435,
+    "height": 410,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-app-overview-474aede328-435.webp",
+        "width": 435,
+        "bytes": 30506
+      }
+    ]
+  },
+  "./media/pocket-park/app-profile.jpeg": {
+    "width": 369,
+    "height": 727,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-app-profile-549afcd44e-369.webp",
+        "width": 369,
+        "bytes": 12736
+      }
+    ]
+  },
+  "./media/pocket-park/app-sports.jpeg": {
+    "width": 403,
+    "height": 745,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-app-sports-bbbbf4ead6-403.webp",
+        "width": 403,
+        "bytes": 38736
+      }
+    ]
+  },
+  "./media/pocket-park/app-walkthrough-poster.jpg": {
+    "width": 392,
+    "height": 520,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-app-walkthrough-poster-f91d2986e5-392.webp",
+        "width": 392,
+        "bytes": 26204
+      }
+    ]
+  },
+  "./media/pocket-park/feedback-profile.webp": {
+    "width": 435,
+    "height": 400,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-feedback-profile-1779787e0d-435.webp",
+        "width": 435,
+        "bytes": 9462
+      }
+    ]
+  },
+  "./media/pocket-park/feedback-walkthrough-poster.jpg": {
+    "width": 392,
+    "height": 520,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-feedback-walkthrough-poster-e4440a9d46-392.webp",
+        "width": 392,
+        "bytes": 8730
+      }
+    ]
+  },
+  "./media/pocket-park/field-research.webp": {
+    "width": 570,
+    "height": 435,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-field-research-b10a1cd238-480.webp",
+        "width": 480,
+        "bytes": 39078
+      },
+      {
+        "src": "./media/responsive/pocket-park-field-research-b10a1cd238-570.webp",
+        "width": 570,
+        "bytes": 54648
+      }
+    ]
+  },
+  "./media/pocket-park/model-activity-a.jpeg": {
+    "width": 1042,
+    "height": 616,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-model-activity-a-984df2fcd5-480.webp",
+        "width": 480,
+        "bytes": 30510
+      },
+      {
+        "src": "./media/responsive/pocket-park-model-activity-a-984df2fcd5-960.webp",
+        "width": 960,
+        "bytes": 102644
+      },
+      {
+        "src": "./media/responsive/pocket-park-model-activity-a-984df2fcd5-1042.webp",
+        "width": 1042,
+        "bytes": 118914
+      }
+    ]
+  },
+  "./media/pocket-park/model-activity-b.jpeg": {
+    "width": 1280,
+    "height": 770,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-model-activity-b-13c63588bf-480.webp",
+        "width": 480,
+        "bytes": 29982
+      },
+      {
+        "src": "./media/responsive/pocket-park-model-activity-b-13c63588bf-960.webp",
+        "width": 960,
+        "bytes": 91080
+      },
+      {
+        "src": "./media/responsive/pocket-park-model-activity-b-13c63588bf-1280.webp",
+        "width": 1280,
+        "bytes": 134636
+      }
+    ]
+  },
+  "./media/pocket-park/model-original.jpeg": {
+    "width": 1291,
+    "height": 785,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-model-original-81e7512e18-480.webp",
+        "width": 480,
+        "bytes": 28900
+      },
+      {
+        "src": "./media/responsive/pocket-park-model-original-81e7512e18-960.webp",
+        "width": 960,
+        "bytes": 83494
+      },
+      {
+        "src": "./media/responsive/pocket-park-model-original-81e7512e18-1291.webp",
+        "width": 1291,
+        "bytes": 117760
+      }
+    ]
+  },
+  "./media/pocket-park/park-3d-overview.webp": {
+    "width": 725,
+    "height": 450,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-park-3d-overview-a6186d8a6f-480.webp",
+        "width": 480,
+        "bytes": 26628
+      },
+      {
+        "src": "./media/responsive/pocket-park-park-3d-overview-a6186d8a6f-725.webp",
+        "width": 725,
+        "bytes": 50570
+      }
+    ]
+  },
+  "./media/pocket-park/research-route.webp": {
+    "width": 625,
+    "height": 590,
+    "variants": [
+      {
+        "src": "./media/responsive/pocket-park-research-route-57e9bce480-480.webp",
+        "width": 480,
+        "bytes": 35166
+      },
+      {
+        "src": "./media/responsive/pocket-park-research-route-57e9bce480-625.webp",
+        "width": 625,
+        "bytes": 52900
+      }
+    ]
+  },
+  "./media/profile/portrait.png": {
+    "width": 1079,
+    "height": 1275,
+    "variants": [
+      {
+        "src": "./media/responsive/profile-portrait-925328db0e-480.webp",
+        "width": 480,
+        "bytes": 13986
+      },
+      {
+        "src": "./media/responsive/profile-portrait-925328db0e-960.webp",
+        "width": 960,
+        "bytes": 36184
+      },
+      {
+        "src": "./media/responsive/profile-portrait-925328db0e-1079.webp",
+        "width": 1079,
+        "bytes": 42048
+      }
+    ]
+  },
+  "./media/usage-platform/demo-drilldown.jpg": {
+    "width": 980,
+    "height": 500,
+    "variants": [
+      {
+        "src": "./media/responsive/usage-platform-demo-drilldown-d187e96f68-480.webp",
+        "width": 480,
+        "bytes": 14330
+      },
+      {
+        "src": "./media/responsive/usage-platform-demo-drilldown-d187e96f68-960.webp",
+        "width": 960,
+        "bytes": 43668
+      },
+      {
+        "src": "./media/responsive/usage-platform-demo-drilldown-d187e96f68-980.webp",
+        "width": 980,
+        "bytes": 44880
+      }
+    ]
+  },
+  "./media/usage-platform/demo-metrics.png": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "src": "./media/responsive/usage-platform-demo-metrics-d69d106211-480.webp",
+        "width": 480,
+        "bytes": 17480
+      },
+      {
+        "src": "./media/responsive/usage-platform-demo-metrics-d69d106211-960.webp",
+        "width": 960,
+        "bytes": 52658
+      },
+      {
+        "src": "./media/responsive/usage-platform-demo-metrics-d69d106211-1600.webp",
+        "width": 1600,
+        "bytes": 127018
+      }
+    ]
+  },
+  "./media/usage-platform/demo-overview.png": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "src": "./media/responsive/usage-platform-demo-overview-5c8967bc21-480.webp",
+        "width": 480,
+        "bytes": 13016
+      },
+      {
+        "src": "./media/responsive/usage-platform-demo-overview-5c8967bc21-960.webp",
+        "width": 960,
+        "bytes": 42592
+      },
+      {
+        "src": "./media/responsive/usage-platform-demo-overview-5c8967bc21-1600.webp",
+        "width": 1600,
+        "bytes": 104590
+      }
+    ]
+  },
+  "./media/usage-platform/demo-push.png": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "src": "./media/responsive/usage-platform-demo-push-f53306b39d-480.webp",
+        "width": 480,
+        "bytes": 9820
+      },
+      {
+        "src": "./media/responsive/usage-platform-demo-push-f53306b39d-960.webp",
+        "width": 960,
+        "bytes": 31270
+      },
+      {
+        "src": "./media/responsive/usage-platform-demo-push-f53306b39d-1600.webp",
+        "width": 1600,
+        "bytes": 77620
+      }
+    ]
+  },
+  "./media/usage-platform/demo-usage.png": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "src": "./media/responsive/usage-platform-demo-usage-32ed29712a-480.webp",
+        "width": 480,
+        "bytes": 13018
+      },
+      {
+        "src": "./media/responsive/usage-platform-demo-usage-32ed29712a-960.webp",
+        "width": 960,
+        "bytes": 41218
+      },
+      {
+        "src": "./media/responsive/usage-platform-demo-usage-32ed29712a-1600.webp",
+        "width": 1600,
+        "bytes": 98818
+      }
+    ]
+  },
+  "./media/usage-platform/demo-workflow.png": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "src": "./media/responsive/usage-platform-demo-workflow-3b924aa06e-480.webp",
+        "width": 480,
+        "bytes": 12158
+      },
+      {
+        "src": "./media/responsive/usage-platform-demo-workflow-3b924aa06e-960.webp",
+        "width": 960,
+        "bytes": 37566
+      },
+      {
+        "src": "./media/responsive/usage-platform-demo-workflow-3b924aa06e-1600.webp",
+        "width": 1600,
+        "bytes": 88874
+      }
+    ]
+  },
+  "./media/weibo/campaign-original.png": {
+    "width": 362,
+    "height": 659,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-campaign-original-82b5ab6e65-362.webp",
+        "width": 362,
+        "bytes": 43660
+      }
+    ]
+  },
+  "./media/weibo/campaign-poster.jpg": {
+    "width": 750,
+    "height": 1334,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-campaign-poster-f667923f7f-480.webp",
+        "width": 480,
+        "bytes": 55652
+      },
+      {
+        "src": "./media/responsive/weibo-campaign-poster-f667923f7f-750.webp",
+        "width": 750,
+        "bytes": 114050
+      }
+    ]
+  },
+  "./media/weibo/content-event-original.png": {
+    "width": 728,
+    "height": 386,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-content-event-original-e72084f6eb-480.webp",
+        "width": 480,
+        "bytes": 26570
+      },
+      {
+        "src": "./media/responsive/weibo-content-event-original-e72084f6eb-728.webp",
+        "width": 728,
+        "bytes": 46268
+      }
+    ]
+  },
+  "./media/weibo/creator-quiz-poster.jpg": {
+    "width": 1080,
+    "height": 1920,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-creator-quiz-poster-edf8788e74-480.webp",
+        "width": 480,
+        "bytes": 53818
+      },
+      {
+        "src": "./media/responsive/weibo-creator-quiz-poster-edf8788e74-960.webp",
+        "width": 960,
+        "bytes": 168148
+      },
+      {
+        "src": "./media/responsive/weibo-creator-quiz-poster-edf8788e74-1080.webp",
+        "width": 1080,
+        "bytes": 252368
+      }
+    ]
+  },
+  "./media/weibo/drama-topic-view.webp": {
+    "width": 936,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-drama-topic-view-559bcb0f45-480.webp",
+        "width": 480,
+        "bytes": 20310
+      },
+      {
+        "src": "./media/responsive/weibo-drama-topic-view-559bcb0f45-936.webp",
+        "width": 936,
+        "bytes": 39692
+      }
+    ]
+  },
+  "./media/weibo/event-portrait-original.jpg": {
+    "width": 1276,
+    "height": 1702,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-event-portrait-original-f5a14aac9e-480.webp",
+        "width": 480,
+        "bytes": 36818
+      },
+      {
+        "src": "./media/responsive/weibo-event-portrait-original-f5a14aac9e-960.webp",
+        "width": 960,
+        "bytes": 88030
+      },
+      {
+        "src": "./media/responsive/weibo-event-portrait-original-f5a14aac9e-1276.webp",
+        "width": 1276,
+        "bytes": 126196
+      }
+    ]
+  },
+  "./media/weibo/event-results-original.png": {
+    "width": 680,
+    "height": 425,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-event-results-original-7d8721c058-480.webp",
+        "width": 480,
+        "bytes": 19616
+      },
+      {
+        "src": "./media/responsive/weibo-event-results-original-7d8721c058-680.webp",
+        "width": 680,
+        "bytes": 30380
+      }
+    ]
+  },
+  "./media/weibo/law-topic-page.jpg": {
+    "width": 1170,
+    "height": 2532,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-law-topic-page-fe0eeb3dfc-480.webp",
+        "width": 480,
+        "bytes": 44112
+      },
+      {
+        "src": "./media/responsive/weibo-law-topic-page-fe0eeb3dfc-960.webp",
+        "width": 960,
+        "bytes": 101664
+      },
+      {
+        "src": "./media/responsive/weibo-law-topic-page-fe0eeb3dfc-1170.webp",
+        "width": 1170,
+        "bytes": 132454
+      }
+    ]
+  },
+  "./media/weibo/law-topic-view.webp": {
+    "width": 936,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-law-topic-view-13fcbb1156-480.webp",
+        "width": 480,
+        "bytes": 33174
+      },
+      {
+        "src": "./media/responsive/weibo-law-topic-view-13fcbb1156-936.webp",
+        "width": 936,
+        "bytes": 69272
+      }
+    ]
+  },
+  "./media/weibo/media-hotsearch-view.webp": {
+    "width": 936,
+    "height": 1872,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-media-hotsearch-view-96a47ee4f4-480.webp",
+        "width": 480,
+        "bytes": 55826
+      },
+      {
+        "src": "./media/responsive/weibo-media-hotsearch-view-96a47ee4f4-936.webp",
+        "width": 936,
+        "bytes": 136144
+      }
+    ]
+  },
+  "./media/weibo/media-hotsearch.jpg": {
+    "width": 750,
+    "height": 1508,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-media-hotsearch-186a4cd4ed-480.webp",
+        "width": 480,
+        "bytes": 57762
+      },
+      {
+        "src": "./media/responsive/weibo-media-hotsearch-186a4cd4ed-750.webp",
+        "width": 750,
+        "bytes": 113604
+      }
+    ]
+  },
+  "./media/weibo/media-partners.jpg": {
+    "width": 744,
+    "height": 618,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-media-partners-9f0a57b1c9-480.webp",
+        "width": 480,
+        "bytes": 23920
+      },
+      {
+        "src": "./media/responsive/weibo-media-partners-9f0a57b1c9-744.webp",
+        "width": 744,
+        "bytes": 44082
+      }
+    ]
+  },
+  "./media/weibo/ppt-creators-original.png": {
+    "width": 1326,
+    "height": 552,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-ppt-creators-original-3586ad5da5-480.webp",
+        "width": 480,
+        "bytes": 20026
+      },
+      {
+        "src": "./media/responsive/weibo-ppt-creators-original-3586ad5da5-960.webp",
+        "width": 960,
+        "bytes": 58378
+      },
+      {
+        "src": "./media/responsive/weibo-ppt-creators-original-3586ad5da5-1326.webp",
+        "width": 1326,
+        "bytes": 90178
+      }
+    ]
+  },
+  "./media/weibo/ppt-operations-original.png": {
+    "width": 1256,
+    "height": 552,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-ppt-operations-original-1e9fd1a30c-480.webp",
+        "width": 480,
+        "bytes": 23378
+      },
+      {
+        "src": "./media/responsive/weibo-ppt-operations-original-1e9fd1a30c-960.webp",
+        "width": 960,
+        "bytes": 65236
+      },
+      {
+        "src": "./media/responsive/weibo-ppt-operations-original-1e9fd1a30c-1256.webp",
+        "width": 1256,
+        "bytes": 94016
+      }
+    ]
+  },
+  "./media/weibo/quiz-card.jpg": {
+    "width": 885,
+    "height": 1164,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-quiz-card-4ef0a6165c-480.webp",
+        "width": 480,
+        "bytes": 22258
+      },
+      {
+        "src": "./media/responsive/weibo-quiz-card-4ef0a6165c-885.webp",
+        "width": 885,
+        "bytes": 45728
+      }
+    ]
+  },
+  "./media/weibo/topic-data-view.webp": {
+    "width": 936,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-topic-data-view-dfb1c46c0c-480.webp",
+        "width": 480,
+        "bytes": 23386
+      },
+      {
+        "src": "./media/responsive/weibo-topic-data-view-dfb1c46c0c-936.webp",
+        "width": 936,
+        "bytes": 51206
+      }
+    ]
+  },
+  "./media/weibo/topic-data.jpg": {
+    "width": 1170,
+    "height": 2532,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-topic-data-253a484f4f-480.webp",
+        "width": 480,
+        "bytes": 31802
+      },
+      {
+        "src": "./media/responsive/weibo-topic-data-253a484f4f-960.webp",
+        "width": 960,
+        "bytes": 78436
+      },
+      {
+        "src": "./media/responsive/weibo-topic-data-253a484f4f-1170.webp",
+        "width": 1170,
+        "bytes": 99486
+      }
+    ]
+  },
+  "./media/weibo/topic-original.png": {
+    "width": 469,
+    "height": 749,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-topic-original-60190ed444-469.webp",
+        "width": 469,
+        "bytes": 23824
+      }
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { renderEdition } from "./site-pages";
 
 const home = readFileSync(
   resolve(import.meta.dirname, "../index.html"),
@@ -58,17 +59,18 @@ describe("presentation website structure", () => {
   });
 
   it("autoplays visible case demos without requiring controls", () => {
-    expect(script).toContain("data-video-toggle aria-label=");
-    expect(script).toContain('preload="metadata"');
+    expect(script).toContain("data-video-toggle");
+    expect(script).toContain("renderVideo(media.src, media.poster");
     expect(script).not.toContain("playsinline controls");
     expect(script).toContain("prefers-reduced-motion: reduce");
     expect(script).toContain("IntersectionObserver");
   });
 
   it("retains the personal introduction and photo area", () => {
-    expect(home).toContain("你好，我是");
-    expect(home).toContain("三个小红书账号");
-    expect(home).toContain('alt="王湉甜个人照片"');
+    const life = renderEdition(home, "life");
+    expect(life).toContain("王湉甜的个人主页");
+    expect(life).toContain("三个小红书账号");
+    expect(life).toContain('alt="王湉甜个人照片"');
   });
 
   it("does not use separate case pages as primary navigation", () => {
