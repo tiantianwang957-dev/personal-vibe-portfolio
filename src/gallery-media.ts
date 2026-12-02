@@ -1,4 +1,5 @@
 import type { GalleryItem } from "./data/content";
+import { observeFeatureTours, renderFeatureTour } from "./feature-tour";
 
 const escape = (value: string): string =>
   value
@@ -12,6 +13,8 @@ export function renderGalleryMedia(
   prefix = "",
   eager = false,
 ): string {
+  if (media.walkthrough)
+    return renderFeatureTour(media.walkthrough, prefix, eager);
   const image = (file: string, alt: string, className = "") =>
     `<img class="${className}" src="${prefix}${escape(file)}" alt="${escape(alt)}" loading="${eager ? "eager" : "lazy"}" decoding="async" draggable="false" />`;
   const asset = (name: string) => `./media/photography/${name}`;
@@ -106,8 +109,25 @@ export function renderGalleryMedia(
 }
 
 let motionObserver: IntersectionObserver | undefined;
+let evidenceObserver: IntersectionObserver | undefined;
 
 export function observeGalleryMotion(): void {
+  observeFeatureTours();
+  evidenceObserver?.disconnect();
+  evidenceObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) =>
+        entry.target.classList.toggle(
+          "is-evidence-visible",
+          entry.isIntersecting && entry.intersectionRatio >= 0.4,
+        ),
+      );
+    },
+    { threshold: [0, 0.4] },
+  );
+  document
+    .querySelectorAll(".evidence-board")
+    .forEach((board) => evidenceObserver!.observe(board));
   motionObserver?.disconnect();
   const videos = document.querySelectorAll<HTMLVideoElement>(
     "[data-gallery-video]",

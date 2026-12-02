@@ -5,6 +5,9 @@ import "./styles/home-studio.css";
 import "./styles/park-preview.css";
 import "./styles/portfolio-motion.css";
 import "./styles/portfolio-typography.css";
+import "./styles/showcase.css";
+import { renderUsageBrief } from "./usage-brief";
+import { mountPhotographyPortfolio } from "./photography-portfolio";
 import {
   animateArrival,
   bindNavigationIndicator,
@@ -65,6 +68,15 @@ let galleryDrag:
 let suppressGalleryClick = false;
 let lastGalleryInteraction = 0;
 let videoObserver: IntersectionObserver | undefined;
+const photographyPortfolio = mountPhotographyPortfolio({
+  onOpen: () => {
+    clearGalleryTimer();
+  },
+  onClose: () => {
+    scheduleGalleryAutoplay();
+    observeGalleryMotion();
+  },
+});
 
 function twoDigits(value: number): string {
   return String(value).padStart(2, "0");
@@ -84,7 +96,7 @@ function renderGallery(item: PortfolioItem): string {
           image.src,
         );
       return `
-        <div class="gallery-slide${index === 0 ? " is-current" : ""}${usesPortraitBackdrop ? " has-portrait-backdrop" : ""}"${usesPortraitBackdrop ? ` style="--gallery-image: url('${escapeHtml(image.src)}')"` : ""} aria-label="${escapeHtml(image.caption)}" aria-hidden="${index !== 0}">
+        <div class="gallery-slide${index === 0 ? " is-current" : ""}${usesPortraitBackdrop ? " has-portrait-backdrop" : ""}"${usesPortraitBackdrop ? ` style="--gallery-image: url('${escapeHtml(image.src)}')"` : ""} aria-label="${escapeHtml(image.caption)}" aria-hidden="${index !== 0}"${index !== 0 ? " inert" : ""}>
           ${renderGalleryMedia(image, "", index === 0)}
         </div>`;
     })
@@ -173,10 +185,10 @@ function renderCase(
         <h2>${escapeHtml(title!)}${subtitle ? `<span class="case-subtitle">${escapeHtml(subtitle)}</span>` : ""}</h2>
         <p class="slide-summary">${escapeHtml(item.summary)}</p>
         <div class="meta"><span>${escapeHtml(item.role)}</span><span>${escapeHtml(item.period)}</span></div>
-        <ul class="metric-list result-metrics" aria-label="关键结果">${metrics}</ul>
-        <ol class="slide-highlights${usesExpandedStory ? " is-expanded" : ""}">${highlights}</ol>
+        ${item.id === "usage-platform" ? renderUsageBrief(item) : `<ul class="metric-list result-metrics" aria-label="关键结果">${metrics}</ul><ol class="slide-highlights${usesExpandedStory ? " is-expanded" : ""}">${highlights}</ol>`}
         <div class="case-actions">
           <button class="case-link" type="button" data-open-case="${escapeHtml(item.id)}">查看完整案例 <span aria-hidden="true">↗</span></button>
+          ${item.id === "photography" ? '<button class="photography-portfolio-link" type="button" data-open-photography>摄影作品集 <span aria-hidden="true">↗</span></button>' : ""}
           ${item.externalUrl ? `<a class="external-case-link" href="${escapeHtml(item.externalUrl)}" target="_blank" rel="noopener noreferrer">线上 Demo <span aria-hidden="true">↗</span></a>` : ""}
         </div>
       </div>
@@ -227,6 +239,7 @@ function updateGallery(item: PortfolioItem, nextIndex: number): void {
     .forEach((slide, slideIndex) => {
       slide.classList.toggle("is-current", slideIndex === index);
       slide.setAttribute("aria-hidden", String(slideIndex !== index));
+      slide.inert = slideIndex !== index;
       const video = slide.querySelector<HTMLVideoElement>(
         "[data-gallery-video]",
       );
@@ -259,6 +272,7 @@ function scheduleGalleryAutoplay(): void {
   if (
     !item?.gallery?.length ||
     dialog?.open ||
+    photographyPortfolio.isOpen() ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
   )
     return;
@@ -268,14 +282,25 @@ function scheduleGalleryAutoplay(): void {
   if (!gallery) return;
   galleryTimer = window.setTimeout(
     () => {
-      if (Date.now() - lastGalleryInteraction < 8000) {
+      const tour = gallery.querySelector<HTMLElement>(
+        ".gallery-slide.is-current [data-feature-tour]",
+      );
+      if (
+        Date.now() - lastGalleryInteraction < 8000 ||
+        tour?.matches(":hover") ||
+        tour?.contains(document.activeElement)
+      ) {
         scheduleGalleryAutoplay();
         return;
       }
       updateGallery(item, (galleryIndexes.get(item.id) ?? 0) + 1);
       scheduleGalleryAutoplay();
     },
-    item.gallery[galleryIndexes.get(item.id) ?? 0]?.videoSrc ? 10000 : 5000,
+    item.gallery[galleryIndexes.get(item.id) ?? 0]?.walkthrough
+      ? 36000
+      : item.gallery[galleryIndexes.get(item.id) ?? 0]?.videoSrc
+        ? 10000
+        : 5000,
   );
 }
 
@@ -546,6 +571,8 @@ document.addEventListener("click", (event) => {
         (entry) => entry.id === item.id,
       );
       const dot = target.closest<HTMLButtonElement>("[data-gallery-dot]");
+      if (target.closest("[data-tour-step]"))
+        lastGalleryInteraction = Date.now();
       if (dot) {
         lastGalleryInteraction = Date.now();
         updateGallery(item, Number(dot.dataset.galleryDot));
@@ -562,7 +589,7 @@ document.addEventListener("click", (event) => {
   if (item) openCase(item, button);
 });
 bindGalleryControls({
-  disabled: () => Boolean(dialog?.open),
+  disabled: () => Boolean(dialog?.open) || photographyPortfolio.isOpen(),
   fallback: () => {
     const item = getActiveGalleryItem();
     if (!item) return;

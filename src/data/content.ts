@@ -1,3 +1,12 @@
+import {
+  aigcTour,
+  hisenseTour,
+  photographyTour,
+  usageTour,
+  weiboTour,
+  type FeatureTour,
+} from "./showcase";
+
 export type Section = "projects" | "operations";
 
 export interface GalleryItem {
@@ -7,6 +16,7 @@ export interface GalleryItem {
   videoSrc?: string;
   secondarySrc?: string;
   tertiarySrc?: string;
+  walkthrough?: FeatureTour;
   tour?: {
     intro: string;
     steps: Array<{ title: string; detail: string }>;
@@ -102,7 +112,8 @@ export const portfolioItems: PortfolioItem[] = [
         src: "./media/hisense/full-demo.webp",
         videoSrc: "./media/hisense/closed-loop.mp4",
         alt: "完整服务闭环 Demo 的报修诊断、服务执行、风险审核和结果闭环流程",
-        caption: "闭环回访｜真实操作演示",
+        caption: "服务闭环｜预诊、诊断与回访",
+        walkthrough: hisenseTour,
       },
     ],
     story: [
@@ -202,7 +213,8 @@ export const portfolioItems: PortfolioItem[] = [
         src: "./media/aigc/latest-brief.gif",
         videoSrc: "./media/aigc/latest-brief-hd.mp4",
         alt: "最新产品平台中选择参考方案并输入创意需求的操作演示",
-        caption: "创意需求与参考输入",
+        caption: "功能演示｜创意到 3D／AR",
+        walkthrough: aigcTour,
       },
       {
         src: "./media/aigc/latest-generate.gif",
@@ -288,7 +300,8 @@ export const portfolioItems: PortfolioItem[] = [
       {
         src: "./media/usage-platform/demo-overview.png",
         alt: "汽车产品使用率平台运营总览，展示前三后三与全量指标",
-        caption: "运营总览｜从异常发现开始",
+        caption: "闭环演示｜异常、下钻与整改",
+        walkthrough: usageTour,
       },
       {
         src: "./media/usage-platform/demo-metrics.png",
@@ -530,7 +543,8 @@ export const portfolioItems: PortfolioItem[] = [
       {
         src: "./media/weibo/content-event-original.png",
         alt: "法治题材影视内容活动现场",
-        caption: "线下协同｜法治内容活动现场",
+        caption: "运营路径｜内容、参与与复盘",
+        walkthrough: weiboTour,
       },
     ],
     story: [
@@ -601,32 +615,10 @@ export const portfolioItems: PortfolioItem[] = [
     visualLabel: "摄影作品、笔记数据与内容诊断",
     gallery: [
       {
-        src: "./media/photography/graduation-blue.jpg",
-        secondarySrc: "./media/photography/graduation-light.jpg",
-        alt: "原创毕业季摄影：蓝天下的学士服与树影中的红裙人像",
-        caption: "内容定位｜从摄影作品到个人品牌",
-        presentation: "photo-overview",
-      },
-      {
-        src: "./media/photography/graduation-blue.jpg",
-        secondarySrc: "./media/photography/graduation-light.jpg",
-        alt: "毕业季摄影作品：蓝天、学士服、红裙与校园树影",
-        caption: "摄影作品｜把毕业季拍成一段明亮的记忆",
-        presentation: "photo-series",
-      },
-      {
-        src: "./media/photography/autumn-portraits.jpg",
-        secondarySrc: "./media/photography/spring-portraits.jpg",
-        alt: "四季人像作品：秋日银杏与春日花树下的校园写真",
-        caption: "摄影作品｜银杏与花树，四季里的校园人像",
-        presentation: "photo-series",
-      },
-      {
-        src: "./media/photography/warm-portraits.jpg",
-        secondarySrc: "./media/photography/portrait-collection.jpg",
-        alt: "氛围写真与人像作品合集：室内暖光、节日、户外与夜景",
-        caption: "摄影作品｜不同光线下的人物与情绪",
-        presentation: "photo-series",
+        src: "./media/photography/works-original.jpg",
+        alt: "摄影账号内容策划、代表笔记表现与数据诊断",
+        caption: "运营路径｜定位、内容与数据迭代",
+        walkthrough: photographyTour,
       },
       {
         src: "./media/photography/note-performance.png",

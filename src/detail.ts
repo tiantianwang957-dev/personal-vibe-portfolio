@@ -4,6 +4,8 @@ import "./styles/portfolio-refinements.css";
 import "./styles/park-preview.css";
 import "./styles/portfolio-motion.css";
 import "./styles/portfolio-typography.css";
+import "./styles/showcase.css";
+import { mountPhotographyPortfolio } from "./photography-portfolio";
 import { getItem } from "./data/content";
 import { observeGalleryMotion, renderGalleryMedia } from "./gallery-media";
 import { renderEmphasis } from "./text-emphasis";
@@ -33,6 +35,7 @@ if (!root || !item) {
     <header class="case-hero">
       <a class="back-link" href="../index.html">← 返回作品集</a>
       <h1>${item.title}</h1>
+      ${item.id === "photography" ? '<button class="photography-portfolio-link" type="button" data-open-photography>摄影作品集 ↗</button>' : ""}
       <p class="case-lead">${item.summary}</p>
       <div class="meta"><span>${item.role}</span><span>${item.period}</span></div>
       <ul class="metric-list result-metrics" aria-label="关键结果">${item.results.map(({ value, label }) => `<li><strong>${value}</strong><span>${label}</span></li>`).join("")}</ul>
@@ -45,4 +48,5 @@ if (!root || !item) {
     </section>
     <aside class="next-step"><p>${item.gallery?.length ? "以上素材来自项目成果与路演材料。" : "这份案例仍在持续补充真实素材。"}</p><a href="../index.html#work">查看其他项目 →</a></aside>`;
   observeGalleryMotion();
+  if (item.id === "photography") mountPhotographyPortfolio({ prefix: "." });
 }
