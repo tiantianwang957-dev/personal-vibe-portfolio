@@ -237,30 +237,6 @@ body.presentation-site {
 .case-gallery.is-dragging .gallery-track {
   transition: none;
 }
-.gallery-status {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-}
-.gallery-autoplay {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  background: transparent;
-  color: var(--forest);
-  border: 1px solid #ced5c5;
-  border-radius: 50%;
-  font: 700 12px/1 var(--font-sans);
-  cursor: pointer;
-}
-.gallery-autoplay[aria-pressed="true"] {
-  background: #e8eddf;
-  color: var(--accent-ink);
-}
 html.case-is-open {
   overflow: hidden;
   scrollbar-gutter: stable;
@@ -305,9 +281,6 @@ html.case-is-open {
   .experience-copy .slide-highlights > li:hover {
     translate: 0 -2px;
   }
-  .gallery-autoplay:hover {
-    background: #e8eddf;
-  }
   .resume-case-link:hover {
     translate: 2px -1px;
   }
@@ -316,13 +289,6 @@ html.case-is-open {
   }
 }
 @media (max-width: 600px) {
-  .gallery-status {
-    gap: 5px;
-  }
-  .gallery-autoplay {
-    width: 30px;
-    height: 30px;
-  }
   .case-dialog .dialog-shell {
     max-height: calc(100dvh - 4px);
   }
@@ -333,9 +299,6 @@ html.case-is-open {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
-  }
-  .gallery-autoplay {
-    display: none;
   }
   .studio-note:hover,
   .studio-portrait:hover,

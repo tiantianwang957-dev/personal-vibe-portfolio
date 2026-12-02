@@ -54,7 +54,6 @@ const dialogClose = document.querySelector<HTMLButtonElement>(
   "[data-dialog-close]",
 );
 const galleryIndexes = new Map<string, number>();
-const pausedGalleries = new Set<string>();
 const caseIndex = document.querySelector<HTMLElement>("[data-case-index]");
 const navigationMotion = bindNavigationIndicator(
   document.querySelector<HTMLElement>("[data-view-navigation]")!,
@@ -99,7 +98,7 @@ function renderGallery(item: PortfolioItem): string {
   return `
     <div class="case-gallery" data-gallery="${escapeHtml(item.id)}" tabindex="0" aria-roledescription="轮播图" aria-label="${escapeHtml(item.title)}项目图片；使用鼠标滚轮、左右拖动或键盘方向键切换">
       <div class="gallery-viewport"><div class="gallery-track">${slides}</div></div>
-      <div class="gallery-footer"><div class="gallery-dots">${dots}</div><strong class="gallery-caption" data-gallery-caption>${escapeHtml(item.gallery[0]!.caption)}</strong><div class="gallery-status"><span class="gallery-count" data-gallery-count>01 / ${twoDigits(item.gallery.length)}</span><button class="gallery-autoplay" type="button" data-gallery-autoplay aria-label="${pausedGalleries.has(item.id) ? "继续自动轮播" : "暂停自动轮播"}" aria-pressed="${pausedGalleries.has(item.id)}">${pausedGalleries.has(item.id) ? "▶" : "Ⅱ"}</button></div></div>
+      <div class="gallery-footer"><div class="gallery-dots">${dots}</div><strong class="gallery-caption" data-gallery-caption>${escapeHtml(item.gallery[0]!.caption)}</strong><span class="gallery-count" data-gallery-count>01 / ${twoDigits(item.gallery.length)}</span></div>
     </div>`;
 }
 
@@ -259,7 +258,6 @@ function scheduleGalleryAutoplay(): void {
   const item = getActiveGalleryItem();
   if (
     !item?.gallery?.length ||
-    pausedGalleries.has(item.id) ||
     dialog?.open ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
   )
@@ -547,20 +545,6 @@ document.addEventListener("click", (event) => {
       state.indexes[item.section] = getItems(item.section).findIndex(
         (entry) => entry.id === item.id,
       );
-      if (target.closest("[data-gallery-autoplay]")) {
-        if (pausedGalleries.has(item.id)) pausedGalleries.delete(item.id);
-        else pausedGalleries.add(item.id);
-        const toggle = gallery.querySelector<HTMLButtonElement>(
-          "[data-gallery-autoplay]",
-        )!;
-        const paused = pausedGalleries.has(item.id);
-        toggle.setAttribute(
-          "aria-label",
-          paused ? "继续自动轮播" : "暂停自动轮播",
-        );
-        toggle.setAttribute("aria-pressed", String(paused));
-        toggle.textContent = paused ? "▶" : "Ⅱ";
-      }
       const dot = target.closest<HTMLButtonElement>("[data-gallery-dot]");
       if (dot) {
         lastGalleryInteraction = Date.now();
