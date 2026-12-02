@@ -6,6 +6,7 @@ import {
   weiboTour,
   type FeatureTour,
 } from "./showcase";
+import { caseBriefs, type CaseBrief } from "./case-briefs";
 
 export type Section = "projects" | "operations";
 
@@ -44,6 +45,7 @@ export interface PortfolioItem {
   period: string;
   metrics: string[];
   results: Array<{ value: string; label: string }>;
+  brief: CaseBrief;
   href: string;
   accent: string;
   visualLabel: string;
@@ -69,11 +71,12 @@ export interface PortfolioItem {
 export const portfolioItems: PortfolioItem[] = [
   {
     id: "hisense",
+    brief: caseBriefs.hisense,
     section: "projects",
     order: 1,
     title: "海信 AI 全链路售后服务闭环",
     eyebrow: "AI PRODUCT · SERVICE DESIGN",
-    summary: "让 AI 不只回答问题，而是参与诊断、派单、履约、回访与持续改进。",
+    summary: "让 AI 参与诊断、派单与回访，直到用户确认解决。",
     role: "项目负责人兼 AI 产品经理",
     period: "2026.07—2026.10",
     metrics: ["全国铜奖", "2.3 次 → 1.2 次", "65% → 90%+"],
@@ -186,12 +189,12 @@ export const portfolioItems: PortfolioItem[] = [
   },
   {
     id: "aigc",
+    brief: caseBriefs.aigc,
     section: "projects",
     order: 2,
     title: "AIGC 数字设计与非遗文创｜AI 全维创意平台",
     eyebrow: "AIGC · CULTURAL CREATIVE",
-    summary:
-      "让 AI 不止生成一张图，而是把灵感转成可调整、可预览、可体验并可落地的非遗文创。",
+    summary: "把创意输入、AI 设计、3D／AR 与实物交付连起来。",
     role: "产品 Owner／项目负责人",
     period: "2024.12—2025.09",
     metrics: ["MVP 原型", "AR 展示验证", "10+ 款实体产品"],
@@ -275,12 +278,12 @@ export const portfolioItems: PortfolioItem[] = [
   },
   {
     id: "usage-platform",
+    brief: caseBriefs["usage-platform"],
     section: "projects",
     order: 3,
     title: "汽车产品使用率 AI 平台",
     eyebrow: "B2B PRODUCT · DATA OPERATIONS",
-    summary:
-      "把分散的使用数据，变成异常定位、责任触达、整改、审核与复盘的运营闭环。",
+    summary: "把异常定位、责任触达、整改审核与复盘做进同一平台。",
     role: "产品经理",
     period: "2026.09—2026.11",
     metrics: ["使用率 70% → 95%", "邀约率 54% → 69%", "三级指标体系"],
@@ -345,7 +348,7 @@ export const portfolioItems: PortfolioItem[] = [
       },
       {
         title: "我真正做的事情",
-        body: "我梳理指标定义、周期、缺数与排名规则，设计角色权限和异常状态机；再推动数据导入、下钻诊断、责任触达、方案提交、审核退回、环比追踪与使用漏斗逐步上线。",
+        body: "我从 0 到 1 梳理平台的指标定义、周期、缺数与排名规则，设计角色权限和异常状态机；通过 Vibe Coding 进行 AI 协作开发、页面搭建与交互联调，并推进数据导入、下钻诊断、责任触达、方案提交、审核退回、环比追踪与使用漏斗的验收迭代。",
         overview:
           "梳理指标与排名规则，设计角色权限、异常状态机；推进下钻诊断、责任触达、方案提交、审核退回与环比追踪。",
         emphasis: [
@@ -376,11 +379,12 @@ export const portfolioItems: PortfolioItem[] = [
   },
   {
     id: "pocket-park",
+    brief: caseBriefs["pocket-park"],
     section: "projects",
     order: 4,
     title: "口袋公园产品开发",
     eyebrow: "USER RESEARCH · PUBLIC SERVICE",
-    summary: "从城市微空间调研出发，把居民需求转化为产品方案与社区治理建议。",
+    summary: "把居民需求做成 APP，让公园发现、活动参与与反馈共治连起来。",
     role: "项目组长",
     period: "2023.11—2024.05",
     metrics: ["1500+ 份问卷", "3D 建模方案", "3 个社区试点"],
@@ -492,12 +496,12 @@ export const portfolioItems: PortfolioItem[] = [
   },
   {
     id: "weibo",
+    brief: caseBriefs.weibo,
     section: "operations",
     order: 1,
     title: "新浪微博法律垂类策略运营",
     eyebrow: "CAMPAIGN · CONTENT · CREATOR ECOSYSTEM",
-    summary:
-      "把一次活动拆成可优化的参与链路，并用内容供给与创作者协同放大传播。",
+    summary: "连接活动策划、内容供给与创作者协同，推动参与和传播。",
     role: "策略运营｜用户增长 × 内容生态",
     period: "2025.07—2025.12",
     metrics: ["话题阅读 2000万+", "热搜第 3 位", "28 位头部博主"],
@@ -594,12 +598,12 @@ export const portfolioItems: PortfolioItem[] = [
   },
   {
     id: "photography",
+    brief: caseBriefs.photography,
     section: "operations",
     order: 2,
     title: "摄影自媒体与个人品牌运营",
     eyebrow: "0→1 · CONTENT GROWTH",
-    summary:
-      "把摄影审美变成可被看见的内容，从零搭建账号，连接作品、用户与约拍服务。",
+    summary: "独立搭建摄影账号，连接内容创作、数据复盘与约拍服务。",
     role: "独立创作者／摄影与账号运营",
     period: "个人持续运营",
     metrics: ["单篇曝光 68.05 万", "单篇观看 20.55 万", "百余篇原创笔记"],

@@ -7,7 +7,7 @@ import "./styles/portfolio-motion.css";
 import "./styles/portfolio-typography.css";
 import "./styles/showcase.css";
 import "./styles/personal-pages.css";
-import { renderUsageBrief } from "./usage-brief";
+import { renderCaseBrief } from "./case-brief";
 import { mountPhotographyPortfolio } from "./photography-portfolio";
 import {
   animateArrival,
@@ -94,10 +94,6 @@ function twoDigits(value: number): string {
   return String(value).padStart(2, "0");
 }
 
-function renderStoryBody(entry: PortfolioItem["story"][number]): string {
-  return renderEmphasis(entry.overview ?? entry.body, entry.emphasis);
-}
-
 function renderGallery(item: PortfolioItem, eager: boolean): string {
   if (!item.gallery?.length) return "";
   const slides = item.gallery
@@ -154,41 +150,7 @@ function renderCase(
   index: number,
   section: Section,
 ): string {
-  const usesExpandedStory = [
-    "hisense",
-    "aigc",
-    "pocket-park",
-    "photography",
-    "weibo",
-    "usage-platform",
-  ].includes(item.id);
-  const metrics = item.results
-    .map(
-      ({ value, label }) =>
-        `<li><strong>${escapeHtml(value)}</strong><span>${escapeHtml(label)}</span></li>`,
-    )
-    .join("");
   const [title, subtitle] = item.title.split("｜");
-  const highlights = item.story
-    .slice(0, usesExpandedStory ? 4 : 3)
-    .map((entry) => {
-      const outcome = entry.outcome;
-      const body = outcome
-        ? `<div class="story-outcome">
-            <p class="story-outcome-stat"><b>${escapeHtml(outcome.value)}</b><span>${escapeHtml(outcome.label)}</span></p>
-            <p class="story-outcome-context">${escapeHtml(outcome.context)}</p>
-            <div class="story-outcome-flow" aria-label="作品与服务的连接路径">${outcome.steps
-              .map((step) => `<span>${escapeHtml(step)}</span>`)
-              .join('<i aria-hidden="true">→</i>')}</div>
-          </div>`
-        : `<span>${renderStoryBody(entry)}</span>`;
-      return `
-        <li class="${outcome ? "is-outcome is-value" : /核心动作|真正做的事情/.test(entry.title) ? "is-core-action" : /作品价值/.test(entry.title) ? "is-value" : ""}">
-          <strong>${escapeHtml(entry.title)}</strong>
-          ${body}
-        </li>`;
-    })
-    .join("");
 
   return `
     <article class="experience-page case-${escapeHtml(item.id)}" style="--item-accent:${item.accent}">
@@ -197,7 +159,7 @@ function renderCase(
         <h2>${escapeHtml(title!)}${subtitle ? `<span class="case-subtitle">${escapeHtml(subtitle)}</span>` : ""}</h2>
         <p class="slide-summary">${escapeHtml(item.summary)}</p>
         <div class="meta"><span>${escapeHtml(item.role)}</span><span>${escapeHtml(item.period)}</span></div>
-        ${item.id === "usage-platform" ? renderUsageBrief(item) : `<ul class="metric-list result-metrics" aria-label="关键结果">${metrics}</ul><ol class="slide-highlights${usesExpandedStory ? " is-expanded" : ""}">${highlights}</ol>`}
+        ${renderCaseBrief(item)}
         <div class="case-actions">
           <button class="case-link" type="button" data-open-case="${escapeHtml(item.id)}">查看完整案例 <span aria-hidden="true">↗</span></button>
           ${item.id === "photography" ? '<button class="photography-portfolio-link" type="button" data-open-photography>摄影作品集 <span aria-hidden="true">↗</span></button>' : ""}

@@ -166,19 +166,3 @@ export const photographyCollections = [
     ],
   },
 ];
-
-export const usageBrief = {
-  problem: "看见低使用率之后，谁负责、怎么改、是否改善？",
-  scope: [
-    { value: "17", label: "项指标" },
-    { value: "3", label: "级对象" },
-    { value: "5", label: "类角色" },
-    { value: "9", label: "个模块" },
-  ],
-  actions: [
-    { title: "定义指标规则", detail: "指标定义、周期、缺数处理与排名" },
-    { title: "设计角色权限", detail: "角色分工、可见范围与异常状态机" },
-    { title: "打通整改审核", detail: "下钻、触达、方案提交与审核退回" },
-    { title: "追踪改善结果", detail: "环比追踪、使用漏斗与下一轮复盘" },
-  ],
-};
