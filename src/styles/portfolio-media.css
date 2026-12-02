@@ -131,6 +131,12 @@
   min-height: 0;
   aspect-ratio: 1.7;
 }
+.gallery-slide > .weibo-portrait-pair {
+  min-width: 0;
+  max-width: 100%;
+  grid-template-rows: minmax(0, 1fr);
+  aspect-ratio: auto;
+}
 .weibo-portrait-panel {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
