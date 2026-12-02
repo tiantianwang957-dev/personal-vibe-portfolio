@@ -177,7 +177,10 @@ a:focus-visible {
   background: #edf1e6;
 }
 .story-keyword {
-  font-weight: 750;
+  font-weight: 800;
+}
+.story-keyword.is-forest {
+  background: linear-gradient(transparent 55%, #dce7cc 55%);
 }
 .story-keyword.is-orange {
   color: var(--accent-ink);
@@ -341,12 +344,19 @@ a:focus-visible {
   line-height: 1.8;
   color: #5a685e;
 }
+.resume-positioning strong,
+.resume-board article b {
+  color: var(--forest);
+  font-weight: 800;
+}
 .resume-copy .hero-actions {
   flex-wrap: wrap;
   margin-top: 26px;
   gap: 12px;
 }
 .resume-board article {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
   padding: 20px 0;
 }
 .resume-board article > span {
@@ -357,6 +367,7 @@ a:focus-visible {
 .resume-board article strong {
   color: var(--forest);
   font-size: 20px;
+  font-weight: 800;
 }
 .resume-board article p {
   margin: 8px 0 0;
@@ -429,12 +440,34 @@ a:focus-visible {
 }
 .responsibility > span {
   color: var(--accent-ink);
+  font-weight: 800;
 }
 .responsibility p {
   color: var(--forest);
   font-size: 15px;
   line-height: 1.8;
-  font-weight: 600;
+  font-weight: 400;
+}
+.case-study-section .case-study-lead {
+  color: #42564b;
+  font-weight: 400;
+}
+.case-study-section .detail-bullet-label {
+  color: var(--forest);
+  font-weight: 800;
+}
+.case-evidence strong {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.case-evidence strong:first-child {
+  color: var(--accent-ink);
+}
+.case-facts span,
+.case-flow span,
+.case-study-label {
+  font-weight: 700;
 }
 .case-study-section {
   padding: 38px 0;
@@ -642,6 +675,19 @@ a:focus-visible {
   }
   .profile-record-grid li {
     font-size: 11px;
+  }
+}
+
+@media (min-width: 1051px) and (max-width: 1200px) and (max-height: 760px) and (min-aspect-ratio: 4 / 3) {
+  .presentation-site .experience-page.case-aigc:has(.case-gallery) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .presentation-site .case-aigc .experience-copy h2 {
+    margin: 2px 0 5px;
+  }
+  .presentation-site .case-aigc .experience-copy .result-metrics,
+  .presentation-site .case-aigc .experience-copy .slide-highlights.is-expanded {
+    margin-bottom: 6px;
   }
 }
 
@@ -1056,27 +1102,24 @@ a:focus-visible {
   }
 }
 
-/* Photography: make the evidence and the service outcome easy to scan. */
-.case-photography .experience-copy {
-  font-synthesis: weight;
-}
-.case-photography .result-metrics strong {
-  font: 800 clamp(21px, 1.9vw, 28px) / 1.2 var(--font-sans);
+/* Every case shares the same evidence, contribution and value hierarchy. */
+.result-metrics strong {
+  font: 800 clamp(18px, 1.6vw, 26px) / 1.2 var(--font-sans);
   letter-spacing: -0.035em;
 }
-.case-photography .result-metrics > li > span {
+.result-metrics > li > span {
   color: #365342;
   font-weight: 700;
 }
 .presentation-site
-  .experience-page.case-photography
+  .experience-page
   .experience-copy
   .slide-highlights.is-expanded
   > li {
   gap: 3px;
 }
 .presentation-site
-  .experience-page.case-photography
+  .experience-page
   .experience-copy
   .slide-highlights.is-expanded
   > li
@@ -1085,17 +1128,11 @@ a:focus-visible {
   font: 800 13px / 1.4 var(--font-sans);
   color: #173f35;
 }
-.case-photography .story-keyword {
-  font-weight: 800;
-}
-.case-photography .story-keyword.is-forest {
-  background: linear-gradient(transparent 55%, #dce7cc 55%);
-}
 .presentation-site
-  .experience-page.case-photography
+  .experience-page
   .experience-copy
   .slide-highlights.is-expanded
-  > .is-outcome {
+  > .is-value {
   padding: 8px 10px;
   border-top: 2px solid #ae512e;
   border-radius: 2px 12px 12px 2px;
@@ -1140,14 +1177,14 @@ a:focus-visible {
   color: #ae512e;
 }
 @media (max-width: 600px) {
-  .case-photography .result-metrics strong {
-    font-size: clamp(17px, 4.7vw, 22px);
+  .result-metrics strong {
+    font-size: clamp(12px, 3.7vw, 17px);
   }
   .presentation-site
-    .experience-page.case-photography
+    .experience-page
     .experience-copy
     .slide-highlights.is-expanded
-    > .is-outcome {
+    > .is-value {
     padding: 14px;
   }
   .case-photography .story-outcome-flow span {

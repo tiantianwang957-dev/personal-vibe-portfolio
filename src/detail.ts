@@ -5,6 +5,7 @@ import "./styles/park-preview.css";
 import "./styles/portfolio-motion.css";
 import { getItem } from "./data/content";
 import { observeGalleryMotion, renderGalleryMedia } from "./gallery-media";
+import { renderEmphasis } from "./text-emphasis";
 
 const root = document.querySelector<HTMLElement>("[data-case-id]");
 const item = root?.dataset.caseId ? getItem(root.dataset.caseId) : undefined;
@@ -39,7 +40,7 @@ if (!root || !item) {
       ${visualMarkup}
     </section>
     <section class="story-grid">
-      ${item.story.map((entry, index) => `<article><span>0${index + 1}</span><h2>${entry.title}</h2><p>${entry.body}</p></article>`).join("")}
+      ${item.story.map((entry, index) => `<article><span>0${index + 1}</span><h2>${entry.title}</h2><p>${renderEmphasis(entry.body, entry.emphasis)}</p></article>`).join("")}
     </section>
     <aside class="next-step"><p>${item.gallery?.length ? "以上素材来自项目成果与路演材料。" : "这份案例仍在持续补充真实素材。"}</p><a href="../index.html#work">查看其他项目 →</a></aside>`;
   observeGalleryMotion();

@@ -114,6 +114,8 @@ export const portfolioItems: PortfolioItem[] = [
         emphasis: [
           { text: "多系统和多角色", tone: "forest" },
           { text: "重复描述故障", tone: "orange" },
+          { text: "数据割裂", tone: "orange" },
+          { text: "用户反复描述", tone: "forest" },
           { text: "多次上门", tone: "mustard" },
         ],
       },
@@ -124,6 +126,8 @@ export const portfolioItems: PortfolioItem[] = [
           "终点不是工单关闭，而是用户确认解决；AI 建议、系统执行、人工确认。",
         emphasis: [
           { text: "用户确认问题真正解决", tone: "mustard" },
+          { text: "用户确认解决", tone: "mustard" },
+          { text: "AI 建议、系统执行", tone: "forest" },
           { text: "AI 负责理解与推荐", tone: "forest" },
           { text: "人工确认", tone: "orange" },
         ],
@@ -137,6 +141,9 @@ export const portfolioItems: PortfolioItem[] = [
           { text: "梳理", tone: "orange" },
           { text: "拆成", tone: "orange" },
           { text: "五个模块", tone: "forest" },
+          { text: "四类角色任务", tone: "forest" },
+          { text: "五模块闭环", tone: "forest" },
+          { text: "统筹 Demo、测试和路演", tone: "orange" },
           { text: "异常续办", tone: "mustard" },
           { text: "统一", tone: "orange" },
         ],
@@ -152,6 +159,7 @@ export const portfolioItems: PortfolioItem[] = [
             tone: "orange",
           },
           { text: "AI 服务闭环", tone: "forest" },
+          { text: "AI 责任边界", tone: "forest" },
           { text: "可演示、可验证", tone: "mustard" },
         ],
       },
@@ -249,7 +257,7 @@ export const portfolioItems: PortfolioItem[] = [
         body: "作为产品 Owner，我负责需求拆解、信息架构、核心流程、PRD 与交互原型；协同模型和提示词优化、组织测试迭代，并将供应商的材质、工艺与生产约束前置为产品规则，推进 MVP、AR 与 10+ 款实体产品验证。",
         emphasis: [
           { text: "需求拆解、信息架构、核心流程", tone: "orange" },
-          { text: "模型能力与提示词优化", tone: "forest" },
+          { text: "模型和提示词优化", tone: "forest" },
           { text: "前置为产品规则", tone: "mustard" },
           { text: "10+ 款实体产品", tone: "forest" },
         ],
@@ -319,7 +327,10 @@ export const portfolioItems: PortfolioItem[] = [
         overview:
           "连接 17 项指标、三级对象、五类角色与九个模块，让看板发现的异常能够进入推送、整改和审核。",
         emphasis: [
-          { text: "17 项指标、三级对象、五类角色与九个模块", tone: "forest" },
+          { text: "17 项指标", tone: "orange" },
+          { text: "三级对象", tone: "forest" },
+          { text: "五类角色", tone: "forest" },
+          { text: "九个模块", tone: "forest" },
         ],
       },
       {
@@ -337,7 +348,11 @@ export const portfolioItems: PortfolioItem[] = [
         body: "项目材料记录使用率由 70% 提升至 95%，预约邀约率由 54% 提升至 69%。公开版进一步沉淀成可切角色、可下钻、可查看整改与使用监控的完整交互 Demo。",
         overview:
           "使用率 70% → 95%，邀约率 54% → 69%；将完整流程沉淀为可切换角色、下钻和追踪整改的交互 Demo。",
-        emphasis: [{ text: "可切换角色、下钻和追踪整改", tone: "mustard" }],
+        emphasis: [
+          { text: "70% → 95%", tone: "orange" },
+          { text: "54% → 69%", tone: "orange" },
+          { text: "可切换角色、下钻和追踪整改", tone: "mustard" },
+        ],
       },
       {
         title: "公开边界",

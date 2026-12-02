@@ -7,6 +7,7 @@ import "./styles/portfolio-motion.css";
 import { bindGalleryControls } from "./gallery-controls";
 import { observeGalleryMotion, renderGalleryMedia } from "./gallery-media";
 import { getItems, type PortfolioItem, type Section } from "./data/content";
+import { escapeHtml, renderEmphasis, renderBullet } from "./text-emphasis";
 import {
   caseDetails,
   type CaseMedia,
@@ -54,33 +55,12 @@ let suppressGalleryClick = false;
 let lastGalleryInteraction = 0;
 let videoObserver: IntersectionObserver | undefined;
 
-function escapeHtml(value: string): string {
-  return value.replace(/[&<>'"]/g, (character) => {
-    const entities: Record<string, string> = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      "'": "&#39;",
-      '"': "&quot;",
-    };
-    return entities[character] ?? character;
-  });
-}
-
 function twoDigits(value: number): string {
   return String(value).padStart(2, "0");
 }
 
 function renderStoryBody(entry: PortfolioItem["story"][number]): string {
-  let body = escapeHtml(entry.overview ?? entry.body);
-  entry.emphasis?.forEach(({ text, tone }) => {
-    const safeText = escapeHtml(text);
-    body = body.replaceAll(
-      safeText,
-      `<mark class="story-keyword is-${tone}">${safeText}</mark>`,
-    );
-  });
-  return body;
+  return renderEmphasis(entry.overview ?? entry.body, entry.emphasis);
 }
 
 function renderGallery(item: PortfolioItem): string {
@@ -168,7 +148,7 @@ function renderCase(
           </div>`
         : `<span>${renderStoryBody(entry)}</span>`;
       return `
-        <li class="${outcome ? "is-outcome" : /核心动作|真正做的事情/.test(entry.title) ? "is-core-action" : ""}">
+        <li class="${outcome ? "is-outcome is-value" : /核心动作|真正做的事情/.test(entry.title) ? "is-core-action" : /作品价值/.test(entry.title) ? "is-value" : ""}">
           <strong>${escapeHtml(entry.title)}</strong>
           ${body}
         </li>`;
@@ -425,14 +405,22 @@ function openCase(item: PortfolioItem): void {
   if (!dialog || !dialogContent) return;
   const detail = caseDetails[item.id];
   if (!detail) return;
+  const emphasis = [
+    ...item.story.flatMap((entry) => entry.emphasis ?? []),
+    ...(detail.focus ?? []).map((text) => ({ text, tone: "forest" as const })),
+    ...item.results.map(({ value }) => ({
+      text: value,
+      tone: "orange" as const,
+    })),
+  ];
   const renderSection = (entry: CaseSection) => `
     <article class="case-study-section" id="case-${escapeHtml(item.id)}-${escapeHtml(entry.id)}">
       <p class="case-study-label">${escapeHtml(entry.label)}</p>
       <h3>${escapeHtml(entry.title)}</h3>
-      <p class="case-study-lead">${escapeHtml(entry.lead)}</p>
-      ${entry.bullets ? `<ul>${entry.bullets.map((text) => `<li>${escapeHtml(text)}</li>`).join("")}</ul>` : ""}
+      <p class="case-study-lead">${renderEmphasis(entry.lead, emphasis)}</p>
+      ${entry.bullets ? `<ul>${entry.bullets.map((text) => `<li>${renderBullet(text, emphasis)}</li>`).join("")}</ul>` : ""}
       ${entry.flow ? `<div class="case-flow">${entry.flow.map((text, index) => `<span><small>${twoDigits(index + 1)}</small>${escapeHtml(text)}</span>`).join("")}</div>` : ""}
-      ${entry.note ? `<aside class="case-note"><strong>表达边界</strong><p>${escapeHtml(entry.note)}</p></aside>` : ""}
+      ${entry.note ? `<aside class="case-note"><strong>表达边界</strong><p>${renderEmphasis(entry.note, emphasis)}</p></aside>` : ""}
       ${entry.media ? renderCaseMedia(entry.media) : ""}
     </article>`;
   const navigation = detail.sections
@@ -452,8 +440,8 @@ function openCase(item: PortfolioItem): void {
       ${item.externalUrl ? `<a class="dialog-external-link" href="${escapeHtml(item.externalUrl)}" target="_blank" rel="noopener noreferrer">打开线上 Demo <span aria-hidden="true">↗</span></a>` : ""}
     </header>
     <div class="case-study-layout">
-      <aside class="case-study-nav"><p>案例目录</p><nav>${navigation}</nav><div><small>案例要点</small><span>${escapeHtml(detail.evidence)}</span></div></aside>
-      <section class="dialog-story"><div class="responsibility"><span>我负责的部分</span><p>${escapeHtml(detail.responsibility)}</p></div>${stories}</section>
+      <aside class="case-study-nav"><p>案例目录</p><nav>${navigation}</nav><div><small>案例要点</small><span>${renderEmphasis(detail.evidence, emphasis)}</span></div></aside>
+      <section class="dialog-story"><div class="responsibility"><span>我负责的部分</span><p>${renderEmphasis(detail.responsibility, emphasis)}</p></div>${stories}</section>
     </div></div>`;
   clearGalleryTimer();
   dialog.setAttribute("aria-labelledby", "case-dialog-title");

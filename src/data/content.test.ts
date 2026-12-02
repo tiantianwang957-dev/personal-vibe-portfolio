@@ -6,6 +6,32 @@ import { resolve } from "node:path";
 import { renderGalleryMedia } from "../gallery-media";
 
 describe("portfolio content", () => {
+  it("keeps emphasis aligned with every visible case overview", () => {
+    for (const item of portfolioItems) {
+      for (const entry of item.story.slice(0, 4)) {
+        if (entry.outcome) continue;
+        const text = entry.overview ?? entry.body;
+        expect(
+          entry.emphasis?.some((phrase) => text.includes(phrase.text)),
+          `${item.id}: ${entry.title}`,
+        ).toBe(true);
+      }
+    }
+  });
+
+  it("only highlights phrases present in the full case material", () => {
+    for (const [id, detail] of Object.entries(caseDetails)) {
+      const source = [
+        detail.responsibility,
+        detail.evidence,
+        ...detail.sections.map((entry) => JSON.stringify(entry)),
+      ].join("\n");
+      for (const phrase of detail.focus ?? []) {
+        expect(source.includes(phrase), `${id}: ${phrase}`).toBe(true);
+      }
+    }
+  });
+
   it("keeps four projects in the confirmed order", () => {
     expect(getItems("projects").map((item) => item.id)).toEqual([
       "hisense",

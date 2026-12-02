@@ -74,6 +74,7 @@ export interface CaseDetail {
   status: string;
   responsibility: string;
   evidence: string;
+  focus?: string[];
   sections: CaseSection[];
 }
 
@@ -91,6 +92,18 @@ export const caseDetails: Record<string, CaseDetail> = {
     responsibility:
       "担任 PMO 兼 AI 产品经理，负责产品框架、角色链路、功能取舍、项目推进、演示叙事与现场交付。",
     evidence: "方案、Demo、测试记录与路演材料已形成",
+    focus: [
+      "产品框架",
+      "角色链路",
+      "功能取舍",
+      "现场交付",
+      "用户确认",
+      "家庭用户",
+      "一线工程师",
+      "人工确认",
+      "可确认、可回退、可追溯",
+      "知识反哺",
+    ],
     sections: [
       section(
         "challenge",
@@ -209,6 +222,18 @@ export const caseDetails: Record<string, CaseDetail> = {
     responsibility:
       "担任产品 Owner／项目负责人，负责用户链路、MVP、PRD 与原型、测试迭代、跨团队推进，以及数字创意到实物交付的验证。",
     evidence: "智能设计平台演示、AR 小程序录屏、产品图与路演材料已形成",
+    focus: [
+      "用户链路",
+      "PRD 与原型",
+      "测试迭代",
+      "跨团队推进",
+      "实物交付",
+      "可编辑、可预览、可生产",
+      "创作链路",
+      "后续编辑与交付",
+      "生产决策",
+      "最短可验证路径",
+    ],
     sections: [
       section(
         "challenge",
@@ -352,6 +377,20 @@ export const caseDetails: Record<string, CaseDetail> = {
     responsibility:
       "作为产品经理，负责业务调研、指标口径、角色权限、异常整改闭环、旧流程迁移、上线验收与持续迭代。",
     evidence: "使用率 70% → 95% · 邀约率 54% → 69% · 三级运营体系",
+    focus: [
+      "业务调研",
+      "指标口径",
+      "角色权限",
+      "异常整改闭环",
+      "旧流程迁移",
+      "上线验收",
+      "责任可定位",
+      "动作可追踪",
+      "结果可复盘",
+      "指标定义",
+      "异常规则",
+      "任务状态和责任链路",
+    ],
     sections: [
       section(
         "problem",
@@ -501,6 +540,19 @@ export const caseDetails: Record<string, CaseDetail> = {
       "担任项目组长，统筹问卷分析、用户分群、3D 建模、双端 APP 方案、功能原型与社区试点，对研究到产品落地的完整交付负责。",
     evidence:
       "1500+ 份市民问卷、3D 改造模型、APP 功能原型、3 个社区试点与市级结项成果",
+    focus: [
+      "问卷分析",
+      "用户分群",
+      "双端 APP 方案",
+      "社区试点",
+      "1500+ 份市民问卷",
+      "需求分析",
+      "三维空间建模",
+      "持续反馈通道",
+      "交叉验证",
+      "问题上报",
+      "状态反馈",
+    ],
     sections: [
       section(
         "context",
@@ -626,6 +678,19 @@ export const caseDetails: Record<string, CaseDetail> = {
     responsibility:
       "负责活动增长、内容运营与创作者生态建设，协同市场、公关、媒体及 KOL 资源推进执行与复盘。",
     evidence: "E法之光活动、50篇原创内容、120个活跃创作者资源池",
+    focus: [
+      "活动增长",
+      "内容运营",
+      "创作者生态建设",
+      "活动参与率",
+      "话题阅读量",
+      "内容触达",
+      "参与路径",
+      "传播节奏",
+      "50 篇高质量原创内容",
+      "120个活跃创作者资源池",
+      "执行与复盘",
+    ],
     sections: [
       section(
         "goal",
@@ -755,6 +820,20 @@ export const caseDetails: Record<string, CaseDetail> = {
     responsibility:
       "独立负责摄影账号从定位到运营的完整流程：用户与场景选择、选题策划、拍摄修图、剪辑、封面标题、发布跟进、评论私信沟通、数据复盘及约拍服务承接。",
     evidence: "原创摄影笔记、平台后台数据、内容诊断与个人项目材料",
+    focus: [
+      "用户与场景选择",
+      "选题策划",
+      "拍摄修图",
+      "封面标题",
+      "数据复盘",
+      "约拍服务承接",
+      "百余篇原创笔记",
+      "评论与私信",
+      "内容价值",
+      "680541",
+      "205538",
+      "67 位新增粉丝",
+    ],
     sections: [
       section(
         "position",

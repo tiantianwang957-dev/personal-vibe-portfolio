@@ -2,7 +2,7 @@
   font-family: Inter, "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
   color: #19214f;
   background: #eef2ff;
-  font-synthesis: none;
+  font-synthesis: weight;
   text-rendering: optimizeLegibility;
   --ink: #19214f;
   --muted: #68719a;
