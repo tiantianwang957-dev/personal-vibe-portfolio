@@ -31,7 +31,7 @@ describe("independently shareable portfolio editions", () => {
       }
     }
     expect(resume.textContent).toContain("Vibe Coding");
-    expect(resume.querySelectorAll(".resume-awards li")).toHaveLength(8);
+    expect(resume.querySelectorAll(".resume-awards li")).toHaveLength(14);
     expect(resume.querySelector("[data-open-honors]")).toBeNull();
     expect(resume.querySelector(".resume-awards")?.textContent).toContain(
       "全国铜奖",

@@ -31,18 +31,20 @@ export function renderHomeIntro(edition: SiteEdition): string {
 }
 
 const awards = [
-  ["飞书 AI 先锋未来人才大赛", "全国铜奖", "海信全链路售后服务闭环引擎"],
-  [
-    "青砺基层 · 社会治理专项挑战赛",
-    "特等奖、一等奖",
-    "把城市与社区问题转化为具体方案",
-  ],
-  ["安永 ESG 案例大赛", "一等奖", "案例研究与团队协作"],
-  ["京彩大创", "二等奖", "创新创业项目实践"],
-  ["北京市企业模拟竞赛 · 决策赛道", "一等奖", "经营分析与决策"],
-  ["大学生 ESG 创新创业比赛", "一等奖", "研究、方案与路演表达"],
-  ["GMC 国际企业管理挑战赛", "二等奖", "企业经营模拟"],
-  ["科研创新奖学金", "3 项", "持续研究与创新实践"],
+  ["飞书 AI 先锋未来人才大赛", "全国铜奖"],
+  ["青创北京挑战杯", "市级特等奖"],
+  ["全国企业模拟挑战赛", "全国二等奖"],
+  ["全国大学生创新创业比赛", "市级二等奖"],
+  ["北京市企业管理模拟挑战赛 · 决策赛道", "一等奖"],
+  ["北京十号线 AI 邀请赛 · 创新组", "二等奖"],
+  ["京彩大创", "市级、校级三等奖"],
+  ["挑战杯", "校级二等奖"],
+  ["安永 ESG 案例比赛", "一等奖"],
+  ["ESG 大学生创新比赛", "一等奖"],
+  ["GMC 国际企业管理挑战赛", "二等奖"],
+  ["大科创", "优秀结项"],
+  ["北京市大学生创新创业训练", "市级项目"],
+  ["科研创新奖学金", "3 项"],
 ] as const;
 
 export function renderHomeRecords(): string {
@@ -58,7 +60,7 @@ export function renderHomeRecords(): string {
 }
 
 export function renderHonorsDialog(): string {
-  return `<dialog class="case-dialog honors-dialog" data-honors-dialog aria-labelledby="honors-title"><div class="dialog-shell"><header><div><p>一路积累的足迹</p><h2 id="honors-title">获奖与荣誉</h2></div><button type="button" class="photography-close" data-close-honors aria-label="关闭获奖与荣誉">关闭 ×</button></header><div class="honors-list">${awards.map(([name, rank, note]) => `<article><span aria-hidden="true">✳</span><div><h3>${name}</h3><p>${note}</p></div><strong>${rank}</strong></article>`).join("")}</div></div></dialog>`;
+  return `<dialog class="case-dialog honors-dialog" data-honors-dialog aria-labelledby="honors-title"><div class="dialog-shell"><header><div><h2 id="honors-title">获奖与项目成果</h2></div><button type="button" class="photography-close" data-close-honors aria-label="关闭获奖与项目成果">关闭 ×</button></header><div class="honors-list">${awards.map(([name, rank]) => `<article><span aria-hidden="true">✳</span><div><h3>${name}</h3></div><strong>${rank}</strong></article>`).join("")}</div></div></dialog>`;
 }
 
 function renderResumeTopics(topics: readonly ResumeTopic[]): string {
@@ -70,7 +72,7 @@ export function renderResumePage(): string {
   <div class="dossier-layout"><aside class="dossier-sidebar"><section><h3>教育背景</h3><strong>首都经济贸易大学</strong><p>工商管理实验班 · 本科<br />2023.09—2027.06</p></section><section><h3>能力组合</h3><dl><dt>产品</dt><dd>需求分析、PRD、原型设计<br />用户研究、A/B 测试</dd><dt>AI</dt><dd>Prompt、RAG、Agent 工作流<br />AIGC、Vibe Coding</dd><dt>运营</dt><dd>内容与活动、创作者生态<br />私域与用户增长</dd><dt>数据与工具</dt><dd>SQL、Excel、SPSS、指标体系<br />Axure／墨刀、PS／AI、Premiere</dd></dl></section><section><h3>证书</h3><p>大学英语六级<br />全国计算机等级考试二级</p></section></aside>
   <div class="dossier-body"><section class="dossier-section"><h3>实习经历</h3>${internships.map((job) => `<article class="resume-entry"><header><div><h4>${escapeHtml(job.company)}</h4><p>${escapeHtml(job.role)}</p></div><time>${job.time}</time></header>${renderResumeTopics(job.topics)}</article>`).join("")}</section>
   <section class="dossier-section"><h3>项目与个人实践</h3>${resumeProjects.map(({ id, title, time, topics }) => `<article class="resume-entry resume-project"><header><h4>${escapeHtml(title)}</h4><button type="button" data-jump-case="${id}">查看作品 ↗</button></header><p class="resume-period">${escapeHtml(time)}</p>${renderResumeTopics(topics)}</article>`).join("")}</section>
-  <section class="dossier-section resume-awards" aria-labelledby="resume-awards-title"><h3 id="resume-awards-title">获奖与荣誉</h3><ul>${awards.map(([name, rank]) => `<li><strong>${rank}</strong><span>${name}</span></li>`).join("")}</ul></section></div></div>`;
+  <section class="dossier-section resume-awards" aria-labelledby="resume-awards-title"><h3 id="resume-awards-title">获奖与项目成果</h3><ul>${awards.map(([name, rank]) => `<li><strong>${rank}</strong><span>${name}</span></li>`).join("")}</ul></section></div></div>`;
 }
 
 // These are screenshot snapshots supplied by the owner, not live platform totals.
@@ -124,12 +126,10 @@ export function renderEdition(html: string, edition: SiteEdition): string {
   const awardPhoto = {
     src: "./media/profile/award-moment.jpg",
     alt: "王湉甜手持奖杯的获奖现场照片",
-    caption: "获奖现场",
   };
   const lifePhoto = {
     src: "./media/profile/life-moments.jpg",
     alt: "王湉甜穿白色外套的两张生活照片",
-    caption: "生活片段",
   };
   const [primaryPhoto, secondaryPhoto] =
     edition === "career" ? [awardPhoto, lifePhoto] : [lifePhoto, awardPhoto];
@@ -143,14 +143,12 @@ export function renderEdition(html: string, edition: SiteEdition): string {
         sizes: "(max-width: 600px) 48vw, 260px",
       }),
     )
-    .replace("<!-- HOME_PORTRAIT_CAPTION -->", primaryPhoto.caption)
     .replace(
       "<!-- HOME_SECONDARY_PHOTO -->",
       renderImage(secondaryPhoto.src, secondaryPhoto.alt, {
         sizes: "(max-width: 600px) 36vw, (max-width: 1050px) 220px, 190px",
       }),
     )
-    .replace("<!-- HOME_SECONDARY_CAPTION -->", secondaryPhoto.caption)
     .replace("<!-- HOME_RECORDS -->", renderHomeRecords())
     .replace(
       "<!-- PROFILE_PAGE -->",
@@ -171,15 +169,6 @@ export function renderEdition(html: string, edition: SiteEdition): string {
       .replace(
         'class="stage-panel resume-panel dossier-page"',
         'class="stage-panel resume-panel life-page"',
-      )
-      .replace(
-        'data-jump-case="weibo"\n            aria-label="内容与运营：查看微博经历"',
-        'data-view="resume" aria-label="看看我的三个小红书账号"',
-      )
-      .replace("<strong>内容与运营</strong>", "<strong>三个小红书</strong>")
-      .replace(
-        "让作品被看见<br />让喜欢产生连接",
-        "摄影、日常<br />还有追星现场",
       );
   }
   return result;
