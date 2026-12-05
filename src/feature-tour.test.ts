@@ -57,7 +57,7 @@ describe("visible feature walkthrough lifecycle", () => {
     vi.advanceTimersByTime(12000);
     expect(root.dataset.tourIndex).toBe("0");
     reveal();
-    vi.advanceTimersByTime(5500);
+    vi.advanceTimersByTime(8500);
     expect(root.dataset.tourIndex).toBe("1");
     intersect([{ isIntersecting: false, intersectionRatio: 0 }]);
     vi.advanceTimersByTime(30000);
@@ -88,7 +88,7 @@ describe("visible feature walkthrough lifecycle", () => {
     root.dispatchEvent(
       new FocusEvent("focusout", { relatedTarget: document.body }),
     );
-    vi.advanceTimersByTime(5500);
+    vi.advanceTimersByTime(8500);
     expect(root.dataset.tourIndex).toBe("1");
   });
   it("stops background tours when another modal opens", () => {
@@ -99,7 +99,7 @@ describe("visible feature walkthrough lifecycle", () => {
     expect(root.dataset.tourIndex).toBe("0");
     document.querySelector("dialog")!.remove();
     controller.sync();
-    vi.advanceTimersByTime(5500);
+    vi.advanceTimersByTime(8500);
     expect(root.dataset.tourIndex).toBe("1");
   });
   it("keeps manual steps usable with reduced motion and stops destroyed timers", () => {
@@ -134,7 +134,7 @@ describe("visible feature walkthrough lifecycle", () => {
       configurable: true,
       value: true,
     });
-    vi.advanceTimersByTime(5500);
+    vi.advanceTimersByTime(8500);
     expect(root.dataset.tourIndex).toBe("1");
   });
 });

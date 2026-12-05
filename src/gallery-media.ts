@@ -20,6 +20,9 @@ export function renderGalleryMedia(
   const image = (file: string, alt: string, className = "") =>
     renderImage(file, alt, { prefix, className, deferred: true });
   const asset = (name: string) => `./media/photography/${name}`;
+  if (media.presentation === "usage-design" && media.tour) {
+    return `<section class="usage-design"><h3>${escape(media.tour.intro)}</h3><div class="usage-design-rules">${media.tour.steps.map((step) => `<div><strong>${escape(step.title)}</strong><p>${escape(step.detail)}</p></div>`).join("")}</div><div class="usage-design-screen">${image(media.src, media.alt)}</div></section>`;
+  }
   const board = (className: string, html: string) =>
     `<div class="evidence-board ${className}"><div class="board-content">${html}</div></div>`;
 

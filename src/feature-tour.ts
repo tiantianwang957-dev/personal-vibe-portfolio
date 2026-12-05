@@ -8,7 +8,7 @@ export function renderFeatureTour(
   prefix = "",
   eager = false,
 ): string {
-  return `<section class="feature-tour" data-feature-tour data-tour-index="0" aria-label="${esc(tour.title)}">
+  return `<section class="feature-tour${tour.layout === "wide-flow" ? " feature-tour-wide" : ""}" data-feature-tour data-tour-index="0" aria-label="${esc(tour.title)}">
     <h3>${esc(tour.title)}</h3>
     <div class="feature-steps" aria-label="功能步骤">${tour.steps.map((step, i) => `<button type="button" data-tour-step="${i}" aria-pressed="${i === 0}"><span>0${i + 1}</span><strong>${esc(step.title)}</strong></button>`).join("")}</div>
     <div class="feature-screen">${tour.steps

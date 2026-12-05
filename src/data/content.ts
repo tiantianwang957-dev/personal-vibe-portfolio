@@ -31,7 +31,8 @@ export interface GalleryItem {
     | "weibo-event"
     | "weibo-portraits"
     | "weibo-slide"
-    | "park-tour";
+    | "park-tour"
+    | "usage-design";
 }
 
 export interface PortfolioItem {
@@ -307,21 +308,57 @@ export const portfolioItems: PortfolioItem[] = [
         src: "./media/usage-platform/demo-metrics.png",
         alt: "汽车产品使用率平台指标管理页面",
         caption: "指标管理｜统一口径、规则与数据源",
+        presentation: "usage-design",
+        tour: {
+          intro: "先统一规则，再比较表现",
+          steps: [
+            { title: "定义指标", detail: "周期、目标值与数据来源" },
+            { title: "处理例外", detail: "缺数、异常方向与排名口径" },
+            { title: "匹配对象", detail: "战区、督导与门店三级" },
+          ],
+        },
       },
       {
         src: "./media/usage-platform/demo-workflow.png",
         alt: "汽车产品使用率平台整改追踪与审批页面",
         caption: "数据与行动｜整改、审批与复盘",
+        presentation: "usage-design",
+        tour: {
+          intro: "把整改做成可追踪的状态",
+          steps: [
+            { title: "明确责任", detail: "负责人、截止时间与待办" },
+            { title: "保留审核", detail: "提交、退回补充与通过" },
+            { title: "留下证据", detail: "原因、方案与处理记录" },
+          ],
+        },
       },
       {
         src: "./media/usage-platform/demo-push.png",
         alt: "汽车产品使用率平台消息推送管理页面",
         caption: "自动触达｜把异常推给对应责任人",
+        presentation: "usage-design",
+        tour: {
+          intro: "让规则驱动触达",
+          steps: [
+            { title: "匹配角色", detail: "按责任范围分发异常" },
+            { title: "控制重复", detail: "批次、回执与通知记录" },
+            { title: "衔接动作", detail: "从消息进入整改任务" },
+          ],
+        },
       },
       {
         src: "./media/usage-platform/demo-usage.png",
         alt: "汽车产品使用率平台使用监控页面",
         caption: "使用监控｜追踪送达、查看与闭环",
+        presentation: "usage-design",
+        tour: {
+          intro: "从 0 到 1，把平台做进工作流",
+          steps: [
+            { title: "业务建模", detail: "梳理指标、角色与任务状态" },
+            { title: "Vibe Coding", detail: "页面搭建、交互联调与迭代" },
+            { title: "迁移验收", detail: "旧流程迁移、使用漏斗与复盘" },
+          ],
+        },
       },
     ],
     story: [

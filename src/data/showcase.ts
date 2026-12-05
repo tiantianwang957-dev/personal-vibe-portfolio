@@ -1,4 +1,5 @@
 export interface FeatureTour {
+  layout?: "wide-flow";
   title: string;
   steps: Array<{
     title: string;
@@ -11,27 +12,38 @@ export interface FeatureTour {
 }
 
 export const usageTour: FeatureTour = {
+  layout: "wide-flow",
   title: "让异常，走到有结果的下一步。",
   steps: [
     {
       title: "发现异常",
       detail: "从前三／后三识别重点对象，进入具体指标与排名。",
-      src: "./media/usage-platform/demo-overview.png",
+      src: "./media/usage-platform/tour-overview.jpg",
+      videoSrc: "./media/usage-platform/tour-overview.mp4",
     },
     {
       title: "下钻定位",
       detail: "沿战区、督导、门店逐层查看，把问题定位到具体对象。",
-      src: "./media/usage-platform/demo-drilldown.jpg",
+      src: "./media/usage-platform/tour-ranking.jpg",
+      videoSrc: "./media/usage-platform/tour-ranking.mp4",
     },
     {
       title: "责任触达",
       detail: "将异常、责任人与任务连接，配置推送对象和执行规则。",
-      src: "./media/usage-platform/demo-push.png",
+      src: "./media/usage-platform/tour-push.jpg",
+      videoSrc: "./media/usage-platform/tour-push.mp4",
     },
     {
       title: "整改审核",
       detail: "提交方案、跟踪进度、审核退回，把动作留在同一条记录里。",
-      src: "./media/usage-platform/demo-workflow.png",
+      src: "./media/usage-platform/tour-workflow.jpg",
+      videoSrc: "./media/usage-platform/tour-workflow.mp4",
+    },
+    {
+      title: "追踪改善",
+      detail: "检查送达、查看与提交的流失节点，结合下一周期指标复盘改善。",
+      src: "./media/usage-platform/tour-usage.jpg",
+      videoSrc: "./media/usage-platform/tour-usage.mp4",
     },
   ],
 };
