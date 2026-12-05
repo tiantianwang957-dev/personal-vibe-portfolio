@@ -4,10 +4,17 @@
 
 两个免费在线入口：
 
+- 作品与履历（简短入口）：<https://tiantianwang957-dev.github.io/work/>
+- 作品与日常（简短入口）：<https://tiantianwang957-dev.github.io/life/>
+
+原链接继续保留：
+
 - 作品与履历：<https://tiantianwang957-dev.github.io/personal-vibe-portfolio/work.html>
 - 作品与日常：<https://tiantianwang957-dev.github.io/personal-vibe-portfolio/life.html>
 
 原地址保留，与作品履历版同步。`src/site-pages.ts` 维护两版首页荣誉、简历和个人简介，Vite 在构建时写入三个 HTML 入口；共用项目素材和交互代码。
+
+简短入口分别由同账号 `work`、`life` 两个公开仓库发布。各入口从本仓库 main 构建完整站点，分别以 work.html、life.html 作为首页，不使用 iframe 或跳转页。主仓库推送后运行 `python scripts/publish-short-links.py` 同步两个入口（使用现有 Git 登录，凭据只留在进程内存），随后核对两个入口的发布状态。入口仓库的本地副本在相邻目录 `portfolio-short-links/work`、`portfolio-short-links/life`。也可以手动运行两个仓库中的 `Publish portfolio entry` 工作流。
 
 ## 2026-12-02 双版本更新
 
