@@ -92,17 +92,18 @@ export const portfolioItems: PortfolioItem[] = [
     externalUrl: "https://dcniaqwtmoca.feishu.link/app/app_17c1qn917be",
     gallery: [
       {
+        src: "./media/hisense/prediagnosis-poster.webp",
+        alt: "海信售后服务演示：智能预诊、VOC 诊断与闭环回访",
+        caption: "服务闭环演示｜预诊 → 诊断 → 回访",
+        walkthrough: hisenseTour,
+      },
+      {
         src: "./media/hisense/five-modules.webp",
         alt: "五项核心功能总览：智能预诊、VOC 智能诊断、协同报修、AI 工牌服务与闭环回访",
         caption: "五项核心功能总览",
       },
       {
-        src: "./media/hisense/four-innovations.webp",
-        alt: "服务主动化、诊断结构化、履约透明化、VOC 闭环化四项创新",
-        caption: "四大创新",
-      },
-      {
-        src: "./media/hisense/voc-diagnosis.webp",
+        src: "./media/hisense/voc-diagnosis-poster.webp",
         videoSrc: "./media/hisense/voc-diagnosis.mp4",
         alt: "VOC 智能诊断从用户表达生成结构化工单的方案展示",
         caption: "VOC 智能诊断",
@@ -113,11 +114,9 @@ export const portfolioItems: PortfolioItem[] = [
         caption: "AI 工牌服务闭环",
       },
       {
-        src: "./media/hisense/full-demo.webp",
-        videoSrc: "./media/hisense/closed-loop.mp4",
-        alt: "完整服务闭环 Demo 的报修诊断、服务执行、风险审核和结果闭环流程",
-        caption: "服务闭环｜预诊、诊断与回访",
-        walkthrough: hisenseTour,
+        src: "./media/hisense/four-innovations.webp",
+        alt: "服务主动化、诊断结构化、履约透明化、VOC 闭环化四项创新",
+        caption: "四大创新｜主动服务与结果闭环",
       },
     ],
     story: [

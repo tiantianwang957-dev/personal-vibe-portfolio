@@ -49,24 +49,25 @@ export const usageTour: FeatureTour = {
 };
 
 export const hisenseTour: FeatureTour = {
+  layout: "wide-flow",
   title: "从发现故障，到确认真正解决。",
   steps: [
     {
       title: "智能预诊",
       detail: "将设备异常与用户信息带入服务，提前判断问题。",
-      src: "./media/hisense/five-modules.webp",
+      src: "./media/hisense/prediagnosis-poster.webp",
       videoSrc: "./media/hisense/prediagnosis.mp4",
     },
     {
       title: "VOC 诊断",
       detail: "理解用户表达、追问关键信息，形成结构化工单。",
-      src: "./media/hisense/voc-diagnosis.webp",
+      src: "./media/hisense/voc-diagnosis-poster.webp",
       videoSrc: "./media/hisense/voc-diagnosis.mp4",
     },
     {
       title: "闭环回访",
       detail: "回到用户确认与服务结果，让反馈进入下一轮改进。",
-      src: "./media/hisense/full-demo.webp",
+      src: "./media/hisense/closed-loop-poster.webp",
       videoSrc: "./media/hisense/closed-loop.mp4",
     },
   ],

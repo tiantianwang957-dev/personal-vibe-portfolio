@@ -8,6 +8,7 @@ import "./styles/portfolio-typography.css";
 import "./styles/showcase.css";
 import "./styles/personal-pages.css";
 import "./styles/media-loading.css";
+import "./styles/case-stage.css";
 import { renderVideo } from "./image-markup";
 import {
   activateMedia,
