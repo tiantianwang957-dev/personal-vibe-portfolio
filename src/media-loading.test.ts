@@ -89,11 +89,23 @@ describe("responsive media on slow mobile connections", () => {
     );
     expect(wrapper.classList.contains("is-playing")).toBe(false);
     const video = wrapper.querySelector("video")!;
+    // Even a poster that never completes must not block the video request.
+    expect(video.getAttribute("src")).toBeTruthy();
     video.dispatchEvent(new Event("playing"));
     expect(wrapper.classList.contains("is-playing")).toBe(true);
     video.dispatchEvent(new Event("error"));
     expect(wrapper.classList.contains("is-playing")).toBe(false);
     expect(visibleMediaReady(wrapper)).toBe(false);
+  });
+
+  it("uses the smaller video on phones while hidden steps stay unloaded", () => {
+    vi.stubGlobal("innerWidth", 390);
+    document.body.innerHTML = `<section>${renderVideo("./media/usage-platform/tour-overview.mp4", "./media/usage-platform/overview.png", "异常发现")}</section><section aria-hidden="true">${renderVideo("./media/usage-platform/tour-push.mp4", "./media/usage-platform/overview.png", "责任触达")}</section>`;
+    activateMedia(document.body);
+    const videos = document.querySelectorAll("video");
+    expect(videos[0]!.src).toContain("800.mp4");
+    expect(videos[1]!.getAttribute("src")).toBeNull();
+    vi.unstubAllGlobals();
   });
 
   it("offers a retry for failed images and removes it after recovery", () => {

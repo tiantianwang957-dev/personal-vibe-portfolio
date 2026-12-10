@@ -29,6 +29,11 @@ export function bindGalleryControls(options: GalleryControls): () => void {
   };
   const onWheel = (event: WheelEvent) => {
     if (options.disabled() || event.ctrlKey || event.metaKey) return;
+    const strip =
+      event.target instanceof Element
+        ? event.target.closest<HTMLElement>("[data-native-scroll]")
+        : null;
+    if (strip && strip.scrollWidth > strip.clientWidth + 2) return;
     const gallery = fromTarget(event.target);
     if (!gallery) return;
     const raw =

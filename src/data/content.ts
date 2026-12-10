@@ -22,7 +22,6 @@ export interface GalleryItem {
     | "photo-diagnosis"
     | "photo-experiments"
     | "photo-content"
-    | "photo-topics"
     | "weibo-event"
     | "weibo-portraits"
     | "weibo-creators"
@@ -643,18 +642,12 @@ export const portfolioItems: PortfolioItem[] = [
     visualLabel: "摄影作品、笔记数据与内容诊断",
     gallery: [
       {
-        src: "./media/photography/note-campus.webp",
-        secondarySrc: "./media/photography/note-booking.webp",
-        alt: "北交大毕业照笔记封面",
-        caption: "内容定位｜毕业季作品与约拍入口",
+        src: "./media/photography/account-notes-campus.webp",
+        secondarySrc: "./media/photography/account-notes-scenes.webp",
+        tertiarySrc: "./media/photography/account-notes-portraits.webp",
+        alt: "去除手机界面栏的完整摄影笔记列表",
+        caption: "账号内容｜作品发布、约拍与选题展示",
         presentation: "photo-content",
-      },
-      {
-        src: "./media/photography/note-blossom.webp",
-        secondarySrc: "./media/photography/note-redhair.webp",
-        alt: "夜晚花树中的人像笔记封面",
-        caption: "选题尝试｜场景、风格与人物表达",
-        presentation: "photo-topics",
       },
       {
         src: "./media/photography/note-performance.png",

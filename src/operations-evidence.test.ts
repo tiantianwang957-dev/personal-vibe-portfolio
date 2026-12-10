@@ -16,7 +16,7 @@ describe("readable operations evidence", () => {
     expect(
       doc.querySelector(".creator-avatars")!.querySelectorAll("img"),
     ).toHaveLength(5);
-    expect(doc.querySelector(".account-work")!.textContent).toContain("50");
+    expect(doc.querySelector(".account-output")!.textContent).toContain("50");
     expect(doc.querySelector(".topic-totals")!.textContent).toContain(
       "话题累计数据",
     );
@@ -24,18 +24,18 @@ describe("readable operations evidence", () => {
       "阶段变化",
     );
   });
-  it("pairs newly supplied note covers with readable titles, separate from analytics", () => {
+  it("keeps all three complete account screenshots on one slide", () => {
     const gallery = getItem("photography")!.gallery!;
-    const html = gallery
-      .slice(0, 2)
-      .map((media) => renderGalleryMedia(media))
-      .join("");
+    expect(gallery).toHaveLength(4);
+    const html = renderGalleryMedia(gallery[0]!);
     const doc = new DOMParser().parseFromString(html, "text/html");
-    expect(doc.querySelectorAll(".note-sample")).toHaveLength(4);
-    expect(doc.querySelectorAll(".note-sample-copy h4")).toHaveLength(4);
+    expect(doc.querySelectorAll(".account-screens img")).toHaveLength(3);
+    expect(doc.querySelectorAll(".account-screens figcaption")).toHaveLength(3);
+    expect(doc.querySelectorAll(".account-screens a")).toHaveLength(3);
+    expect(html).not.toContain("-cover.webp");
     expect(html).not.toContain("works-original");
     expect(doc.querySelector("[data-feature-tour]")).toBeNull();
-    expect(gallery.slice(2).map((media) => media.presentation)).toEqual([
+    expect(gallery.slice(1).map((media) => media.presentation)).toEqual([
       "photo-performance",
       "photo-diagnosis",
       "photo-experiments",

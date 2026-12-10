@@ -1,0 +1,237 @@
+{
+  "./media/aigc/ar-demo.mp4": {
+    "originalBytes": 6610845,
+    "variants": [
+      {
+        "src": "./media/aigc/ar-demo.mp4",
+        "width": 432,
+        "bytes": 6610845
+      }
+    ]
+  },
+  "./media/aigc/design-platform.mp4": {
+    "originalBytes": 1918845,
+    "variants": [
+      {
+        "src": "./media/motion/aigc-design-platform-eca0c024-800.mp4",
+        "width": 800,
+        "bytes": 1834171
+      },
+      {
+        "src": "./media/aigc/design-platform.mp4",
+        "width": 1040,
+        "bytes": 1918845
+      }
+    ]
+  },
+  "./media/aigc/latest-3d-ar-hd.mp4": {
+    "originalBytes": 1468273,
+    "variants": [
+      {
+        "src": "./media/motion/aigc-latest-3d-ar-hd-5412f6ad-800.mp4",
+        "width": 800,
+        "bytes": 334929
+      },
+      {
+        "src": "./media/motion/aigc-latest-3d-ar-hd-5412f6ad-1280.mp4",
+        "width": 1280,
+        "bytes": 817334
+      }
+    ]
+  },
+  "./media/aigc/latest-brief-hd.mp4": {
+    "originalBytes": 1275052,
+    "variants": [
+      {
+        "src": "./media/motion/aigc-latest-brief-hd-b874c48c-800.mp4",
+        "width": 800,
+        "bytes": 292943
+      },
+      {
+        "src": "./media/motion/aigc-latest-brief-hd-b874c48c-1280.mp4",
+        "width": 1280,
+        "bytes": 644695
+      }
+    ]
+  },
+  "./media/aigc/latest-generate-hd.mp4": {
+    "originalBytes": 1342778,
+    "variants": [
+      {
+        "src": "./media/motion/aigc-latest-generate-hd-889875fc-800.mp4",
+        "width": 800,
+        "bytes": 386220
+      },
+      {
+        "src": "./media/motion/aigc-latest-generate-hd-889875fc-1280.mp4",
+        "width": 1280,
+        "bytes": 829459
+      }
+    ]
+  },
+  "./media/aigc/latest-product-hd.mp4": {
+    "originalBytes": 1056928,
+    "variants": [
+      {
+        "src": "./media/motion/aigc-latest-product-hd-d0fabb7f-800.mp4",
+        "width": 800,
+        "bytes": 267334
+      },
+      {
+        "src": "./media/motion/aigc-latest-product-hd-d0fabb7f-1280.mp4",
+        "width": 1280,
+        "bytes": 626006
+      }
+    ]
+  },
+  "./media/hisense/closed-loop.mp4": {
+    "originalBytes": 286823,
+    "variants": [
+      {
+        "src": "./media/motion/hisense-closed-loop-8508d278-800.mp4",
+        "width": 800,
+        "bytes": 220096
+      },
+      {
+        "src": "./media/hisense/closed-loop.mp4",
+        "width": 1280,
+        "bytes": 286823
+      }
+    ]
+  },
+  "./media/hisense/prediagnosis.mp4": {
+    "originalBytes": 209428,
+    "variants": [
+      {
+        "src": "./media/motion/hisense-prediagnosis-99493404-800.mp4",
+        "width": 800,
+        "bytes": 132779
+      },
+      {
+        "src": "./media/hisense/prediagnosis.mp4",
+        "width": 1280,
+        "bytes": 209428
+      }
+    ]
+  },
+  "./media/hisense/voc-diagnosis.mp4": {
+    "originalBytes": 455363,
+    "variants": [
+      {
+        "src": "./media/motion/hisense-voc-diagnosis-70d183c1-800.mp4",
+        "width": 800,
+        "bytes": 455093
+      },
+      {
+        "src": "./media/hisense/voc-diagnosis.mp4",
+        "width": 1280,
+        "bytes": 455363
+      }
+    ]
+  },
+  "./media/pocket-park/activities-walkthrough.mp4": {
+    "originalBytes": 353969,
+    "variants": [
+      {
+        "src": "./media/motion/pocket-park-activities-walkthrough-7a34be63-392.mp4",
+        "width": 392,
+        "bytes": 324582
+      }
+    ]
+  },
+  "./media/pocket-park/app-walkthrough.mp4": {
+    "originalBytes": 364882,
+    "variants": [
+      {
+        "src": "./media/motion/pocket-park-app-walkthrough-f31ae3c3-392.mp4",
+        "width": 392,
+        "bytes": 350942
+      }
+    ]
+  },
+  "./media/pocket-park/feedback-walkthrough.mp4": {
+    "originalBytes": 128073,
+    "variants": [
+      {
+        "src": "./media/motion/pocket-park-feedback-walkthrough-ed3222c9-392.mp4",
+        "width": 392,
+        "bytes": 110818
+      }
+    ]
+  },
+  "./media/usage-platform/tour-overview.mp4": {
+    "originalBytes": 761611,
+    "variants": [
+      {
+        "src": "./media/motion/usage-platform-tour-overview-67aeb511-800.mp4",
+        "width": 800,
+        "bytes": 273012
+      },
+      {
+        "src": "./media/usage-platform/tour-overview.mp4",
+        "width": 1280,
+        "bytes": 761611
+      }
+    ]
+  },
+  "./media/usage-platform/tour-push.mp4": {
+    "originalBytes": 490421,
+    "variants": [
+      {
+        "src": "./media/motion/usage-platform-tour-push-3536b6a6-800.mp4",
+        "width": 800,
+        "bytes": 185377
+      },
+      {
+        "src": "./media/usage-platform/tour-push.mp4",
+        "width": 1280,
+        "bytes": 490421
+      }
+    ]
+  },
+  "./media/usage-platform/tour-ranking.mp4": {
+    "originalBytes": 688143,
+    "variants": [
+      {
+        "src": "./media/motion/usage-platform-tour-ranking-55727d79-800.mp4",
+        "width": 800,
+        "bytes": 264521
+      },
+      {
+        "src": "./media/usage-platform/tour-ranking.mp4",
+        "width": 1280,
+        "bytes": 688143
+      }
+    ]
+  },
+  "./media/usage-platform/tour-usage.mp4": {
+    "originalBytes": 754425,
+    "variants": [
+      {
+        "src": "./media/motion/usage-platform-tour-usage-f3a8444a-800.mp4",
+        "width": 800,
+        "bytes": 233615
+      },
+      {
+        "src": "./media/motion/usage-platform-tour-usage-f3a8444a-1280.mp4",
+        "width": 1280,
+        "bytes": 649218
+      }
+    ]
+  },
+  "./media/usage-platform/tour-workflow.mp4": {
+    "originalBytes": 939344,
+    "variants": [
+      {
+        "src": "./media/motion/usage-platform-tour-workflow-384ef7e9-800.mp4",
+        "width": 800,
+        "bytes": 247932
+      },
+      {
+        "src": "./media/motion/usage-platform-tour-workflow-384ef7e9-1280.mp4",
+        "width": 1280,
+        "bytes": 669631
+      }
+    ]
+  }
+}

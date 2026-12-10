@@ -110,32 +110,14 @@ export function activateMedia(root: Element): void {
       delete element.dataset.srcset;
     } else if (element instanceof HTMLVideoElement) {
       bindVideo(element);
-      // The poster gets the first network slot; video starts after its image is ready.
-      const cover =
-        element.parentElement?.querySelector<HTMLImageElement>(".video-cover");
-      if (cover && !cover.complete) {
-        if (!element.dataset.waitingForCover) {
-          element.dataset.waitingForCover = "true";
-          const resumeVideo = () => {
-            delete element.dataset.waitingForCover;
-            cover.removeEventListener("load", resumeVideo);
-            cover.removeEventListener("error", resumeVideo);
-            if (mediaIsVisible(element)) {
-              activateMedia(element);
-              if (
-                !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-              )
-                void element.play().catch(() => undefined);
-            }
-          };
-          cover.addEventListener("load", resumeVideo, { once: true });
-          cover.addEventListener("error", resumeVideo, { once: true });
-        }
-        continue;
-      }
       if (element.dataset.src) {
-        element.src = element.dataset.src;
+        // A slow poster must not serialize or block the first video request.
+        const compact = window.innerWidth <= 760;
+        element.preload = "auto";
+        element.src =
+          (compact && element.dataset.srcSmall) || element.dataset.src;
         delete element.dataset.src;
+        delete element.dataset.srcSmall;
       }
     }
   }

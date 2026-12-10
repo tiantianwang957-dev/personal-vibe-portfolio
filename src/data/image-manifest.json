@@ -671,6 +671,99 @@
       }
     ]
   },
+  "./media/photography/account-notes-campus.webp": {
+    "width": 1080,
+    "height": 1912,
+    "variants": [
+      {
+        "src": "./media/responsive/photography-account-notes-campus-e57329acde-320.webp",
+        "width": 320,
+        "bytes": 40356
+      },
+      {
+        "src": "./media/responsive/photography-account-notes-campus-e57329acde-480.webp",
+        "width": 480,
+        "bytes": 73856
+      },
+      {
+        "src": "./media/responsive/photography-account-notes-campus-e57329acde-720.webp",
+        "width": 720,
+        "bytes": 128148
+      },
+      {
+        "src": "./media/responsive/photography-account-notes-campus-e57329acde-960.webp",
+        "width": 960,
+        "bytes": 184024
+      },
+      {
+        "src": "./media/responsive/photography-account-notes-campus-e57329acde-1080.webp",
+        "width": 1080,
+        "bytes": 220138
+      }
+    ]
+  },
+  "./media/photography/account-notes-portraits.webp": {
+    "width": 1080,
+    "height": 1912,
+    "variants": [
+      {
+        "src": "./media/responsive/photography-account-notes-portraits-7b3c7ddf2f-320.webp",
+        "width": 320,
+        "bytes": 45898
+      },
+      {
+        "src": "./media/responsive/photography-account-notes-portraits-7b3c7ddf2f-480.webp",
+        "width": 480,
+        "bytes": 80618
+      },
+      {
+        "src": "./media/responsive/photography-account-notes-portraits-7b3c7ddf2f-720.webp",
+        "width": 720,
+        "bytes": 133596
+      },
+      {
+        "src": "./media/responsive/photography-account-notes-portraits-7b3c7ddf2f-960.webp",
+        "width": 960,
+        "bytes": 191662
+      },
+      {
+        "src": "./media/responsive/photography-account-notes-portraits-7b3c7ddf2f-1080.webp",
+        "width": 1080,
+        "bytes": 224394
+      }
+    ]
+  },
+  "./media/photography/account-notes-scenes.webp": {
+    "width": 1080,
+    "height": 1912,
+    "variants": [
+      {
+        "src": "./media/responsive/photography-account-notes-scenes-1f627a5d8f-320.webp",
+        "width": 320,
+        "bytes": 48098
+      },
+      {
+        "src": "./media/responsive/photography-account-notes-scenes-1f627a5d8f-480.webp",
+        "width": 480,
+        "bytes": 86162
+      },
+      {
+        "src": "./media/responsive/photography-account-notes-scenes-1f627a5d8f-720.webp",
+        "width": 720,
+        "bytes": 148458
+      },
+      {
+        "src": "./media/responsive/photography-account-notes-scenes-1f627a5d8f-960.webp",
+        "width": 960,
+        "bytes": 209552
+      },
+      {
+        "src": "./media/responsive/photography-account-notes-scenes-1f627a5d8f-1080.webp",
+        "width": 1080,
+        "bytes": 249708
+      }
+    ]
+  },
   "./media/photography/autumn-portraits.jpg": {
     "width": 1279,
     "height": 1921,

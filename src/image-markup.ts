@@ -1,4 +1,5 @@
 import manifest from "./data/image-manifest.json" with { type: "json" };
+import videoManifest from "./data/video-manifest.json" with { type: "json" };
 import { escapeHtml as esc } from "./text-emphasis.ts";
 
 type ImageInfo = {
@@ -53,5 +54,10 @@ export function renderVideo(
     sizes?: string;
   } = {},
 ): string {
-  return `<div class="video-preview ${esc(options.className ?? "")}">${renderImage(poster, alt, { prefix: options.prefix, sizes: options.sizes, deferred: true, className: "video-cover" })}<video data-src="${esc((options.prefix ?? "") + src)}" muted loop playsinline preload="none" aria-label="${esc(alt)}" ${options.attributes ?? ""}></video></div>`;
+  const variants = (
+    videoManifest as Record<string, { variants: { src: string }[] }>
+  )[src]?.variants;
+  const desktop = variants?.at(-1)?.src ?? src;
+  const mobile = variants?.[0]?.src ?? desktop;
+  return `<div class="video-preview ${esc(options.className ?? "")}">${renderImage(poster, alt, { prefix: options.prefix, sizes: options.sizes, deferred: true, className: "video-cover" })}<video data-src="${esc((options.prefix ?? "") + desktop)}" data-src-small="${esc((options.prefix ?? "") + mobile)}" muted loop playsinline preload="none" aria-label="${esc(alt)}" ${options.attributes ?? ""}></video></div>`;
 }

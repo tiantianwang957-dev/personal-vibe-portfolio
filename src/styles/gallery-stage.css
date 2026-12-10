@@ -1,0 +1,102 @@
+/* Gallery geometry belongs to the project, never to its currently selected slide. */
+@media (min-width: 761px) and (max-width: 1099px) {
+  .presentation-site .stage-panel.case-panel {
+    bottom: 76px;
+    padding-bottom: 28px;
+  }
+}
+.presentation-site
+  .case-panel
+  .experience-page
+  .case-gallery
+  .gallery-viewport {
+  background: #edf0e5;
+  border: 1px solid #dce2d4;
+  border-radius: 12px;
+}
+.presentation-site
+  .case-panel
+  .gallery-slide
+  > :is(
+    .evidence-board,
+    .feature-tour,
+    .usage-design,
+    .weibo-event-story,
+    .weibo-portrait-pair,
+    .park-tour,
+    .ops-evidence
+  ) {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  margin: 0;
+}
+.presentation-site .case-panel .gallery-slide > :is(img, .video-preview) {
+  padding: 8px;
+}
+.presentation-site .case-panel .weibo-event-story,
+.presentation-site .case-panel .weibo-portrait-pair {
+  padding: 12px;
+}
+.presentation-site .case-panel .feature-tour-wide {
+  padding: 10px;
+}
+.presentation-site .case-panel .usage-design {
+  padding: 10px;
+}
+
+@media (max-width: 1099px), (max-height: 599px) {
+  .presentation-site .case-panel .experience-page .case-gallery {
+    height: auto;
+    aspect-ratio: auto;
+  }
+  .presentation-site
+    .case-panel
+    .experience-page
+    .case-gallery
+    .gallery-viewport {
+    width: 100%;
+    height: clamp(360px, 62vw, 620px);
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+  .presentation-site
+    .case-panel
+    .experience-page:is(.case-weibo, .case-photography)
+    .case-gallery
+    .gallery-viewport {
+    height: clamp(500px, 65vw, 650px);
+  }
+}
+@media (max-width: 600px) {
+  .presentation-site
+    .case-panel
+    .experience-page
+    .case-gallery
+    .gallery-viewport {
+    height: 380px;
+  }
+  .presentation-site
+    .case-panel
+    .experience-page:is(.case-weibo, .case-photography)
+    .case-gallery
+    .gallery-viewport {
+    height: 520px;
+  }
+  .presentation-site .case-panel .photo-diagnosis .board-content {
+    padding: 16px;
+  }
+  .presentation-site .case-panel .diagnosis-layout {
+    grid-template-rows: 190px auto;
+    gap: 10px;
+  }
+  .presentation-site .case-panel .diagnosis-notes {
+    gap: 8px;
+  }
+  .presentation-site .case-panel .diagnosis-notes > div {
+    padding: 8px;
+  }
+}

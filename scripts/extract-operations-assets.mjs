@@ -13,6 +13,10 @@ const inputs = [
   resolve(root, "public/media/weibo/ppt-operations-original.png"),
 ];
 const crops = [
+  // Keep the complete two-column feed. Only the phone chrome is removed.
+  [0, "1080:1912:0:386", "photography/account-notes-campus.webp"],
+  [1, "1080:1912:0:386", "photography/account-notes-scenes.webp"],
+  [2, "1080:1912:0:386", "photography/account-notes-portraits.webp"],
   [0, "516:440:548:600", "photography/note-campus-cover.webp"],
   [1, "516:456:16:387", "photography/note-booking-cover.webp"],
   [1, "516:440:548:840", "photography/note-blossom-cover.webp"],

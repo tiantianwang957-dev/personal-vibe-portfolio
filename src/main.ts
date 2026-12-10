@@ -10,6 +10,7 @@ import "./styles/personal-pages.css";
 import "./styles/media-loading.css";
 import "./styles/case-stage.css";
 import "./styles/operations-evidence.css";
+import "./styles/gallery-stage.css";
 import { renderVideo } from "./image-markup";
 import {
   activateMedia,
@@ -267,9 +268,6 @@ function scheduleGalleryAutoplay(): void {
   if (!gallery) return;
   galleryTimer = window.setTimeout(
     () => {
-      const tour = gallery.querySelector<HTMLElement>(
-        ".gallery-slide.is-current [data-feature-tour]",
-      );
       if (
         document.hidden ||
         !mediaIsVisible(gallery) ||
@@ -277,8 +275,8 @@ function scheduleGalleryAutoplay(): void {
           gallery.querySelector(".gallery-slide.is-current")!,
         ) ||
         Date.now() - lastGalleryInteraction < 8000 ||
-        tour?.matches(":hover") ||
-        tour?.contains(document.activeElement)
+        gallery.matches(":hover") ||
+        gallery.contains(document.activeElement)
       ) {
         scheduleGalleryAutoplay();
         return;
@@ -286,11 +284,7 @@ function scheduleGalleryAutoplay(): void {
       updateGallery(item, (galleryIndexes.get(item.id) ?? 0) + 1);
       scheduleGalleryAutoplay();
     },
-    item.gallery[galleryIndexes.get(item.id) ?? 0]?.walkthrough
-      ? 36000
-      : item.gallery[galleryIndexes.get(item.id) ?? 0]?.videoSrc
-        ? 10000
-        : 5000,
+    item.gallery[galleryIndexes.get(item.id) ?? 0]?.walkthrough ? 36000 : 10000,
   );
 }
 
@@ -636,7 +630,11 @@ document.addEventListener("pointerdown", (event) => {
   const gallery = (event.target as HTMLElement).closest<HTMLElement>(
     "[data-gallery]",
   );
-  if (!gallery || (event.target as HTMLElement).closest("button, a")) return;
+  if (
+    !gallery ||
+    (event.target as HTMLElement).closest("button, a, [data-native-scroll]")
+  )
+    return;
   galleryDrag = {
     gallery,
     pointerId: event.pointerId,

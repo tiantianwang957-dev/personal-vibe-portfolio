@@ -115,6 +115,21 @@ describe("gallery input routing", () => {
     expect(later.textContent).toBe("02 / 05");
     expect(first.textContent).toBe("01 / 05");
   });
+  it("lets the phone screenshot strip scroll without changing its gallery page", () => {
+    const strip = document.createElement("div");
+    strip.dataset.nativeScroll = "";
+    strip.innerHTML = "<img>";
+    first.append(strip);
+    Object.defineProperties(strip, {
+      scrollWidth: { value: 900 },
+      clientWidth: { value: 300 },
+    });
+    expect(wheel(strip.querySelector("img")!, 0, 120).defaultPrevented).toBe(
+      false,
+    );
+    expect(navigate).not.toHaveBeenCalled();
+    expect(first.dataset.index).toBeUndefined();
+  });
   it("preserves normal page scrolling, browser zoom and text cursor movement", () => {
     expect(
       wheel(document.querySelector("#outside")!, 100).defaultPrevented,
