@@ -403,6 +403,8 @@ function selectView(view: View): void {
   const direction = Math.sign(order.indexOf(view) - order.indexOf(state.view));
   state.view = view;
   renderView();
+  const panel = document.querySelector<HTMLElement>(`[data-panel="${view}"]`);
+  if (panel) panel.scrollTop = 0;
   if (direction)
     animateArrival(document.querySelector(`[data-panel="${view}"]`), direction);
   if (window.matchMedia("(max-width: 850px)").matches) {
@@ -439,13 +441,16 @@ function jumpToCase(id: string): void {
   }
   const article = document.querySelector<HTMLElement>(`.case-${id}`);
   const desktop = window.matchMedia(
-    "(min-width: 1051px) and (min-aspect-ratio: 4/3)",
+    "(min-width: 1100px) and (min-height: 600px)",
   ).matches;
   if (desktop) animateArrival(article, direction);
   else
-    requestAnimationFrame(() =>
-      article?.scrollIntoView({ behavior: "instant", block: "start" }),
-    );
+    requestAnimationFrame(() => {
+      const panel = article?.closest<HTMLElement>(".stage-panel");
+      if (window.matchMedia("(min-width: 851px)").matches && panel)
+        panel.scrollTop = 0;
+      else article?.scrollIntoView({ behavior: "instant", block: "start" });
+    });
 }
 
 function setupCaseVideos(): void {

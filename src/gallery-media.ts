@@ -90,7 +90,7 @@ export function renderGalleryMedia(
       "photo-diagnosis",
       `
       <header class="board-heading"><h3>用数据理解，用户为什么停留。</h3></header>
-      <div class="diagnosis-layout"><div class="diagnosis-figure">${image(media.src, media.alt)}</div><div class="diagnosis-notes">
+      <div class="diagnosis-layout"><div class="diagnosis-figure"><div class="diagnosis-crop">${image(media.src, media.alt)}</div></div><div class="diagnosis-notes">
         <div><span>封面与选题</span><h4>找到点击理由</h4><p>结合封面、标题与同类表现，识别用户愿意点开的内容。</p></div>
         <div><span>开头与节奏</span><h4>理解用户停留</h4><p>观察前几秒留存和观看时长，调整作品出现的顺序。</p></div>
         <div class="diagnosis-opportunity"><span>互动与回应</span><h4>接住评论里的需求</h4><p>根据互动表现优化话题，引导交流，并回应拍摄与约拍问题。</p></div>
