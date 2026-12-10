@@ -15,6 +15,10 @@ const root = resolve(import.meta.dirname, "..");
 const media = resolve(root, "public/media");
 const destination = resolve(media, "responsive");
 mkdirSync(destination, { recursive: true });
+const manifestPath = resolve(root, "src/data/image-manifest.json");
+const previous = existsSync(manifestPath)
+  ? JSON.parse(readFileSync(manifestPath, "utf8"))
+  : {};
 const manifest = {};
 let before = 0,
   after = 0;
@@ -22,35 +26,42 @@ for (const file of readdirSync(media, { recursive: true }).sort()) {
   if (file.startsWith("responsive") || !/\.(png|jpe?g|webp)$/i.test(file))
     continue;
   const input = resolve(media, file);
-  const {
-    streams: [info],
-  } = JSON.parse(
-    execFileSync(
-      "ffprobe",
-      [
-        "-v",
-        "error",
-        "-select_streams",
-        "v:0",
-        "-show_entries",
-        "stream=width,height",
-        "-of",
-        "json",
-        input,
-      ],
-      { encoding: "utf8", windowsHide: true },
-    ),
-  );
   const hash = createHash("sha256")
     .update(readFileSync(input))
     .digest("hex")
     .slice(0, 10);
+  const key = `./media/${file.replaceAll("\\", "/")}`;
+  const cached = previous[key];
+  const unchanged = cached?.variants.every((v) => v.src.includes(`-${hash}-`));
+  const {
+    streams: [info],
+  } = unchanged
+    ? { streams: [cached] }
+    : JSON.parse(
+        execFileSync(
+          "ffprobe",
+          [
+            "-v",
+            "error",
+            "-select_streams",
+            "v:0",
+            "-show_entries",
+            "stream=width,height",
+            "-of",
+            "json",
+            input,
+          ],
+          { encoding: "utf8", windowsHide: true },
+        ),
+      );
   const stem = file
     .slice(0, -extname(file).length)
     .replaceAll("\\", "-")
     .replaceAll("/", "-");
   const widths = [
-    ...new Set([480, 960, 1600].map((width) => Math.min(width, info.width))),
+    ...new Set(
+      [320, 480, 720, 960, 1600].map((width) => Math.min(width, info.width)),
+    ),
   ];
   const variants = widths.map((width) => {
     const output = resolve(destination, `${stem}-${hash}-${width}.webp`);

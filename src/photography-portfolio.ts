@@ -5,13 +5,18 @@ import { renderImage } from "./image-markup";
 import { observeMedia } from "./media-loading";
 
 export function mountPhotographyPortfolio(
-  options: { prefix?: string; onOpen?: () => void; onClose?: () => void } = {},
+  options: {
+    prefix?: string;
+    ownerName?: string;
+    onOpen?: () => void;
+    onClose?: () => void;
+  } = {},
 ) {
   const dialog = document.createElement("dialog");
   dialog.className = "case-dialog photography-dialog";
   dialog.setAttribute("aria-labelledby", "photography-dialog-title");
   dialog.innerHTML = `<div class="dialog-shell">
-    <header class="photography-header"><div><span>王湉甜 · 镜头里的观察</span><h2 id="photography-dialog-title">摄影作品集</h2></div><button type="button" class="photography-close" data-photo-close aria-label="关闭摄影作品集">关闭 <span aria-hidden="true">×</span></button></header>
+    <header class="photography-header"><div><span>${esc(options.ownerName ?? (document.body.dataset.edition === "life" ? "咸咸" : "王湉甜"))} · 镜头里的观察</span><h2 id="photography-dialog-title">摄影作品集</h2></div><button type="button" class="photography-close" data-photo-close aria-label="关闭摄影作品集">关闭 <span aria-hidden="true">×</span></button></header>
     <nav class="photography-tabs" aria-label="摄影主题">${photographyCollections.map((group, i) => `<button type="button" data-photo-group="${i}" aria-pressed="${i === 0}">${group.title}</button>`).join("")}</nav>
     <div class="photography-stage" data-photo-stage tabindex="0" aria-roledescription="轮播图" aria-label="摄影作品；使用左右方向键切换主题"></div>
     <footer class="photography-footer"><p data-photo-description></p><div><button type="button" data-photo-prev aria-label="上一组摄影作品">←</button><span data-photo-count></span><button type="button" data-photo-next aria-label="下一组摄影作品">→</button></div></footer>
@@ -34,7 +39,7 @@ export function mountPhotographyPortfolio(
     stage.innerHTML = collection.photos
       .map(
         (photo) =>
-          `<figure>${renderImage(photo.src, photo.title, { prefix: options.prefix, deferred: true, sizes: "(max-width: 600px) 88vw, 45vw" })}<figcaption>${esc(photo.title)}</figcaption></figure>`,
+          `<figure>${renderImage(photo.src, photo.title, { prefix: options.prefix, deferred: true })}<figcaption>${esc(photo.title)}</figcaption></figure>`,
       )
       .join("");
     observeMedia();

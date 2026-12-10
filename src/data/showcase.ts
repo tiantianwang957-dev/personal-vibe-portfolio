@@ -103,50 +103,6 @@ export const aigcTour: FeatureTour = {
   ],
 };
 
-export const weiboTour: FeatureTour = {
-  title: "把内容、创作者和参与路径接起来。",
-  steps: [
-    {
-      title: "内容联动",
-      detail: "围绕法治内容与社会议题组织选题，协调平台和创作者共同发声。",
-      src: "./media/weibo/content-event-original.png",
-    },
-    {
-      title: "参与设计",
-      detail: "把活动主题转成清晰的参与方式，推进传播物料与发布节奏。",
-      src: "./media/weibo/campaign-original.png",
-      companionSrc: "./media/weibo/creator-quiz-poster.jpg",
-    },
-    {
-      title: "传播复盘",
-      detail: "结合话题阅读、讨论与互动表现，回看内容传播与参与路径。",
-      src: "./media/weibo/topic-data-view.webp",
-      companionSrc: "./media/weibo/event-portrait-original.jpg",
-    },
-  ],
-};
-
-export const photographyTour: FeatureTour = {
-  title: "从一篇内容，到一次用户连接。",
-  steps: [
-    {
-      title: "定位与创作",
-      detail: "围绕毕业季与人像约拍，独立完成选题、拍摄、修图、封面与发布。",
-      src: "./media/photography/works-original.jpg",
-    },
-    {
-      title: "观察表现",
-      detail: "拆开看曝光、观看、点击和涨粉，理解一篇内容带来的反馈。",
-      src: "./media/photography/note-performance.png",
-    },
-    {
-      title: "诊断迭代",
-      detail: "结合封面、开头留存与互动诊断，调整下一轮内容和沟通方式。",
-      src: "./media/photography/note-diagnosis.png",
-    },
-  ],
-};
-
 export const photographyCollections = [
   {
     title: "毕业季",

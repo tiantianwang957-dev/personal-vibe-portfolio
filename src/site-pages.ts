@@ -21,7 +21,7 @@ export function renderHomeIntro(edition: SiteEdition): string {
     <a class="edition-link" href="./life.html">生活与创作 ↗</a>
   </div>`;
   return `<div class="studio-intro">
-    <p class="studio-greeting"><span aria-hidden="true">✳</span> 王湉甜的个人主页</p>
+    <p class="studio-greeting"><span aria-hidden="true">✳</span> 欢迎来逛逛</p>
     <h1><span>咸咸</span></h1>
     <p class="studio-bio">喜欢<strong>拍人像、跳舞、听陶喆</strong>，也爱追星看现场。拍过的照片、做过的项目，还有平时想记录的事，都收在这里。</p>
     <p class="studio-school">北京 · ENFP · 相机和小红书都没闲着</p>
@@ -114,7 +114,7 @@ function renderSocialAccounts(): string {
 }
 
 export function renderLifePage(): string {
-  return `<header class="life-heading"><p class="hero-label">生活里的我</p><h2>我是王湉甜，<span>也是咸咸</span>。</h2><p>在北京读大学，工商管理专业。<br />爱拍照、跳舞、听陶喆，也爱分享。三个小红书账号分别放实习与校园生活、摄影作品、追星日常。</p></header>
+  return `<header class="life-heading"><p class="hero-label">生活里的我</p><h2>叫我<span>咸咸</span>就好。</h2><p>在北京读大学，工商管理专业。<br />爱拍照、跳舞、听陶喆，也爱分享。三个小红书账号分别放实习与校园生活、摄影作品、追星日常。</p></header>
   ${renderSocialAccounts()}
   <div class="life-grid"><article class="life-card life-photo"><div><span class="life-category">摄影</span><h3>这些是我拍的。</h3><p>喜欢拍人像，毕业季会背着相机跑校园。拍摄、修图、发笔记都自己来，也一直在接约拍。</p><button type="button" data-open-photography>打开我的摄影作品集 ↗</button></div>${renderImage("./media/photography/portrait-collection.jpg", "校园、节日、自然光与室内人像摄影作品合集", { deferred: true })}</article>
   <article class="life-card life-music"><span class="life-category">音乐 · 追星</span><div class="record-art" aria-hidden="true"><span>陶喆</span></div><h3>喜欢陶喆，<br />喜欢看现场。</h3><p>听歌、跳舞、追星，是我做项目和实习之外的日常。这些内容大多发在“咸咸呀”。</p><a class="life-text-link" href="https://xhslink.cn/o/6iCzGiX2utT" target="_blank" rel="noopener noreferrer">去看看我的日常 ↗</a></article>
@@ -157,7 +157,7 @@ export function renderEdition(html: string, edition: SiteEdition): string {
     .replace("<!-- HONORS_DIALOG -->", renderHonorsDialog());
   if (edition === "life") {
     result = result
-      .replace("王湉甜｜作品与履历", "王湉甜｜作品与日常")
+      .replace("王湉甜｜作品与履历", "咸咸｜作品与日常")
       .replace(
         'content="王湉甜的求职作品集：产品、AI 与运营经历，项目作品及简历"',
         'content="咸咸的个人主页：摄影、音乐、追星日常与我的作品"',
@@ -169,7 +169,13 @@ export function renderEdition(html: string, edition: SiteEdition): string {
       .replace(
         'class="stage-panel resume-panel dossier-page"',
         'class="stage-panel resume-panel life-page"',
-      );
+      )
+      .replaceAll("王湉甜", "咸咸")
+      .replace(
+        'WTT <span aria-hidden="true">/</span>',
+        '咸咸 <span aria-hidden="true">/</span>',
+      )
+      .replace('咸咸 <span aria-hidden="true">/</span> 咸咸', "咸咸的主页");
   }
   return result;
 }

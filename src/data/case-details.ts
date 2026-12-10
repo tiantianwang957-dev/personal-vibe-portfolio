@@ -38,12 +38,14 @@ export interface CaseCompositionMedia {
 export type CaseMedia = CaseVideoMedia | CaseImageMedia | CaseCompositionMedia;
 
 const photographyMedia = (
-  index: number,
+  presentation: GalleryItem["presentation"],
   title: string,
   description: string,
 ): CaseCompositionMedia => ({
   type: "composition",
-  gallery: getItem("photography")!.gallery![index]!,
+  gallery: getItem("photography")!.gallery!.find(
+    (media) => media.presentation === presentation,
+  )!,
   title,
   description,
 });
@@ -847,13 +849,11 @@ export const caseDetails: Record<string, CaseDetail> = {
             "用人物状态、场景氛围与成片效果传达拍摄风格，降低用户对服务的理解成本。",
             "把个人经历和作品表达放在同一账号中，形成可持续更新的内容方向。",
           ],
-          media: {
-            type: "image",
-            src: "./media/photography/works-original.jpg",
-            alt: "摄影账号中围绕毕业季、户外人像和演出记录发布的原创笔记",
-            title: "账号定位与内容选题",
-            description: "从实际发布的笔记看主题选择、封面呈现和账号内容方向。",
-          },
+          media: photographyMedia(
+            "photo-content",
+            "账号定位与内容选题",
+            "毕业季成片展示与约拍服务信息，分别承担作品表达与需求承接。",
+          ),
         },
       ),
       section(
@@ -906,7 +906,7 @@ export const caseDetails: Record<string, CaseDetail> = {
             "迭代：把数据和用户反馈带回下一轮拍摄、封面与文案。",
           ],
           media: photographyMedia(
-            2,
+            "photo-diagnosis",
             "平台诊断与复盘重点",
             "这组诊断对应单独一篇笔记，展示封面、开头留存与互动的不同信号。",
           ),
@@ -932,7 +932,7 @@ export const caseDetails: Record<string, CaseDetail> = {
         "一篇代表笔记获得 680541 次曝光、205538 次观看，封面点击率 18.9%，平均观看时长 19.1 秒，完播率 20.5%，带来 67 位新增粉丝。另一篇笔记获得 519217 次曝光、126972 次观看，封面点击率 24.5%。",
         {
           media: photographyMedia(
-            1,
+            "photo-performance",
             "代表表现与其他内容反馈",
             "上方展示代表笔记的传播与转化结果，下方补充另一篇笔记的封面点击、互动与涨粉表现。",
           ),
@@ -945,7 +945,7 @@ export const caseDetails: Record<string, CaseDetail> = {
         "持续运营让我形成了从作品到数据、再回到内容的习惯。曝光帮助我理解传播，观看与互动帮助我判断内容吸引力，评论和约拍沟通则补充了用户需求。把这些信号组合起来，才能决定下一篇做什么，以及如何把内容经验带到其他产品与运营场景。",
         {
           media: photographyMedia(
-            3,
+            "photo-experiments",
             "多篇内容的表现记录",
             "分别展示不同笔记的曝光、点击、点赞、收藏和分享表现。",
           ),

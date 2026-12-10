@@ -9,6 +9,7 @@ import "./styles/showcase.css";
 import "./styles/personal-pages.css";
 import "./styles/media-loading.css";
 import "./styles/case-stage.css";
+import "./styles/operations-evidence.css";
 import { renderVideo } from "./image-markup";
 import {
   activateMedia,

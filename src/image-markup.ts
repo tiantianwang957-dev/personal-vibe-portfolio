@@ -38,7 +38,7 @@ export function renderImage(
 ): string {
   const source = imageSource(src, options.prefix, options.sizes);
   const attr = options.deferred ? "data-src" : "src";
-  return `<img class="${esc(options.className ?? "")}" ${attr}="${esc(source.src)}"${source.srcset ? ` ${attr}set="${esc(source.srcset)}" sizes="${esc(source.sizes)}"` : ""}${source.width ? ` width="${source.width}" height="${source.height}"` : ""} alt="${esc(alt)}" decoding="async" draggable="false"${options.priority ? ' fetchpriority="high"' : ""}${options.deferred ? ' data-media-state="idle"' : ' loading="eager"'} />`;
+  return `<img class="${esc(options.className ?? "")}" ${attr}="${esc(source.src)}"${source.srcset ? ` ${attr}set="${esc(source.srcset)}" sizes="${esc(source.sizes)}"` : ""}${source.width ? ` width="${source.width}" height="${source.height}"` : ""} alt="${esc(alt)}" decoding="async" draggable="false"${options.priority ? ' fetchpriority="high"' : ""}${options.deferred ? ` data-media-state="idle"${options.sizes ? "" : " data-auto-size"}` : ' loading="eager"'} />`;
 }
 
 /** An ordinary image remains visible until the browser actually paints video. */

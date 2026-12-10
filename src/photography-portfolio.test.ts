@@ -8,6 +8,7 @@ describe("photography collection separated from operations", () => {
   let dialog: HTMLDialogElement;
   const onClose = vi.fn();
   beforeEach(() => {
+    delete document.body.dataset.edition;
     vi.stubGlobal("matchMedia", () => ({ matches: true }));
     document.body.innerHTML =
       "<button data-open-photography>摄影作品集</button>";
@@ -23,6 +24,14 @@ describe("photography collection separated from operations", () => {
     document
       .querySelector<HTMLButtonElement>("[data-open-photography]")!
       .click();
+  });
+  it("uses only the nickname in the life edition collection", () => {
+    viewer.destroy();
+    document.body.dataset.edition = "life";
+    viewer = mountPhotographyPortfolio();
+    const title = document.querySelector(".photography-header")!.textContent;
+    expect(title).toContain("咸咸");
+    expect(title).not.toContain("王湉甜");
   });
   afterEach(() => {
     viewer.destroy();

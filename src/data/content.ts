@@ -1,11 +1,4 @@
-import {
-  aigcTour,
-  hisenseTour,
-  photographyTour,
-  usageTour,
-  weiboTour,
-  type FeatureTour,
-} from "./showcase";
+import { aigcTour, hisenseTour, usageTour, type FeatureTour } from "./showcase";
 import { caseBriefs, type CaseBrief } from "./case-briefs";
 
 export type Section = "projects" | "operations";
@@ -28,9 +21,12 @@ export interface GalleryItem {
     | "photo-performance"
     | "photo-diagnosis"
     | "photo-experiments"
+    | "photo-content"
+    | "photo-topics"
     | "weibo-event"
     | "weibo-portraits"
-    | "weibo-slide"
+    | "weibo-creators"
+    | "weibo-operations"
     | "park-tour"
     | "usage-design";
 }
@@ -567,22 +563,16 @@ export const portfolioItems: PortfolioItem[] = [
         caption: "内容联动｜活动海报、话题运营与 KOL 协同",
       },
       {
-        src: "./media/weibo/ppt-creators-original.png",
-        presentation: "weibo-slide",
-        alt: "用户提供的创作者拓展 PPT：精准拓新、资源拓展与创作者生态",
+        src: "./media/weibo/creator-campaign.webp",
+        presentation: "weibo-creators",
+        alt: "创作者拓展与扫黑风暴普法内容联动",
         caption: "创作者拓展｜精准拓新与资源维护",
       },
       {
-        src: "./media/weibo/ppt-operations-original.png",
-        presentation: "weibo-slide",
-        alt: "用户提供的运营 PPT：日常账号管理与内容策略制定执行",
+        src: "./media/weibo/account-profile.webp",
+        presentation: "weibo-operations",
+        alt: "微博法律账号管理、内容策略与运营成果",
         caption: "账号与内容运营｜日常管理与策略执行",
-      },
-      {
-        src: "./media/weibo/content-event-original.png",
-        alt: "法治题材影视内容活动现场",
-        caption: "运营路径｜内容、参与与复盘",
-        walkthrough: weiboTour,
       },
     ],
     story: [
@@ -653,10 +643,18 @@ export const portfolioItems: PortfolioItem[] = [
     visualLabel: "摄影作品、笔记数据与内容诊断",
     gallery: [
       {
-        src: "./media/photography/works-original.jpg",
-        alt: "摄影账号内容策划、代表笔记表现与数据诊断",
-        caption: "运营路径｜定位、内容与数据迭代",
-        walkthrough: photographyTour,
+        src: "./media/photography/note-campus.webp",
+        secondarySrc: "./media/photography/note-booking.webp",
+        alt: "北交大毕业照笔记封面",
+        caption: "内容定位｜毕业季作品与约拍入口",
+        presentation: "photo-content",
+      },
+      {
+        src: "./media/photography/note-blossom.webp",
+        secondarySrc: "./media/photography/note-redhair.webp",
+        alt: "夜晚花树中的人像笔记封面",
+        caption: "选题尝试｜场景、风格与人物表达",
+        presentation: "photo-topics",
       },
       {
         src: "./media/photography/note-performance.png",

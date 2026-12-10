@@ -78,6 +78,8 @@ describe("independently shareable portfolio editions", () => {
       expect(account.rel).toContain("noopener");
     }
     expect(profile.textContent).not.toContain("私密笔记");
+    expect(doc.documentElement.outerHTML).not.toContain("王湉甜");
+    expect(page("career").title).toContain("王湉甜");
     expect(profile.textContent).not.toContain("草稿箱");
     expect(doc.querySelector(".dossier-page")).toBeNull();
     expect(doc.body.textContent).not.toContain("4 级权限、6 大模块、31 项功能");

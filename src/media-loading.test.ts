@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { renderEdition } from "./site-pages";
@@ -9,6 +9,7 @@ import manifest from "./data/image-manifest.json";
 
 afterEach(() => {
   document.body.innerHTML = "";
+  vi.restoreAllMocks();
 });
 
 describe("responsive media on slow mobile connections", () => {
@@ -54,6 +55,25 @@ describe("responsive media on slow mobile connections", () => {
     images[1]!.parentElement!.removeAttribute("inert");
     activateMedia(root);
     expect(images[1]!.src).toContain("aigc-core-chain");
+  });
+
+  it("sizes contained portraits to their painted width before requesting a variant", () => {
+    document.body.innerHTML = renderImage(
+      "./media/photography/works-original.jpg",
+      "笔记",
+      { deferred: true },
+    );
+    const image = document.querySelector("img")!;
+    image.setAttribute("width", "1080");
+    image.setAttribute("height", "2160");
+    image.style.objectFit = "contain";
+    vi.spyOn(image, "getBoundingClientRect").mockReturnValue({
+      width: 600,
+      height: 360,
+    } as DOMRect);
+    activateMedia(image);
+    expect(image.sizes).toBe("180px");
+    expect(image.srcset).not.toBe("");
   });
 
   it("keeps a standalone poster when mobile video cannot autoplay", () => {

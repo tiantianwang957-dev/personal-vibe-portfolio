@@ -6,6 +6,7 @@ import "./styles/portfolio-motion.css";
 import "./styles/portfolio-typography.css";
 import "./styles/showcase.css";
 import "./styles/media-loading.css";
+import "./styles/operations-evidence.css";
 import { mountPhotographyPortfolio } from "./photography-portfolio";
 import { getItem } from "./data/content";
 import { observeGalleryMotion, renderGalleryMedia } from "./gallery-media";
@@ -17,7 +18,11 @@ const item = root?.dataset.caseId ? getItem(root.dataset.caseId) : undefined;
 if (!root || !item) {
   document.body.innerHTML = `<main class="not-found"><h1>案例暂未找到</h1><a href="../index.html">返回作品集首页</a></main>`;
 } else {
-  document.title = `${item.title}｜王湉甜作品集`;
+  const lifeEdition =
+    location.pathname.startsWith("/life/") ||
+    new URLSearchParams(location.search).get("edition") === "life";
+  const ownerName = lifeEdition ? "咸咸" : "王湉甜";
+  document.title = `${item.title}｜${ownerName}作品集`;
   root.style.setProperty("--item-accent", item.accent);
   const visualMarkup = item.gallery?.length
     ? `<div class="case-visual-gallery">
@@ -49,5 +54,6 @@ if (!root || !item) {
     </section>
     <aside class="next-step"><p>${item.gallery?.length ? "以上素材来自项目成果与路演材料。" : "这份案例仍在持续补充真实素材。"}</p><a href="../index.html#work">查看其他项目 →</a></aside>`;
   observeGalleryMotion();
-  if (item.id === "photography") mountPhotographyPortfolio({ prefix: "." });
+  if (item.id === "photography")
+    mountPhotographyPortfolio({ prefix: ".", ownerName });
 }

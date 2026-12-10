@@ -1,6 +1,36 @@
 /** Promote only visible media; hidden slides and tour steps never compete for bandwidth. */
 let observer: IntersectionObserver | undefined;
 const bound = new WeakSet<Element>();
+let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+if (typeof window !== "undefined")
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      document
+        .querySelectorAll<HTMLImageElement>("img[data-auto-size][src]")
+        .forEach((image) => {
+          if (mediaIsVisible(image)) fitImageSize(image);
+        });
+    }, 160);
+  });
+
+// A portrait contained in a wide stage only needs pixels for the painted image.
+function fitImageSize(image: HTMLImageElement): void {
+  if (!image.hasAttribute("data-auto-size")) return;
+  const rect = image.getBoundingClientRect();
+  const slotWidth = image.clientWidth || rect.width;
+  const slotHeight = image.clientHeight || rect.height;
+  if (slotWidth <= 0) return;
+  const sourceWidth = Number(image.getAttribute("width"));
+  const sourceHeight = Number(image.getAttribute("height"));
+  const contained = getComputedStyle(image).objectFit === "contain";
+  const width =
+    contained && sourceWidth > 0 && sourceHeight > 0 && slotHeight > 0
+      ? Math.min(slotWidth, (slotHeight * sourceWidth) / sourceHeight)
+      : slotWidth;
+  const sizes = `${Math.ceil(width)}px`;
+  if (image.sizes !== sizes) image.sizes = sizes;
+}
 
 export function mediaIsVisible(element: Element, margin = 0): boolean {
   if (element.closest('[aria-hidden="true"], [inert], [hidden]')) return false;
@@ -73,6 +103,7 @@ export function activateMedia(root: Element): void {
       bindImage(element);
       if (!element.dataset.src) continue;
       element.dataset.mediaState = "loading";
+      fitImageSize(element);
       if (element.dataset.srcset) element.srcset = element.dataset.srcset;
       element.src = element.dataset.src;
       delete element.dataset.src;
@@ -85,20 +116,20 @@ export function activateMedia(root: Element): void {
       if (cover && !cover.complete) {
         if (!element.dataset.waitingForCover) {
           element.dataset.waitingForCover = "true";
-          cover.addEventListener(
-            "load",
-            () => {
-              delete element.dataset.waitingForCover;
-              if (mediaIsVisible(element)) {
-                activateMedia(element);
-                if (
-                  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-                )
-                  void element.play().catch(() => undefined);
-              }
-            },
-            { once: true },
-          );
+          const resumeVideo = () => {
+            delete element.dataset.waitingForCover;
+            cover.removeEventListener("load", resumeVideo);
+            cover.removeEventListener("error", resumeVideo);
+            if (mediaIsVisible(element)) {
+              activateMedia(element);
+              if (
+                !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+              )
+                void element.play().catch(() => undefined);
+            }
+          };
+          cover.addEventListener("load", resumeVideo, { once: true });
+          cover.addEventListener("error", resumeVideo, { once: true });
         }
         continue;
       }

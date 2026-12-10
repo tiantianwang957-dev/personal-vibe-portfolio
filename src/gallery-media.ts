@@ -2,6 +2,7 @@ import type { GalleryItem } from "./data/content";
 import { observeFeatureTours, renderFeatureTour } from "./feature-tour";
 import { renderImage, renderVideo } from "./image-markup";
 import { activateMedia, observeMedia } from "./media-loading";
+import { renderOperationsEvidence } from "./operations-evidence";
 
 const escape = (value: string): string =>
   value
@@ -17,6 +18,8 @@ export function renderGalleryMedia(
 ): string {
   if (media.walkthrough)
     return renderFeatureTour(media.walkthrough, prefix, eager);
+  const evidence = renderOperationsEvidence(media, prefix);
+  if (evidence) return evidence;
   const image = (file: string, alt: string, className = "") =>
     renderImage(file, alt, { prefix, className, deferred: true });
   const asset = (name: string) => `./media/photography/${name}`;
@@ -45,9 +48,6 @@ export function renderGalleryMedia(
   }
   if (media.presentation === "weibo-portraits" && media.secondarySrc) {
     return `<div class="weibo-portrait-pair"><div class="weibo-portrait-panel">${image(media.src, media.alt)}<span>跨领域普法活动</span></div><div class="weibo-portrait-panel">${image(media.secondarySrc, "律师说法话题页：17.4 亿阅读、92.5 万讨论、423.2 万互动")}<span>律师说法话题运营</span></div>${media.tertiarySrc ? `<div class="weibo-portrait-panel">${image(media.tertiarySrc, "李浩源参与普法知识竞答的号召海报")}<span>KOL 普法内容联动</span></div>` : ""}</div>`;
-  }
-  if (media.presentation === "weibo-slide") {
-    return `<div class="weibo-slide-page">${image(media.src, media.alt)}</div>`;
   }
   if (media.presentation === "photo-series" && media.secondarySrc) {
     return `<div class="photo-series"><div class="photo-sheet">${image(media.src, media.alt)}</div><div class="photo-sheet">${image(media.secondarySrc, media.alt + "，第二组")}</div></div>`;
