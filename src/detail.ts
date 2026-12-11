@@ -7,6 +7,7 @@ import "./styles/portfolio-typography.css";
 import "./styles/showcase.css";
 import "./styles/media-loading.css";
 import "./styles/operations-evidence.css";
+import "./styles/native-evidence.css";
 import { mountPhotographyPortfolio } from "./photography-portfolio";
 import { getItem } from "./data/content";
 import { observeGalleryMotion, renderGalleryMedia } from "./gallery-media";

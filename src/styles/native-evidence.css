@@ -1,0 +1,442 @@
+/* Content-led layouts: one stable stage, useful evidence instead of empty cards. */
+.case-composition:has(> .native-evidence),
+.case-visual-gallery > figure:has(> .native-evidence) {
+  container: case-media / inline-size;
+}
+.case-composition > .native-evidence,
+.case-visual-gallery > figure > .native-evidence {
+  height: clamp(480px, 65vw, 740px);
+}
+.native-evidence {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(12px, 2.4cqi, 22px);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: clamp(16px, 3cqi, 28px);
+  color: #183f35;
+  background: #edf0e5;
+  font: 500 clamp(15px, 2.1cqi, 19px)/1.5 var(--font-sans);
+}
+.native-evidence :is(div, section, article, figure, a) {
+  min-width: 0;
+  min-height: 0;
+}
+.native-evidence :is(h3, h4, p, figure, ul) {
+  margin: 0;
+}
+.native-evidence h3 {
+  font: 800 clamp(22px, 3.6cqi, 34px)/1.25 var(--font-sans);
+}
+.native-evidence h4 {
+  font: 800 clamp(16px, 2.5cqi, 22px)/1.35 var(--font-sans);
+}
+.native-evidence p {
+  color: #526558;
+}
+.native-evidence small {
+  font-size: 0.6em;
+  font-weight: 600;
+}
+.native-evidence footer {
+  border-top: 1px solid #c7d1bb;
+  padding-top: 12px;
+}
+.native-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 3cqi, 28px);
+}
+.native-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+.native-points {
+  display: grid;
+  gap: clamp(12px, 2cqi, 20px);
+  padding: 0;
+  list-style: none;
+}
+.native-points li {
+  border-left: 3px solid #91a47f;
+  padding-left: 12px;
+}
+.native-points p {
+  margin-top: 5px;
+}
+.native-evidence figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 6px;
+}
+.native-evidence figure a {
+  display: block;
+  height: 100%;
+}
+.native-evidence figure img,
+.gallery-slide .native-evidence figure img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 5px;
+  padding: 0;
+}
+.native-evidence figcaption {
+  font: 600 clamp(12px, 1.8cqi, 16px)/1.4 var(--font-sans);
+  color: #526558;
+  text-align: center;
+}
+.native-evidence a:focus-visible {
+  outline: 3px solid #b7502c;
+}
+.native-pictures {
+  display: grid;
+  gap: 10px;
+}
+.native-lead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.native-lead strong {
+  font: 800 clamp(38px, 8cqi, 66px)/1 var(--font-sans);
+  color: #b7502c;
+}
+.native-campaign-pair {
+  grid-template-columns: 0.65fr 1fr;
+}
+.native-creators .native-split {
+  grid-template-columns: 0.9fr 1.1fr;
+}
+.native-roster {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(5, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+.native-roster p {
+  font-size: clamp(12px, 1.8cqi, 16px);
+}
+.native-roster p strong {
+  display: block;
+  font-size: 34px;
+  color: #183f35;
+  line-height: 1.1;
+}
+.native-roster figure a {
+  height: 38px;
+}
+.native-roster figure img {
+  border-radius: 50%;
+}
+.native-roster figcaption {
+  font-size: 11px;
+}
+.native-account {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+.native-metrics {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #c7d1bb;
+}
+.native-metrics strong {
+  display: block;
+  color: #b7502c;
+  font: 800 clamp(34px, 6cqi, 54px)/1.1 var(--font-sans);
+}
+.native-metrics span {
+  display: block;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.native-account .native-copy {
+  justify-content: flex-start;
+}
+.native-account .native-split {
+  align-items: start;
+}
+.native-account-proof {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.native-account-proof figure {
+  height: clamp(100px, 21cqi, 190px);
+}
+.native-account-proof figcaption {
+  display: none;
+}
+.native-account-proof h4 {
+  font-size: clamp(15px, 2.1cqi, 19px);
+}
+.native-topic {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+.native-topic b {
+  font-size: clamp(24px, 4.5cqi, 38px);
+  white-space: nowrap;
+}
+.native-note {
+  font-size: 12px;
+  margin-top: 6px !important;
+}
+.native-diagnosis .native-split {
+  grid-template-columns: 1.1fr 1fr;
+}
+.native-diagnosis .native-split > figure {
+  align-self: center;
+  height: auto;
+  aspect-ratio: 1.1;
+}
+.native-diagnosis-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.native-diagnosis-stats span {
+  display: grid;
+}
+.native-diagnosis-stats b {
+  font-size: clamp(24px, 4.5cqi, 38px);
+}
+.native-experiments {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.native-samples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.native-samples article {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 16px;
+}
+.native-sample-copy {
+  border-top: 2px solid #91a47f;
+  padding-top: 12px;
+}
+.native-sample-copy p {
+  margin-top: 6px;
+}
+.native-sample-copy b {
+  color: #183f35;
+}
+.native-design-pictures {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.native-design-pictures > figure:first-child {
+  grid-column: 1 / -1;
+}
+.native-design-pictures > figure:nth-child(2) img {
+  object-position: top;
+}
+.native-roadmap,
+.native-product-types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.native-roadmap b,
+.native-product-types b {
+  display: block;
+}
+.native-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+}
+.native-product-grid figure {
+  background: #fffdf5;
+  padding: 8px;
+  border-radius: 8px;
+}
+.native-channel-pictures {
+  grid-template-rows: 1fr 1fr;
+}
+
+/* Align the caption with the actual picture, not the unused width of its cell. */
+.presentation-site .case-panel .weibo-event-story {
+  gap: 14px;
+  padding: 18px;
+}
+.presentation-site .case-panel .weibo-event-story figure {
+  justify-items: start;
+}
+.presentation-site .case-panel .weibo-event-story figure img {
+  object-position: left center;
+  border-radius: 4px;
+}
+.presentation-site .case-panel .weibo-event-story figcaption {
+  font-size: clamp(13px, 1.9cqi, 17px);
+}
+.presentation-site .case-panel .weibo-event-results {
+  padding: 14px;
+}
+.presentation-site .case-panel .weibo-event-results :is(p, dt, span) {
+  font-size: clamp(13px, 1.9cqi, 17px);
+}
+.presentation-site .case-panel .weibo-event-results dd {
+  font-size: clamp(19px, 2.8cqi, 26px);
+}
+.presentation-site .case-panel .photo-performance .board-content {
+  grid-template-rows: auto auto auto auto;
+  align-content: center;
+  gap: clamp(16px, 4cqb, 36px);
+}
+
+@container case-media (max-width: 520px) {
+  .native-evidence {
+    padding: 14px;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .native-evidence h3 {
+    font-size: 22px;
+  }
+  .native-evidence h4 {
+    font-size: 16px;
+  }
+  .native-evidence .native-copy {
+    gap: 12px;
+  }
+  .native-evidence .native-points {
+    gap: 10px;
+  }
+  .native-evidence .native-points li {
+    padding-left: 8px;
+  }
+  .native-evidence .native-split {
+    gap: 12px;
+  }
+  .native-evidence .native-lead {
+    display: block;
+  }
+  .native-evidence .native-lead strong {
+    font-size: 38px;
+  }
+  .native-evidence .native-lead span {
+    display: block;
+    margin-top: 5px;
+  }
+  .native-evidence .native-roster {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .native-evidence .native-roster > p {
+    grid-column: 1/-1;
+  }
+  .native-evidence .native-roster p strong {
+    display: inline;
+    font-size: 25px;
+  }
+  .native-evidence .native-roster figure a {
+    height: 28px;
+  }
+  .native-evidence .native-roster figcaption {
+    font-size: 10px;
+  }
+  .native-evidence .native-account-proof figure {
+    height: 100px;
+  }
+  .native-evidence .native-metrics {
+    gap: 8px;
+  }
+  .native-evidence .native-metrics span {
+    font-size: 12px;
+  }
+  .native-evidence .native-metrics strong {
+    font-size: 32px;
+  }
+  .native-evidence .native-topic {
+    font-size: 12px;
+  }
+  .native-evidence .native-topic > span {
+    display: grid;
+    gap: 2px;
+  }
+  .native-evidence .native-topic b {
+    font-size: 24px;
+  }
+  .native-evidence.native-diagnosis .native-split {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .native-evidence.native-diagnosis .native-split > figure {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .native-evidence.native-diagnosis .native-points {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .native-evidence.native-diagnosis .native-points p {
+    font-size: 12px;
+  }
+  .native-evidence.native-diagnosis .native-points h4 {
+    font-size: 14px;
+  }
+  .native-evidence .native-samples {
+    gap: 12px;
+  }
+  .native-evidence .native-sample-copy p {
+    font-size: 13px;
+  }
+  .native-evidence .native-roadmap,
+  .native-evidence .native-product-types {
+    font-size: 12px;
+    gap: 12px;
+  }
+  .native-evidence .native-channel-pictures figcaption {
+    font-size: 11px;
+  }
+  .native-evidence.native-channels .native-points {
+    gap: 8px;
+  }
+  .native-evidence.native-channels .native-points p {
+    font-size: 12px;
+  }
+}
+@container case-media (max-height: 430px) and (min-width: 521px) {
+  .native-evidence {
+    padding: 14px;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .native-evidence h3 {
+    font-size: 23px;
+  }
+  .native-evidence h4 {
+    font-size: 17px;
+  }
+  .native-evidence .native-copy,
+  .native-evidence .native-points {
+    gap: 10px;
+  }
+  .native-evidence .native-roster figure a {
+    height: 28px;
+  }
+  .native-evidence .native-account-proof figure {
+    height: 95px;
+  }
+  .native-evidence .native-metrics strong {
+    font-size: 34px;
+  }
+  .native-evidence .native-topic b {
+    font-size: 26px;
+  }
+  .native-evidence .native-note {
+    font-size: 11px;
+  }
+}

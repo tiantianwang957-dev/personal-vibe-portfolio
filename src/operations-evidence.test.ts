@@ -12,15 +12,18 @@ describe("readable operations evidence", () => {
     expect(doc.querySelector("[data-feature-tour]")).toBeNull();
     expect(html).not.toContain("ppt-creators-original");
     expect(html).not.toContain("ppt-operations-original");
-    expect(doc.querySelector(".creator-copy")!.textContent).toContain("100");
     expect(
-      doc.querySelector(".creator-avatars")!.querySelectorAll("img"),
+      doc.querySelector(".native-creators .native-copy")!.textContent,
+    ).toContain("100");
+    expect(
+      doc.querySelector(".native-roster")!.querySelectorAll("img"),
     ).toHaveLength(5);
-    expect(doc.querySelector(".account-output")!.textContent).toContain("50");
-    expect(doc.querySelector(".topic-totals")!.textContent).toContain(
+    expect(doc.querySelectorAll(".native-campaign-pair img")).toHaveLength(2);
+    expect(doc.querySelector(".native-metrics")!.textContent).toContain("50");
+    expect(doc.querySelector(".native-account footer")!.textContent).toContain(
       "话题累计数据",
     );
-    expect(doc.querySelector(".account-change")!.textContent).toContain(
+    expect(doc.querySelector(".native-account footer")!.textContent).toContain(
       "阶段变化",
     );
   });

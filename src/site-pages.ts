@@ -118,8 +118,8 @@ export function renderLifePage(): string {
   ${renderSocialAccounts()}
   <div class="life-grid"><article class="life-card life-photo"><div><span class="life-category">摄影</span><h3>这些是我拍的。</h3><p>喜欢拍人像，毕业季会背着相机跑校园。拍摄、修图、发笔记都自己来，也一直在接约拍。</p><button type="button" data-open-photography>打开我的摄影作品集 ↗</button></div>${renderImage("./media/photography/portrait-collection.jpg", "校园、节日、自然光与室内人像摄影作品合集", { deferred: true })}</article>
   <article class="life-card life-music"><span class="life-category">音乐 · 追星</span><div class="record-art" aria-hidden="true"><span>陶喆</span></div><h3>喜欢陶喆，<br />喜欢看现场。</h3><p>听歌、跳舞、追星，是我做项目和实习之外的日常。这些内容大多发在“咸咸呀”。</p><a class="life-text-link" href="https://xhslink.cn/o/6iCzGiX2utT" target="_blank" rel="noopener noreferrer">去看看我的日常 ↗</a></article>
-  <article class="life-card life-method"><span class="life-category">性格与做事</span><h3>ENFP，爱聊天，也爱折腾。</h3><p>想试的事情不少：做产品、用 AI 搭东西、拍照、写内容。这个网站就是其中一件，边做边改，也把以前做过的项目整理在这里。</p><button type="button" data-view="projects">看我做过的项目 ↗</button></article>
-  <article class="life-card life-content"><span class="life-category">自媒体运营</span><h3>发内容，也会看数据。</h3><p>选题、拍摄和发布之外，我也会看封面点击、观看时长和互动，琢磨下次怎么做。这些尝试和复盘放在运营经历里。</p><button type="button" data-jump-case="photography">看看我的账号运营经历 ↗</button></article></div>`;
+  <article class="life-card life-method"><span class="life-category">关于我</span><h3>叫我咸咸就好。</h3><p>在北京读大学，工商管理专业，ENFP。做过产品和运营实习，也和团队一起做项目、参加比赛。最近在学着用 AI 把想法做成能实际操作的东西，这个网站也是自己一点点搭起来的。</p><p>平时喜欢拍照、跳舞、听陶喆，有机会就去看现场。这里除了实习和项目，也放着我拍过的照片、经营的账号，以及生活里喜欢的事。</p><button type="button" data-view="projects">看看我的项目 ↗</button></article>
+  <article class="life-card life-content"><span class="life-category">自媒体</span><h3>我的三个小红书账号</h3><p>一个分享实习、求职和校园生活，记录自己的经历，也聊聊走过的弯路；一个专门放摄影作品，从毕业照到日常人像，也用来接约拍；还有一个留给追星、跳舞和现场记录。</p><p>三个账号的内容不太一样，都是我自己在更新。拍照、修图、写文案、发笔记之外，也会看看大家喜欢什么、问了什么，再想想下一篇发什么。运营经历里整理了其中一些笔记的数据和复盘。</p><button type="button" data-jump-case="photography">看看账号运营经历 ↗</button></article></div>`;
 }
 
 export function renderEdition(html: string, edition: SiteEdition): string {

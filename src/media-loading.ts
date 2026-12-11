@@ -28,7 +28,10 @@ function fitImageSize(image: HTMLImageElement): void {
     contained && sourceWidth > 0 && sourceHeight > 0 && slotHeight > 0
       ? Math.min(slotWidth, (slotHeight * sourceWidth) / sourceHeight)
       : slotWidth;
-  const sizes = `${Math.ceil(width)}px`;
+  // Phone screens often report DPR 3-4; 2x is enough for these preview slots.
+  // The original remains available through the evidence link / photo viewer.
+  const dpr = window.devicePixelRatio || 1;
+  const sizes = `${Math.ceil((width * Math.min(dpr, 2)) / dpr)}px`;
   if (image.sizes !== sizes) image.sizes = sizes;
 }
 
@@ -150,4 +153,54 @@ export function observeMedia(): void {
       if (mediaIsVisible(element, 120)) activateMedia(element);
       observer!.observe(element);
     });
+}
+
+const warmed = new Set<string>();
+let warmTimer: ReturnType<typeof setTimeout> | undefined;
+/** Warm only the next slide's small images once the selected slide has loaded. */
+export function warmNextGallery(gallery: HTMLElement): void {
+  clearTimeout(warmTimer);
+  const connection = (
+    navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }
+  ).connection;
+  if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? ""))
+    return;
+  const current = gallery.querySelector<HTMLElement>(
+    ".gallery-slide.is-current",
+  );
+  if (!current) return;
+  warmTimer = setTimeout(() => {
+    if (!mediaIsVisible(current) || !visibleMediaReady(current)) return;
+    const next =
+      current.nextElementSibling ?? gallery.querySelector(".gallery-slide");
+    // Do not prefetch tour frames or videos: only two first-frame images.
+    const images = [
+      ...(next?.querySelectorAll<HTMLImageElement>("img[data-src]") ?? []),
+    ]
+      .filter(
+        (image) => !image.closest('.feature-tour-frame[aria-hidden="true"]'),
+      )
+      .slice(0, 2);
+    for (const image of images) {
+      const candidates = (image.dataset.srcset ?? "").split(", ");
+      fitImageSize(image);
+      const target = parseFloat(image.sizes) * (window.devicePixelRatio || 1);
+      const src =
+        candidates
+          .find(
+            (candidate) =>
+              Number(candidate.split(" ")[1]?.replace("w", "")) >= target,
+          )
+          ?.split(" ")[0] ??
+        candidates.at(-1)?.split(" ")[0] ??
+        image.dataset.src;
+      if (!src || warmed.has(src)) continue;
+      warmed.add(src);
+      const preload = new Image();
+      preload.fetchPriority = "low";
+      preload.src = src;
+    }
+  }, 1200);
 }

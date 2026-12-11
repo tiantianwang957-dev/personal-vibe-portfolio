@@ -11,12 +11,14 @@ import "./styles/media-loading.css";
 import "./styles/case-stage.css";
 import "./styles/operations-evidence.css";
 import "./styles/gallery-stage.css";
+import "./styles/native-evidence.css";
 import { renderVideo } from "./image-markup";
 import {
   activateMedia,
   observeMedia,
   mediaIsVisible,
   visibleMediaReady,
+  warmNextGallery,
 } from "./media-loading";
 import { renderCaseBrief } from "./case-brief";
 import { mountPhotographyPortfolio } from "./photography-portfolio";
@@ -250,6 +252,7 @@ function updateGallery(item: PortfolioItem, nextIndex: number): void {
   const caption = gallery.querySelector<HTMLElement>("[data-gallery-caption]");
   if (caption) caption.textContent = item.gallery[index]!.caption;
   observeMedia();
+  warmNextGallery(gallery);
 }
 
 function scheduleGalleryAutoplay(): void {

@@ -144,6 +144,262 @@
       }
     ]
   },
+  "./media/aigc/evidence-craft-video.webp": {
+    "width": 568,
+    "height": 412,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-evidence-craft-video-76466b6214-320.webp",
+        "width": 320,
+        "bytes": 7620
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-craft-video-76466b6214-480.webp",
+        "width": 480,
+        "bytes": 12306
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-craft-video-76466b6214-568.webp",
+        "width": 568,
+        "bytes": 15340
+      }
+    ]
+  },
+  "./media/aigc/evidence-ip-gold.webp": {
+    "width": 800,
+    "height": 800,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-evidence-ip-gold-1a14f12738-320.webp",
+        "width": 320,
+        "bytes": 22310
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-ip-gold-1a14f12738-480.webp",
+        "width": 480,
+        "bytes": 41268
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-ip-gold-1a14f12738-720.webp",
+        "width": 720,
+        "bytes": 71416
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-ip-gold-1a14f12738-800.webp",
+        "width": 800,
+        "bytes": 87880
+      }
+    ]
+  },
+  "./media/aigc/evidence-ip-green.webp": {
+    "width": 800,
+    "height": 800,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-evidence-ip-green-47e02f2377-320.webp",
+        "width": 320,
+        "bytes": 16892
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-ip-green-47e02f2377-480.webp",
+        "width": 480,
+        "bytes": 30286
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-ip-green-47e02f2377-720.webp",
+        "width": 720,
+        "bytes": 51260
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-ip-green-47e02f2377-800.webp",
+        "width": 800,
+        "bytes": 62756
+      }
+    ]
+  },
+  "./media/aigc/evidence-ip-red.webp": {
+    "width": 800,
+    "height": 800,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-evidence-ip-red-20c3777ea0-320.webp",
+        "width": 320,
+        "bytes": 19242
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-ip-red-20c3777ea0-480.webp",
+        "width": 480,
+        "bytes": 34190
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-ip-red-20c3777ea0-720.webp",
+        "width": 720,
+        "bytes": 58088
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-ip-red-20c3777ea0-800.webp",
+        "width": 800,
+        "bytes": 70478
+      }
+    ]
+  },
+  "./media/aigc/evidence-model.webp": {
+    "width": 634,
+    "height": 358,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-evidence-model-efe46dda6a-320.webp",
+        "width": 320,
+        "bytes": 7374
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-model-efe46dda6a-480.webp",
+        "width": 480,
+        "bytes": 13746
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-model-efe46dda6a-634.webp",
+        "width": 634,
+        "bytes": 23130
+      }
+    ]
+  },
+  "./media/aigc/evidence-museum.webp": {
+    "width": 800,
+    "height": 450,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-evidence-museum-35cb876163-320.webp",
+        "width": 320,
+        "bytes": 13216
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-museum-35cb876163-480.webp",
+        "width": 480,
+        "bytes": 21702
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-museum-35cb876163-720.webp",
+        "width": 720,
+        "bytes": 35288
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-museum-35cb876163-800.webp",
+        "width": 800,
+        "bytes": 43164
+      }
+    ]
+  },
+  "./media/aigc/evidence-pattern-gold.webp": {
+    "width": 577,
+    "height": 687,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-evidence-pattern-gold-3c608c2593-320.webp",
+        "width": 320,
+        "bytes": 49300
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-pattern-gold-3c608c2593-480.webp",
+        "width": 480,
+        "bytes": 90546
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-pattern-gold-3c608c2593-577.webp",
+        "width": 577,
+        "bytes": 120000
+      }
+    ]
+  },
+  "./media/aigc/evidence-pattern-red.webp": {
+    "width": 540,
+    "height": 650,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-evidence-pattern-red-8f7ddc8b9c-320.webp",
+        "width": 320,
+        "bytes": 50748
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-pattern-red-8f7ddc8b9c-480.webp",
+        "width": 480,
+        "bytes": 97854
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-pattern-red-8f7ddc8b9c-540.webp",
+        "width": 540,
+        "bytes": 117648
+      }
+    ]
+  },
+  "./media/aigc/evidence-pattern-white.webp": {
+    "width": 484,
+    "height": 597,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-evidence-pattern-white-22e9b46886-320.webp",
+        "width": 320,
+        "bytes": 44162
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-pattern-white-22e9b46886-480.webp",
+        "width": 480,
+        "bytes": 78702
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-pattern-white-22e9b46886-484.webp",
+        "width": 484,
+        "bytes": 82110
+      }
+    ]
+  },
+  "./media/aigc/evidence-shop.webp": {
+    "width": 578,
+    "height": 1133,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-evidence-shop-824571fe81-320.webp",
+        "width": 320,
+        "bytes": 11786
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-shop-824571fe81-480.webp",
+        "width": 480,
+        "bytes": 18990
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-shop-824571fe81-578.webp",
+        "width": 578,
+        "bytes": 23666
+      }
+    ]
+  },
+  "./media/aigc/evidence-workshop.webp": {
+    "width": 800,
+    "height": 450,
+    "variants": [
+      {
+        "src": "./media/responsive/aigc-evidence-workshop-48831c8e8d-320.webp",
+        "width": 320,
+        "bytes": 13198
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-workshop-48831c8e8d-480.webp",
+        "width": 480,
+        "bytes": 22684
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-workshop-48831c8e8d-720.webp",
+        "width": 720,
+        "bytes": 37980
+      },
+      {
+        "src": "./media/responsive/aigc-evidence-workshop-48831c8e8d-800.webp",
+        "width": 800,
+        "bytes": 46280
+      }
+    ]
+  },
   "./media/aigc/fridge-magnet.webp": {
     "width": 1600,
     "height": 1600,
@@ -808,6 +1064,32 @@
         "src": "./media/responsive/photography-cover-diagnosis-275fd0f82c-386.webp",
         "width": 386,
         "bytes": 7730
+      }
+    ]
+  },
+  "./media/photography/diagnosis-radar.webp": {
+    "width": 740,
+    "height": 620,
+    "variants": [
+      {
+        "src": "./media/responsive/photography-diagnosis-radar-d24bebcdb1-320.webp",
+        "width": 320,
+        "bytes": 4930
+      },
+      {
+        "src": "./media/responsive/photography-diagnosis-radar-d24bebcdb1-480.webp",
+        "width": 480,
+        "bytes": 10098
+      },
+      {
+        "src": "./media/responsive/photography-diagnosis-radar-d24bebcdb1-720.webp",
+        "width": 720,
+        "bytes": 17986
+      },
+      {
+        "src": "./media/responsive/photography-diagnosis-radar-d24bebcdb1-740.webp",
+        "width": 740,
+        "bytes": 18592
       }
     ]
   },
@@ -2198,6 +2480,17 @@
         "src": "./media/responsive/weibo-creator-pang-ecf5a8c924-70.webp",
         "width": 70,
         "bytes": 938
+      }
+    ]
+  },
+  "./media/weibo/creator-post.webp": {
+    "width": 140,
+    "height": 380,
+    "variants": [
+      {
+        "src": "./media/responsive/weibo-creator-post-81b476aadb-140.webp",
+        "width": 140,
+        "bytes": 7506
       }
     ]
   },

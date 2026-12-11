@@ -98,6 +98,23 @@ describe("responsive media on slow mobile connections", () => {
     expect(visibleMediaReady(wrapper)).toBe(false);
   });
 
+  it("does not download 3x previews for high-density phone screens", () => {
+    vi.stubGlobal("devicePixelRatio", 3);
+    document.body.innerHTML = renderImage(
+      "./media/photography/second-note.png",
+      "数据",
+      { deferred: true },
+    );
+    const image = document.querySelector("img")!;
+    vi.spyOn(image, "getBoundingClientRect").mockReturnValue({
+      width: 300,
+      height: 200,
+    } as DOMRect);
+    activateMedia(image);
+    expect(image.sizes).toBe("200px");
+    vi.unstubAllGlobals();
+  });
+
   it("uses the smaller video on phones while hidden steps stay unloaded", () => {
     vi.stubGlobal("innerWidth", 390);
     document.body.innerHTML = `<section>${renderVideo("./media/usage-platform/tour-overview.mp4", "./media/usage-platform/overview.png", "异常发现")}</section><section aria-hidden="true">${renderVideo("./media/usage-platform/tour-push.mp4", "./media/usage-platform/overview.png", "责任触达")}</section>`;

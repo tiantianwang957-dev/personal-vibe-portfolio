@@ -3,6 +3,7 @@ import { observeFeatureTours, renderFeatureTour } from "./feature-tour";
 import { renderImage, renderVideo } from "./image-markup";
 import { activateMedia, observeMedia } from "./media-loading";
 import { renderOperationsEvidence } from "./operations-evidence";
+import { renderNativeEvidence } from "./native-evidence";
 
 const escape = (value: string): string =>
   value
@@ -18,6 +19,8 @@ export function renderGalleryMedia(
 ): string {
   if (media.walkthrough)
     return renderFeatureTour(media.walkthrough, prefix, eager);
+  const native = renderNativeEvidence(media, prefix);
+  if (native) return native;
   const evidence = renderOperationsEvidence(media, prefix);
   if (evidence) return evidence;
   const image = (file: string, alt: string, className = "") =>
@@ -83,29 +86,6 @@ export function renderGalleryMedia(
         <div><strong>1,394<span> 次</span></strong><span>互动</span><small>超过 99% 同类</small></div>
         <div><strong>17<span> 人</span></strong><span>新增粉丝</span><small>超过 95% 同类</small></div>
       </section>`,
-    );
-  }
-  if (media.presentation === "photo-diagnosis") {
-    return board(
-      "photo-diagnosis",
-      `
-      <header class="board-heading"><h3>用数据理解，用户为什么停留。</h3></header>
-      <div class="diagnosis-layout"><div class="diagnosis-figure"><div class="diagnosis-crop">${image(media.src, media.alt)}</div></div><div class="diagnosis-notes">
-        <div><span>封面与选题</span><h4>找到点击理由</h4><p>结合封面、标题与同类表现，识别用户愿意点开的内容。</p></div>
-        <div><span>开头与节奏</span><h4>理解用户停留</h4><p>观察前几秒留存和观看时长，调整作品出现的顺序。</p></div>
-        <div class="diagnosis-opportunity"><span>互动与回应</span><h4>接住评论里的需求</h4><p>根据互动表现优化话题，引导交流，并回应拍摄与约拍问题。</p></div>
-      </div></div>`,
-    );
-  }
-  if (media.presentation === "photo-experiments") {
-    return board(
-      "photo-experiments",
-      `
-      <header class="board-heading"><h3>不同作品，留下不同的反馈。</h3></header>
-      <div class="experiment-grid">
-        <article><span class="experiment-label">另一篇代表笔记</span><strong>51.92<span> 万曝光</span></strong><p>12.70 万观看 · 封面点击率 24.5%</p><dl class="experiment-results"><div><dt>平均观看</dt><dd>19.9<span> 秒</span></dd></div><div><dt>新增粉丝</dt><dd>17<span> 人</span></dd></div></dl><span class="experiment-insight">从触达到观看，观察内容吸引力。</span></article>
-        <article><span class="experiment-label">互动表现样本</span><strong>392<span> 次点赞</span></strong><p>2887 次播放</p><dl class="experiment-results"><div><dt>收藏</dt><dd>14<span> 次</span></dd></div><div><dt>分享</dt><dd>10<span> 次</span></dd></div></dl><span class="experiment-insight">把点赞、收藏与分享分开看。</span></article>
-      </div><p class="board-footnote">逐篇复盘选题、封面与节奏，持续积累内容经验。</p>`,
     );
   }
   if (media.secondarySrc) {
