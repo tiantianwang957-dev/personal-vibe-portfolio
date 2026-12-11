@@ -180,7 +180,7 @@ export function warmNextGallery(gallery: HTMLElement): void {
       ...(next?.querySelectorAll<HTMLImageElement>("img[data-src]") ?? []),
     ]
       .filter(
-        (image) => !image.closest('.feature-tour-frame[aria-hidden="true"]'),
+        (image) => !image.closest('[data-tour-frame][aria-hidden="true"]'),
       )
       .slice(0, 2);
     for (const image of images) {
