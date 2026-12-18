@@ -17,6 +17,17 @@ const page = (edition: "career" | "life") => {
 };
 
 describe("independently shareable portfolio editions", () => {
+  it.each(["career", "life"] as const)(
+    "links the %s homepage to the public GitHub profile",
+    (edition) => {
+      const link = page(edition).querySelector(".studio-intro a.studio-github");
+      expect(link?.getAttribute("href")).toBe(
+        "https://github.com/tiantianwang957-dev",
+      );
+      expect(link?.getAttribute("target")).toBe("_blank");
+    },
+  );
+
   it("renders the combined resume with the product version of both JD internships", () => {
     const doc = page("career");
     const resume = doc.querySelector('[data-panel="resume"]')!;

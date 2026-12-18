@@ -10,9 +10,10 @@ import { renderImage } from "./image-markup.ts";
 export type SiteEdition = "career" | "life";
 
 export function renderHomeIntro(edition: SiteEdition): string {
+  const github = `<a class="studio-github" href="https://github.com/tiantianwang957-dev" target="_blank" rel="noopener noreferrer">GitHub 主页 <span aria-hidden="true">↗</span></a>`;
   if (edition === "career")
     return `<div class="studio-intro">
-    <p class="studio-greeting"><span aria-hidden="true">✳</span> 产品与运营作品集</p>
+    <p class="studio-greeting"><span aria-hidden="true">✳</span> 产品与运营作品集${github}</p>
     <h1><span>王湉甜</span></h1>
     <h2>产品 <span class="studio-underline">× AI ×</span> 运营</h2>
     <p class="studio-bio">在<strong>京东做产品</strong>，在<strong>新浪微博做策略运营</strong>。做过 AI 售后服务、使用率平台和 AIGC 文创项目，负责需求分析、产品设计，也用 <strong>Vibe Coding 从 0 到 1 搭建 Demo</strong>。</p>
@@ -21,7 +22,7 @@ export function renderHomeIntro(edition: SiteEdition): string {
     <a class="edition-link" href="./life.html">生活与创作 ↗</a>
   </div>`;
   return `<div class="studio-intro">
-    <p class="studio-greeting"><span aria-hidden="true">✳</span> 欢迎来逛逛</p>
+    <p class="studio-greeting"><span aria-hidden="true">✳</span> 欢迎来逛逛${github}</p>
     <h1><span>咸咸</span></h1>
     <p class="studio-bio">喜欢<strong>拍人像、跳舞、听陶喆</strong>，也爱追星看现场。拍过的照片、做过的项目，还有平时想记录的事，都收在这里。</p>
     <p class="studio-school">北京 · ENFP · 相机和小红书都没闲着</p>
