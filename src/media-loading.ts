@@ -55,6 +55,8 @@ function bindImage(image: HTMLImageElement): void {
   bound.add(image);
   const ready = () => {
     image.dataset.mediaState = "ready";
+    const diagram = image.closest<HTMLAnchorElement>(".business-chain");
+    if (diagram) void loadBusinessChain(diagram);
     image.parentElement?.querySelector("[data-media-retry]")?.remove();
     image.dispatchEvent(new CustomEvent("mediaready", { bubbles: true }));
   };
@@ -85,6 +87,28 @@ function bindImage(image: HTMLImageElement): void {
   // Cached images are already ready; do not synchronously re-enter tour timers.
   if (image.complete && image.naturalWidth > 0)
     image.dataset.mediaState = "ready";
+}
+
+// Preserve the quick preview until the original type outlines and artwork are ready.
+let chainSource: Promise<string> | undefined;
+async function loadBusinessChain(link: HTMLAnchorElement) {
+  if (link.querySelector("svg")) return;
+  try {
+    chainSource ??= fetch(link.href).then((response) => {
+      if (!response.ok) throw new Error("Diagram unavailable");
+      return response.text();
+    });
+    const svg = new DOMParser().parseFromString(
+      await chainSource,
+      "image/svg+xml",
+    ).documentElement;
+    if (svg.localName !== "svg") throw new Error("Invalid diagram");
+    link.replaceChildren(document.importNode(svg, true));
+  } catch {
+    chainSource = undefined;
+    const preview = link.querySelector("img");
+    if (preview) preview.sizes = "100vw";
+  }
 }
 
 function bindVideo(video: HTMLVideoElement): void {
