@@ -396,11 +396,11 @@ a {
   padding: 30px;
   text-align: center;
 }
-.case-visual span {
+.case-visual span:not(.business-chain *) {
   font-size: 11px;
   letter-spacing: 0.16em;
 }
-.case-visual strong {
+.case-visual strong:not(.business-chain *) {
   display: block;
   font-size: clamp(28px, 4vw, 52px);
   margin: 15px 0;
