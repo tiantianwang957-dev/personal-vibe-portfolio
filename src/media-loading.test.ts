@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { renderEdition } from "./site-pages";
 import { renderImage, renderVideo } from "./image-markup";
-import { activateMedia, visibleMediaReady } from "./media-loading";
+import { activateMedia, visibleMediaReady, canWarm } from "./media-loading";
 import manifest from "./data/image-manifest.json";
 
 afterEach(() => {
@@ -139,5 +139,77 @@ describe("responsive media on slow mobile connections", () => {
     image.dispatchEvent(new Event("load"));
     expect(root.querySelector("button")).toBeNull();
     expect(image.dataset.mediaState).toBe("ready");
+  });
+});
+describe("portfolio delivery without visual changes", () => {
+  it.each(["career", "life"] as const)(
+    "embeds exact mobile image files for %s and retains larger options",
+    (edition) => {
+      const html = renderEdition(
+        readFileSync("index.html", "utf8"),
+        edition,
+        (path) =>
+          "data:image/webp;base64," +
+          readFileSync(resolve("public", path)).toString("base64"),
+      );
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const photos =
+        doc.querySelectorAll<HTMLImageElement>(".studio-board img");
+      expect(photos.length).toBe(2);
+      photos.forEach((img, i) => {
+        const base = Object.values(manifest).find((item) =>
+          item.variants.some((v) => v.src === img.getAttribute("src")),
+        )!;
+        const width = i === 0 ? 720 : 480;
+        const file = base.variants.find((v) => v.width === width)!;
+        const srcset = img.getAttribute("srcset")!;
+        expect(
+          srcset.startsWith(
+            "data:image/webp;base64," +
+              readFileSync(resolve("public", file.src)).toString("base64") +
+              " " +
+              width +
+              "w",
+          ),
+        ).toBe(true);
+        for (const larger of base.variants.filter((v) => v.width > width))
+          expect(srcset).toContain(larger.src);
+      });
+    },
+  );
+  it("does not speculate on metered or very slow connections", () => {
+    const old = Object.getOwnPropertyDescriptor(navigator, "connection");
+    try {
+      for (const connection of [
+        { saveData: true },
+        { effectiveType: "slow-2g" },
+        { downlink: 0.5 },
+      ]) {
+        Object.defineProperty(navigator, "connection", {
+          value: connection,
+          configurable: true,
+        });
+        expect(canWarm()).toBe(false);
+      }
+    } finally {
+      if (old) Object.defineProperty(navigator, "connection", old);
+      else Reflect.deleteProperty(navigator, "connection");
+    }
+  });
+  it("keeps the cover until a video frame is ready", () => {
+    document.body.innerHTML = renderVideo("demo.mp4", "poster.jpg", "预览");
+    const video = document.querySelector("video")!;
+    let painted: () => void = () => {};
+    Object.defineProperty(video, "requestVideoFrameCallback", {
+      value: (callback: () => void) => {
+        painted = callback;
+      },
+    });
+    Object.defineProperty(video, "paused", { value: false });
+    activateMedia(video);
+    video.dispatchEvent(new Event("playing"));
+    expect(video.parentElement!.classList.contains("is-playing")).toBe(false);
+    painted();
+    expect(video.parentElement!.classList.contains("is-playing")).toBe(true);
   });
 });

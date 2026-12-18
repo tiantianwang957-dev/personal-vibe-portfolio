@@ -19,6 +19,7 @@ import {
   mediaIsVisible,
   visibleMediaReady,
   warmNextGallery,
+  warmHome,
 } from "./media-loading";
 import { renderCaseBrief } from "./case-brief";
 import { mountPhotographyPortfolio } from "./photography-portfolio";
@@ -403,6 +404,7 @@ function renderView(): void {
   updateChrome();
   setupActiveGallery();
   observeMedia();
+  if (state.view === "home") warmHome();
 }
 
 function selectView(view: View): void {

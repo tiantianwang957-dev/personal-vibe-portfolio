@@ -35,9 +35,25 @@ export function renderImage(
     className?: string;
     deferred?: boolean;
     priority?: boolean;
+    embed?: (path: string) => string;
   } = {},
 ): string {
   const source = imageSource(src, options.prefix, options.sizes);
+  // Use the very same WebP bytes as the mobile browser would request. Wider
+  // displays can still select every larger candidate from the original set.
+  if (options.embed) {
+    const variants = images[src]?.variants ?? [];
+    const chosen = variants.find(
+      (v) => v.width === (options.priority ? 720 : 480),
+    );
+    if (chosen)
+      source.srcset = [
+        `${options.embed(chosen.src)} ${chosen.width}w`,
+        ...variants
+          .filter((v) => v.width > chosen.width)
+          .map((v) => `${v.src} ${v.width}w`),
+      ].join(", ");
+  }
   const attr = options.deferred ? "data-src" : "src";
   return `<img class="${esc(options.className ?? "")}" ${attr}="${esc(source.src)}"${source.srcset ? ` ${attr}set="${esc(source.srcset)}" sizes="${esc(source.sizes)}"` : ""}${source.width ? ` width="${source.width}" height="${source.height}"` : ""} alt="${esc(alt)}" decoding="async" draggable="false"${options.priority ? ' fetchpriority="high"' : ""}${options.deferred ? ` data-media-state="idle"${options.sizes ? "" : " data-auto-size"}` : ' loading="eager"'} />`;
 }

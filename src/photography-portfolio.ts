@@ -2,7 +2,7 @@ import { photographyCollections } from "./data/showcase";
 import { bindCaseDialog } from "./portfolio-interactions";
 import { escapeHtml as esc } from "./text-emphasis";
 import { renderImage } from "./image-markup";
-import { observeMedia } from "./media-loading";
+import { observeMedia, warmAlbum } from "./media-loading";
 
 export function mountPhotographyPortfolio(
   options: {
@@ -24,6 +24,9 @@ export function mountPhotographyPortfolio(
   document.body.append(dialog);
   const motion = bindCaseDialog(dialog);
   const stage = dialog.querySelector<HTMLElement>("[data-photo-stage]")!;
+  stage.addEventListener("mediaready", () =>
+    warmAlbum(stage, index, options.prefix),
+  );
   const count = dialog.querySelector<HTMLElement>("[data-photo-count]")!;
   const description = dialog.querySelector<HTMLElement>(
     "[data-photo-description]",
@@ -43,6 +46,7 @@ export function mountPhotographyPortfolio(
       )
       .join("");
     observeMedia();
+    warmAlbum(stage, index, options.prefix);
     description.textContent = collection.subtitle;
     count.textContent = `0${index + 1} / 0${photographyCollections.length}`;
     dialog

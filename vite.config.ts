@@ -23,6 +23,8 @@ export default defineConfig({
           return renderEdition(
             source,
             entry === "life.html" ? "life" : "career",
+            (path) =>
+              `data:image/webp;base64,${readFileSync(resolve(import.meta.dirname, "public", path)).toString("base64")}`,
           );
         },
       },

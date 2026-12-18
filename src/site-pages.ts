@@ -123,7 +123,11 @@ export function renderLifePage(): string {
   <article class="life-card life-content"><span class="life-category">自媒体</span><h3>我的三个小红书账号</h3><p>一个分享实习、求职和校园生活，记录自己的经历，也聊聊走过的弯路；一个专门放摄影作品，从毕业照到日常人像，也用来接约拍；还有一个留给追星、跳舞和现场记录。</p><p>三个账号的内容不太一样，都是我自己在更新。拍照、修图、写文案、发笔记之外，也会看看大家喜欢什么、问了什么，再想想下一篇发什么。运营经历里整理了其中一些笔记的数据和复盘。</p><button type="button" data-jump-case="photography">看看账号运营经历 ↗</button></article></div>`;
 }
 
-export function renderEdition(html: string, edition: SiteEdition): string {
+export function renderEdition(
+  html: string,
+  edition: SiteEdition,
+  embed?: (path: string) => string,
+): string {
   const awardPhoto = {
     src: "./media/profile/award-moment.jpg",
     alt: "王湉甜手持奖杯的获奖现场照片",
@@ -140,6 +144,7 @@ export function renderEdition(html: string, edition: SiteEdition): string {
     .replace(
       "<!-- HOME_PORTRAIT -->",
       renderImage(primaryPhoto.src, primaryPhoto.alt, {
+        embed,
         priority: true,
         sizes: "(max-width: 600px) 48vw, 260px",
       }),
@@ -147,6 +152,7 @@ export function renderEdition(html: string, edition: SiteEdition): string {
     .replace(
       "<!-- HOME_SECONDARY_PHOTO -->",
       renderImage(secondaryPhoto.src, secondaryPhoto.alt, {
+        embed,
         sizes: "(max-width: 600px) 36vw, (max-width: 1050px) 220px, 190px",
       }),
     )

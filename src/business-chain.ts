@@ -1,4 +1,5 @@
 import "./styles/business-chain.css";
+import { activateMedia } from "./media-loading";
 
 const stages = ["上游", "中游", "下游"];
 const descriptions = [
@@ -20,7 +21,7 @@ export function businessChain(prefix: string) {
  <div>打造全球首个大漆工艺全维数字化生态。</div></div>
  <div class="lc-row lc-up" aria-label="上游 · 数字化设计">
  <div class="lc-pair"><b>雕漆作品产品化</b><span>打造 Q 版雕<br>小漆形象</span><span>建立 3D 建模<br>生成 AR/VR 技术</span></div>
- <div class="lc-photo"><b>输入 3D 数据</b><img loading="lazy" src="${prefix}./media/aigc/lacquer.jpeg" alt="雕漆纹样"></div>
+ <div class="lc-photo"><b>输入 3D 数据</b><img data-src="${prefix}./media/aigc/lacquer.jpeg" alt="雕漆纹样"></div>
  <div class="lc-pair"><b>AI 数据模型</b><span>AI 生成智能<br>设计平台</span><span>AI 模型数据<br>数字化生成<br>创作</span></div></div>
  <div class="lc-row lc-mid" aria-label="中游 · 产品与体验">
  <div class="lc-triad"><b>三位一体</b><span>数字内容</span><span>沉浸体验</span><span>实体产品</span>
@@ -82,6 +83,7 @@ if (
           modal.addEventListener("close", () => modal.remove(), { once: true });
           modal.addEventListener("keydown", (e) => e.stopPropagation());
           modal.showModal();
+          activateMedia(copy);
           if (copy.dataset.active)
             copy
               .querySelectorAll(".lc-row")
