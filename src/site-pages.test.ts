@@ -20,7 +20,9 @@ describe("independently shareable portfolio editions", () => {
   it.each(["career", "life"] as const)(
     "links the %s homepage to the public GitHub profile",
     (edition) => {
-      const link = page(edition).querySelector(".studio-intro a.studio-github");
+      const link = page(edition).querySelector(
+        ".studio-actions > a.studio-github",
+      );
       expect(link?.getAttribute("href")).toBe(
         "https://github.com/tiantianwang957-dev",
       );

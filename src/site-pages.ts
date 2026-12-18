@@ -10,23 +10,23 @@ import { renderImage } from "./image-markup.ts";
 export type SiteEdition = "career" | "life";
 
 export function renderHomeIntro(edition: SiteEdition): string {
-  const github = `<a class="studio-github" href="https://github.com/tiantianwang957-dev" target="_blank" rel="noopener noreferrer">GitHub 主页 <span aria-hidden="true">↗</span></a>`;
+  const github = `<a class="studio-github" href="https://github.com/tiantianwang957-dev" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub 主页 <span aria-hidden="true">↗</span></a>`;
   if (edition === "career")
     return `<div class="studio-intro">
-    <p class="studio-greeting"><span aria-hidden="true">✳</span> 产品与运营作品集${github}</p>
+    <p class="studio-greeting"><span aria-hidden="true">✳</span> 产品与运营作品集</p>
     <h1><span>王湉甜</span></h1>
     <h2>产品 <span class="studio-underline">× AI ×</span> 运营</h2>
     <p class="studio-bio">在<strong>京东做产品</strong>，在<strong>新浪微博做策略运营</strong>。做过 AI 售后服务、使用率平台和 AIGC 文创项目，负责需求分析、产品设计，也用 <strong>Vibe Coding 从 0 到 1 搭建 Demo</strong>。</p>
     <p class="studio-school">首都经济贸易大学 · 工商管理本科 · 2027 届</p>
-    <div class="studio-actions"><button class="primary-button" type="button" data-view="projects">查看项目作品 <span aria-hidden="true">↗</span></button><button class="secondary-button" type="button" data-view="resume">查看完整简历 <span aria-hidden="true">→</span></button></div>
+    <div class="studio-actions"><button class="primary-button" type="button" data-view="projects">查看项目作品 <span aria-hidden="true">↗</span></button><button class="secondary-button" type="button" data-view="resume">查看完整简历 <span aria-hidden="true">→</span></button>${github}</div>
     <a class="edition-link" href="./life.html">生活与创作 ↗</a>
   </div>`;
   return `<div class="studio-intro">
-    <p class="studio-greeting"><span aria-hidden="true">✳</span> 欢迎来逛逛${github}</p>
+    <p class="studio-greeting"><span aria-hidden="true">✳</span> 欢迎来逛逛</p>
     <h1><span>咸咸</span></h1>
     <p class="studio-bio">喜欢<strong>拍人像、跳舞、听陶喆</strong>，也爱追星看现场。拍过的照片、做过的项目，还有平时想记录的事，都收在这里。</p>
     <p class="studio-school">北京 · ENFP · 相机和小红书都没闲着</p>
-    <div class="studio-actions"><button class="primary-button" type="button" data-open-photography>看看我拍的照片 <span aria-hidden="true">↗</span></button><button class="secondary-button" type="button" data-view="resume">日常与小红书 <span aria-hidden="true">→</span></button></div>
+    <div class="studio-actions"><button class="primary-button" type="button" data-open-photography>看看我拍的照片 <span aria-hidden="true">↗</span></button><button class="secondary-button" type="button" data-view="resume">日常与小红书 <span aria-hidden="true">→</span></button>${github}</div>
     <button class="edition-link" type="button" data-view="projects">我做过的项目 ↗</button>
   </div>`;
 }
