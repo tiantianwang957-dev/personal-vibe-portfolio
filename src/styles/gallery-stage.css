@@ -17,7 +17,6 @@
     .feature-tour,
     .usage-design,
     .weibo-event-story,
-    .weibo-portrait-pair,
     .park-tour,
     .ops-evidence
   ) {
@@ -32,7 +31,7 @@
   padding: 8px;
 }
 .presentation-site .case-panel .weibo-event-story,
-.presentation-site .case-panel .weibo-portrait-pair {
+.presentation-site .case-panel .weibo-posters {
   padding: 12px;
 }
 .presentation-site .case-panel .feature-tour-wide {
@@ -114,7 +113,7 @@
     .experience-page:is(.case-weibo, .case-photography)
     .case-gallery
     .gallery-viewport {
-    height: clamp(480px, min(145vw, calc(100svh - 164px)), 560px);
+    height: clamp(490px, min(145vw, calc(100svh - 144px)), 570px);
   }
 }
 
@@ -426,6 +425,12 @@
   }
 }
 @media (max-width: 600px) {
+  .presentation-site .case-panel .photo-performance .board-content {
+    grid-template-rows: auto auto auto auto;
+    align-content: space-between;
+    gap: 10px;
+    padding: clamp(10px, 4cqi, 16px);
+  }
   .presentation-site .case-panel .creator-copy {
     gap: 10px;
   }

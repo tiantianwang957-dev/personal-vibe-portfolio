@@ -7,7 +7,7 @@ export function renderNativeEvidence(
   prefix = "",
 ): string | undefined {
   const picture = (src: string, label: string) =>
-    `<figure><a href="${prefix + src}" target="_blank" rel="noopener noreferrer" aria-label="查看原图：${label}">${renderImage(src, label, { prefix, deferred: true })}</a><figcaption>${label}</figcaption></figure>`;
+    `<figure><a draggable="false" href="${prefix + src}" target="_blank" rel="noopener noreferrer" aria-label="查看原图：${label}">${renderImage(src, label, { prefix, deferred: true })}</a><figcaption>${label}</figcaption></figure>`;
   const art = (name: string, label: string) =>
     picture(`./media/aigc/evidence-${name}.webp`, label);
   const points = (items: string[][]) =>

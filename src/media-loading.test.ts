@@ -212,4 +212,31 @@ describe("portfolio delivery without visual changes", () => {
     painted();
     expect(video.parentElement!.classList.contains("is-playing")).toBe(true);
   });
+  it("only waits for the visible screenshot of a mobile evidence strip", () => {
+    document.body.innerHTML = "<div data-native-scroll><img><img></div>";
+    const strip = document.querySelector<HTMLElement>("[data-native-scroll]")!;
+    Object.defineProperties(strip, {
+      clientWidth: { value: 280 },
+      scrollWidth: { value: 572 },
+    });
+    const [first, second] = [...strip.querySelectorAll("img")];
+    Object.defineProperties(first!, {
+      complete: { value: true },
+      naturalWidth: { value: 720 },
+    });
+    vi.spyOn(strip, "getBoundingClientRect").mockReturnValue({
+      left: 30,
+      right: 310,
+    } as DOMRect);
+    vi.spyOn(first!, "getBoundingClientRect").mockReturnValue({
+      left: 30,
+      right: 310,
+    } as DOMRect);
+    const next = vi
+      .spyOn(second!, "getBoundingClientRect")
+      .mockReturnValue({ left: 322, right: 602 } as DOMRect);
+    expect(visibleMediaReady(strip)).toBe(true);
+    next.mockReturnValue({ left: 100, right: 380 } as DOMRect);
+    expect(visibleMediaReady(strip)).toBe(false);
+  });
 });

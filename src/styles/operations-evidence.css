@@ -37,13 +37,21 @@
   outline: 3px solid #b7502c;
   outline-offset: -3px;
 }
-.photo-account {
+.evidence-strip {
   grid-template-rows: auto minmax(0, 1fr);
+}
+.weibo-posters {
+  grid-template-rows: minmax(0, 1fr);
+  padding: 12px;
+}
+.weibo-posters header,
+.evidence-choices {
+  display: none;
 }
 .account-mobile-hint {
   display: none;
 }
-.photo-account header p {
+.evidence-strip header p {
   margin-top: 6px;
   font-size: 13px;
 }
@@ -62,7 +70,7 @@
   display: block;
   height: 100%;
 }
-.photo-account .account-screens img {
+.evidence-strip .account-screens img {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -344,39 +352,6 @@
   }
   .ops-evidence h3 {
     font-size: 22px;
-  }
-  .account-screens {
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-    touch-action: pan-x pan-y;
-  }
-  .account-screens::-webkit-scrollbar {
-    display: none;
-  }
-  .account-screens figure {
-    flex: 0 0 88%;
-    height: 100%;
-    scroll-snap-align: start;
-  }
-  .account-desktop-hint {
-    display: none;
-  }
-  .account-mobile-hint {
-    display: inline;
-  }
-  .case-photography
-    .case-gallery:has(.gallery-slide.is-current .photo-account) {
-    touch-action: pan-x pan-y;
-  }
-  .account-screens figcaption {
-    font-size: 12px;
-  }
-  .photo-account header p {
-    font-size: 12px;
   }
   .creator-body {
     gap: 10px;

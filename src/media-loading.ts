@@ -161,9 +161,17 @@ export function activateMedia(root: Element): void {
 
 export function visibleMediaReady(root: Element): boolean {
   return [...root.querySelectorAll<HTMLImageElement>("img")]
-    .filter(
-      (image) => !image.closest('[aria-hidden="true"], [inert], [hidden]'),
-    )
+    .filter((image) => {
+      if (image.closest('[aria-hidden="true"], [inert], [hidden]'))
+        return false;
+      // A snap panel outside the strip is deferred, so waiting for it would
+      // prevent both autoplay and warming the next original.
+      const strip = image.closest<HTMLElement>("[data-native-scroll]");
+      if (!strip || strip.scrollWidth <= strip.clientWidth + 1) return true;
+      const bounds = strip.getBoundingClientRect();
+      const rect = image.getBoundingClientRect();
+      return rect.right > bounds.left + 1 && rect.left < bounds.right - 1;
+    })
     .every((image) => image.complete && image.naturalWidth > 0);
 }
 
@@ -372,6 +380,9 @@ export function warmNextGallery(gallery: HTMLElement) {
           Math.min(260, gallery.clientWidth),
         ),
       );
+    sources.unshift(
+      ...pendingSources(current.querySelector("[data-native-scroll]")),
+    );
     void warm(
       sources.filter((url) => url && !warmed.has(url)).slice(0, 2),
       () => active() && (!step || step.classList.contains("is-current")),

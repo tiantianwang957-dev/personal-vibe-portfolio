@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { bindEvidenceStrips } from "./operations-evidence";
 import { getItem } from "./data/content";
 import { renderGalleryMedia } from "./gallery-media";
 
@@ -46,4 +47,55 @@ describe("readable operations evidence", () => {
     for (const image of doc.querySelectorAll("img"))
       expect(image.getAttribute("src")).toBeNull();
   });
+  it.each([
+    ["weibo", 1],
+    ["photography", 0],
+  ] as const)(
+    "keeps all three %s originals in a single snap strip",
+    (id, index) => {
+      const host = document.createElement("div");
+      const media = getItem(id)!.gallery![index]!;
+      host.innerHTML = renderGalleryMedia(media, ".");
+      const strip = host.querySelector<HTMLElement>("[data-native-scroll]")!;
+      const buttons = host.querySelectorAll("button");
+      expect(buttons).toHaveLength(3);
+      expect(
+        [...strip.querySelectorAll("a")].map((a) => a.getAttribute("href")),
+      ).toEqual(
+        [media.src, media.secondarySrc, media.tertiarySrc].map(
+          (src) => "." + src,
+        ),
+      );
+      expect(strip.querySelectorAll("img[data-src]")).toHaveLength(3);
+      Object.defineProperties(strip, {
+        clientWidth: { value: 300 },
+        scrollWidth: { value: 924 },
+      });
+      const scroll = vi.spyOn(strip, "scrollTo").mockImplementation(() => {});
+      bindEvidenceStrips(host);
+      bindEvidenceStrips(host);
+      buttons[2]!.click();
+      expect(scroll).toHaveBeenCalledTimes(1);
+      expect(scroll).toHaveBeenCalledWith(
+        expect.objectContaining({ left: 624 }),
+      );
+      strip.scrollLeft = 624;
+      strip.dispatchEvent(new Event("scroll"));
+      expect(buttons[2]!.getAttribute("aria-pressed")).toBe("true");
+      strip.scrollLeft = 312;
+      strip.dispatchEvent(new Event("scroll"));
+      expect(buttons[1]!.getAttribute("aria-pressed")).toBe("true");
+      expect(buttons[2]!.getAttribute("aria-pressed")).toBe("false");
+      const arrow = new KeyboardEvent("keydown", {
+        key: "ArrowLeft",
+        bubbles: true,
+        cancelable: true,
+      });
+      buttons[1]!.dispatchEvent(arrow);
+      expect(arrow.defaultPrevented).toBe(true);
+      expect(scroll).toHaveBeenLastCalledWith(
+        expect.objectContaining({ left: 0 }),
+      );
+    },
+  );
 });

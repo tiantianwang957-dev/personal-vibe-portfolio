@@ -12,6 +12,7 @@ import "./styles/case-stage.css";
 import "./styles/operations-evidence.css";
 import "./styles/gallery-stage.css";
 import "./styles/native-evidence.css";
+import "./styles/mobile-operations.css";
 import { renderVideo } from "./image-markup";
 import {
   activateMedia,
@@ -641,12 +642,21 @@ bindGalleryControls({
   },
 });
 document.addEventListener("pointerdown", (event) => {
-  const gallery = (event.target as HTMLElement).closest<HTMLElement>(
-    "[data-gallery]",
-  );
+  const target = event.target as HTMLElement;
+  const gallery = target.closest<HTMLElement>("[data-gallery]");
+  if (!gallery || !event.isPrimary) return;
+  suppressGalleryClick = false;
+  if (target.closest(".evidence-strip")) {
+    // Reading or swiping a set of originals should not advance the outer gallery.
+    lastGalleryInteraction = Date.now();
+    scheduleGalleryAutoplay();
+  }
+  const strip = target.closest<HTMLElement>("[data-native-scroll]");
+  if (strip && strip.scrollWidth > strip.clientWidth + 1) return;
+  const link = target.closest("a");
   if (
-    !gallery ||
-    (event.target as HTMLElement).closest("button, a, [data-native-scroll]")
+    target.closest("button") ||
+    (link && !link.closest(".native-evidence, .evidence-strip"))
   )
     return;
   galleryDrag = {
@@ -654,7 +664,8 @@ document.addEventListener("pointerdown", (event) => {
     pointerId: event.pointerId,
     startX: event.clientX,
   };
-  gallery.setPointerCapture(event.pointerId);
+  // Leave the original link in control of a tap until a real drag begins.
+  if (!link) gallery.setPointerCapture(event.pointerId);
   gallery.classList.add("is-dragging");
   clearGalleryTimer();
 });
@@ -662,6 +673,10 @@ document.addEventListener("pointerdown", (event) => {
 document.addEventListener("pointermove", (event) => {
   if (!galleryDrag || galleryDrag.pointerId !== event.pointerId) return;
   const delta = Math.max(-56, Math.min(56, event.clientX - galleryDrag.startX));
+  if (!galleryDrag.gallery.hasPointerCapture(event.pointerId)) {
+    if (Math.abs(delta) < 10) return;
+    galleryDrag.gallery.setPointerCapture(event.pointerId);
+  }
   galleryDrag.gallery.style.setProperty("--drag-offset", `${delta}px`);
 });
 document.addEventListener("pointerup", (event) => {

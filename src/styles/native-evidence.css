@@ -124,7 +124,7 @@
   display: block;
   font-size: 34px;
   color: #183f35;
-  line-height: 1.1;
+  line-height: 1.25;
 }
 .native-roster figure a {
   height: 38px;
@@ -194,8 +194,8 @@
 }
 .native-diagnosis .native-split > figure {
   align-self: center;
-  height: auto;
-  aspect-ratio: 1.1;
+  height: 100%;
+  min-height: 0;
 }
 .native-diagnosis-stats {
   display: flex;
@@ -266,36 +266,37 @@
   grid-template-rows: 1fr 1fr;
 }
 
-/* Align the caption with the actual picture, not the unused width of its cell. */
-.presentation-site .case-panel .weibo-event-story {
-  gap: 14px;
-  padding: 18px;
+@media (min-width: 601px) {
+  /* Align the caption with the actual picture, not the unused width of its cell. */
+  .presentation-site .case-panel .weibo-event-story {
+    gap: 14px;
+    padding: 18px;
+  }
+  .presentation-site .case-panel .weibo-event-story figure {
+    justify-items: start;
+  }
+  .presentation-site .case-panel .weibo-event-story figure img {
+    object-position: left center;
+    border-radius: 4px;
+  }
+  .presentation-site .case-panel .weibo-event-story figcaption {
+    font-size: clamp(13px, 1.9cqi, 17px);
+  }
+  .presentation-site .case-panel .weibo-event-results {
+    padding: 14px;
+  }
+  .presentation-site .case-panel .weibo-event-results :is(p, dt, span) {
+    font-size: clamp(13px, 1.9cqi, 17px);
+  }
+  .presentation-site .case-panel .weibo-event-results dd {
+    font-size: clamp(19px, 2.8cqi, 26px);
+  }
+  .presentation-site .case-panel .photo-performance .board-content {
+    grid-template-rows: auto auto auto auto;
+    align-content: center;
+    gap: clamp(16px, 4cqb, 36px);
+  }
 }
-.presentation-site .case-panel .weibo-event-story figure {
-  justify-items: start;
-}
-.presentation-site .case-panel .weibo-event-story figure img {
-  object-position: left center;
-  border-radius: 4px;
-}
-.presentation-site .case-panel .weibo-event-story figcaption {
-  font-size: clamp(13px, 1.9cqi, 17px);
-}
-.presentation-site .case-panel .weibo-event-results {
-  padding: 14px;
-}
-.presentation-site .case-panel .weibo-event-results :is(p, dt, span) {
-  font-size: clamp(13px, 1.9cqi, 17px);
-}
-.presentation-site .case-panel .weibo-event-results dd {
-  font-size: clamp(19px, 2.8cqi, 26px);
-}
-.presentation-site .case-panel .photo-performance .board-content {
-  grid-template-rows: auto auto auto auto;
-  align-content: center;
-  gap: clamp(16px, 4cqb, 36px);
-}
-
 @container case-media (max-width: 520px) {
   .native-evidence {
     padding: 14px;
@@ -437,5 +438,41 @@
   }
   .native-evidence .native-note {
     font-size: 11px;
+  }
+}
+
+/* Landscape phones and short laptop windows can have a wide but shallow stage. */
+@container case-media (min-width: 521px) {
+  .native-account .native-split {
+    align-items: stretch;
+  }
+  .native-account .native-account-proof {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+  .native-account .native-account-proof figure {
+    height: 100%;
+  }
+}
+@container case-media (max-height: 515px) and (min-width: 521px) {
+  .native-evidence:is(.native-account, .native-diagnosis) {
+    padding: 14px;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .native-evidence:is(.native-account, .native-diagnosis) h3 {
+    font-size: 23px;
+  }
+  .native-evidence:is(.native-account, .native-diagnosis) h4 {
+    font-size: 17px;
+  }
+  .native-evidence:is(.native-account, .native-diagnosis) .native-points {
+    gap: 8px;
+  }
+  .native-account .native-metrics strong {
+    font-size: 34px;
+  }
+  .native-account .native-topic b,
+  .native-diagnosis-stats b {
+    font-size: 26px;
   }
 }

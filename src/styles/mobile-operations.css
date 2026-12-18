@@ -1,0 +1,582 @@
+/* Operations only. A slide, a dialog and a standalone case share the same artwork. */
+.case-composition:has(
+  > :is(.weibo-event-story, .photo-performance, .evidence-strip)
+),
+.case-visual-gallery
+  > figure:has(> :is(.weibo-event-story, .photo-performance, .evidence-strip)) {
+  container: case-media / inline-size;
+}
+:is(.case-visual-gallery, .case-composition)
+  :is(.weibo-event-story, .native-evidence, .evidence-strip)
+  figure {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}
+:is(.case-visual-gallery, .case-composition)
+  :is(.weibo-event-story, .native-evidence, .evidence-strip)
+  figcaption {
+  padding: 0;
+  text-align: center;
+}
+.case-composition .native-points {
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+.case-composition .native-points li::before {
+  content: none;
+}
+
+@media (max-width: 600px) {
+  .presentation-site
+    .case-panel
+    :is(.case-weibo, .case-photography)
+    .gallery-footer {
+    gap: 3px 8px;
+    padding-top: 9px;
+  }
+  .presentation-site
+    .case-panel
+    :is(.case-weibo, .case-photography)
+    .gallery-dots {
+    justify-content: center;
+  }
+  :is(.case-weibo, .case-photography) .gallery-dot {
+    width: 40px;
+    height: 36px;
+  }
+  :is(.case-weibo, .case-photography) .gallery-dot.is-active::after {
+    width: 18px;
+    border-radius: 5px;
+  }
+  .case-visual:has(.weibo-event-story, .photo-account) {
+    padding: 0;
+    background: none;
+    text-align: left;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :is(.case-composition, .case-visual-gallery > figure)
+    > :is(
+      .native-creators,
+      .native-account,
+      .native-diagnosis,
+      .native-experiments,
+      .photo-performance,
+      .weibo-event-story,
+      .evidence-strip
+    ) {
+    width: 100%;
+    height: clamp(510px, 148vw, 580px);
+    min-height: 0;
+    aspect-ratio: auto;
+    border-radius: 12px;
+  }
+
+  /* One native snap stops at each complete screenshot, including the last. */
+  .case-gallery:has(.gallery-slide.is-current .evidence-strip) {
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+  .evidence-strip.ops-evidence {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 12px;
+  }
+  .evidence-strip header {
+    display: block;
+  }
+  .evidence-strip header h3 {
+    font-size: clamp(18px, 6.6cqi, 23px);
+    margin: 0;
+  }
+  .evidence-strip header p {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .account-desktop-hint,
+  .evidence-strip .account-screens figcaption {
+    display: none;
+  }
+  .account-mobile-hint {
+    display: inline;
+  }
+  .account-screens {
+    display: flex;
+    min-width: 0;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .account-screens::-webkit-scrollbar {
+    display: none;
+  }
+  .account-screens figure {
+    flex: 0 0 100%;
+    height: 100%;
+    display: block;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .account-screens a {
+    position: relative;
+  }
+  .evidence-choices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+    padding: 3px;
+    border-radius: 9px;
+    background: #dde5d6;
+  }
+  .evidence-choices button {
+    color: var(--forest);
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 0;
+    min-height: 40px;
+    font: 700 clamp(13px, 4.5cqi, 16px)/1.35 var(--font-sans);
+    cursor: pointer;
+  }
+  .evidence-choices button[aria-pressed="true"] {
+    color: #fffdf7;
+    background: #214f41;
+  }
+  .evidence-choices button:focus-visible {
+    outline: 2px solid #b7502c;
+  }
+
+  /* Place the event numbers next to the portrait, with the entire stage below. */
+  :is(.presentation-site .case-panel, .case-composition, .case-visual-gallery)
+    .weibo-event-story {
+    display: grid;
+    grid-template-areas: "tag views" "person stats" "scene scene";
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1.4fr) minmax(0, 1fr);
+    padding: clamp(10px, 4cqi, 16px);
+    gap: 12px;
+    color: #183f35;
+    background: #edf0e5;
+  }
+  .weibo-event-story .weibo-event-results {
+    display: contents;
+  }
+  .weibo-event-story .weibo-event-person {
+    grid-area: person;
+  }
+  .weibo-event-story .weibo-event-scene {
+    grid-area: scene;
+  }
+  .weibo-event-story .weibo-event-results p {
+    grid-area: tag;
+    align-self: center;
+    margin: 0;
+    font: 800 clamp(19px, 6.3cqi, 25px)/1.25 var(--font-sans);
+    color: #183f35;
+  }
+  .weibo-event-story .weibo-event-results > div {
+    grid-area: views;
+    width: max-content;
+    gap: 5px;
+    justify-self: end;
+    align-self: center;
+    white-space: nowrap;
+  }
+  .weibo-event-story .weibo-event-results span {
+    font-size: 13px;
+  }
+  .weibo-event-story .weibo-event-results strong {
+    margin: 0;
+    font: 800 clamp(21px, 7.7cqi, 33px)/1.25 var(--font-sans);
+    letter-spacing: -0.035em;
+  }
+  .weibo-event-story .weibo-event-person,
+  .weibo-event-story .weibo-event-results dl {
+    width: 100%;
+    height: min(100%, calc(74cqi + 15px));
+    align-self: center;
+  }
+  .weibo-event-story .weibo-event-scene {
+    width: 100%;
+    height: min(100%, calc(49cqi + 25px));
+    align-self: center;
+  }
+  .weibo-event-story .weibo-event-results dl {
+    grid-area: stats;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 1fr);
+    gap: 0;
+    padding-inline: clamp(8px, 3cqi, 16px);
+    margin: 0;
+    background: #f9faf4;
+    border-radius: 9px;
+  }
+  .weibo-event-results dl > div {
+    display: grid;
+    align-content: center;
+  }
+  .weibo-event-results dl > div + div {
+    border-top: 1px solid #dce2d4;
+  }
+  .weibo-event-story .weibo-event-results dl :is(dd, dt) {
+    margin: 0;
+    line-height: 1.3;
+    font-size: 13px;
+  }
+  .weibo-event-story .weibo-event-results dl dd {
+    font-size: clamp(18px, 6.5cqi, 24px);
+  }
+  :is(.presentation-site .case-panel, .case-composition, .case-visual-gallery)
+    .weibo-event-story
+    figure {
+    justify-items: center;
+    gap: 6px;
+  }
+  :is(.presentation-site .case-panel, .case-composition, .case-visual-gallery)
+    .weibo-event-story
+    figure
+    img {
+    object-position: center bottom;
+    width: 100%;
+    height: 100%;
+  }
+  .weibo-event-story figure figcaption {
+    font: 600 clamp(12px, 4cqi, 15px)/1.4 var(--font-sans);
+    text-align: center;
+  }
+}
+@media (max-width: 600px) {
+  /* Keep the action list full width so the original evidence can sit underneath. */
+  :is(
+    .native-creators,
+    .native-account,
+    .native-diagnosis,
+    .native-experiments
+  ).native-evidence {
+    padding: clamp(10px, 4cqi, 16px);
+    gap: 11px;
+    font-size: 14px;
+  }
+  .native-evidence:is(
+      .native-creators,
+      .native-account,
+      .native-diagnosis,
+      .native-experiments
+    )
+    h3 {
+    font-size: clamp(18px, 6.3cqi, 23px);
+    line-height: 1.3;
+  }
+  .native-evidence:is(
+      .native-creators,
+      .native-account,
+      .native-diagnosis,
+      .native-experiments
+    )
+    footer {
+    padding-top: 9px;
+  }
+  :is(.native-creators, .native-account).native-evidence .native-split {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 10px;
+  }
+  .native-evidence.native-creators .native-lead {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(13px, 4.4cqi, 16px);
+    font-weight: 650;
+  }
+  .native-evidence.native-creators .native-lead span {
+    margin: 0;
+  }
+  .native-lead br {
+    display: none;
+  }
+  .native-evidence.native-creators .native-copy {
+    gap: 10px;
+  }
+  .native-evidence:is(.native-account, .native-creators, .native-diagnosis)
+    .native-points {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .native-evidence:is(.native-account, .native-creators, .native-diagnosis)
+    .native-points
+    li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: 9px;
+    border-left: 0;
+    padding: 0;
+  }
+  .native-evidence:is(.native-account, .native-creators, .native-diagnosis)
+    .native-points
+    h4 {
+    font-size: clamp(14px, 4.5cqi, 17px);
+    line-height: 1.4;
+  }
+  .native-evidence:is(.native-account, .native-creators, .native-diagnosis)
+    .native-points
+    p {
+    margin: 0;
+    font-size: clamp(13px, 4.2cqi, 16px);
+    line-height: 1.4;
+  }
+  .native-evidence .native-campaign-pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .native-evidence .native-campaign-pair img {
+    object-position: center bottom;
+  }
+  .native-campaign-pair figcaption {
+    font-size: clamp(12px, 3.95cqi, 15px);
+  }
+  .native-evidence .native-roster {
+    grid-template-columns: 0.9fr 0.9fr 1.2fr 0.9fr 1.2fr;
+    gap: 7px 2px;
+  }
+  .native-evidence .native-roster > p {
+    grid-column: 1 / -1;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .native-evidence .native-roster p strong {
+    display: inline;
+    font-size: 25px;
+  }
+  .native-evidence .native-roster figure {
+    gap: 4px;
+    align-self: start;
+  }
+  .native-evidence .native-roster figure a {
+    width: clamp(28px, 10cqi, 38px);
+    height: auto;
+    aspect-ratio: 1;
+    justify-self: center;
+  }
+  .native-evidence .native-roster figcaption {
+    font-size: clamp(10px, 3.35cqi, 13px);
+  }
+  .native-evidence .native-account-proof {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    text-align: center;
+    align-self: stretch;
+    gap: 4px;
+  }
+  .native-account .native-account-proof figure {
+    display: block;
+    height: 100%;
+    padding-block: 4px;
+    width: min(100%, 276px);
+    justify-self: center;
+  }
+  .native-account-proof h4 {
+    font-size: clamp(14px, 4.5cqi, 17px);
+  }
+  .native-account-proof p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .native-account .native-metrics {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 4px;
+  }
+  .native-account .native-metrics strong {
+    font-size: clamp(26px, 10cqi, 38px);
+  }
+  .native-account .native-metrics span {
+    font-size: clamp(12px, 3.88cqi, 15px);
+  }
+  .native-account .native-topic {
+    gap: 5px;
+  }
+  .native-account .native-topic b {
+    font-size: clamp(20px, 7.25cqi, 28px);
+    line-height: 1.2;
+  }
+  .native-account footer h4 small {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .native-account footer .native-note {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  /* The case reader has no fixed carousel. Let text flow even at large text sizes. */
+  :is(.case-composition, .case-visual-gallery > figure)
+    > :is(
+      .native-creators,
+      .native-account,
+      .native-diagnosis,
+      .native-experiments
+    ) {
+    height: auto;
+  }
+  :is(.case-composition, .case-visual-gallery) .native-account-proof {
+    grid-template-rows: min(142px, 45cqi) auto auto;
+  }
+  :is(.case-composition, .case-visual-gallery) .native-campaign-pair {
+    height: clamp(220px, 73cqi, 320px);
+  }
+  :is(.case-composition, .case-visual-gallery)
+    .native-diagnosis
+    .native-split
+    > figure {
+    height: 79cqi;
+  }
+  :is(.case-composition, .case-visual-gallery) .native-samples figure {
+    height: 42cqi;
+  }
+
+  /* Photography: two full numbers, four smaller metrics and the comparison. */
+  :is(.presentation-site .case-panel, .case-composition, .case-visual-gallery)
+    .photo-performance
+    .board-content {
+    display: grid;
+    grid-template-rows: auto auto auto auto;
+    align-content: space-between;
+    padding: clamp(10px, 4cqi, 16px);
+    gap: 10px;
+  }
+  .evidence-board.photo-performance .board-content .photo-key-numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+  }
+  .evidence-board.photo-performance .board-content .photo-key-numbers strong {
+    font: 800 clamp(22px, 9.3cqi, 42px)/1.32 var(--font-sans);
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+  }
+  .evidence-board.photo-performance .board-content .photo-stat-strip {
+    margin: 0;
+    gap: 15px 10px;
+  }
+  .evidence-board.photo-performance .board-content .photo-stat-strip > div {
+    padding-left: 10px;
+  }
+  .evidence-board.photo-performance .board-content .photo-stat-strip strong {
+    font: 800 clamp(23px, 8cqi, 32px)/1.25 var(--font-sans);
+  }
+  .evidence-board.photo-performance
+    .board-content
+    .photo-stat-strip
+    > div
+    > span {
+    font-size: 13px;
+  }
+  .evidence-board.photo-performance .board-content .photo-more-feedback {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px;
+    margin: 0;
+  }
+  .photo-performance .photo-more-feedback header {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #c7d1bb;
+  }
+  .photo-performance .photo-more-feedback > div {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr auto;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .evidence-board.photo-performance
+    .board-content
+    .photo-more-feedback
+    > div
+    > strong {
+    font: 800 clamp(16px, 5.7cqi, 25px)/1.25 var(--font-sans);
+    white-space: nowrap;
+  }
+  .evidence-board.photo-performance
+    .board-content
+    .photo-more-feedback
+    > div
+    > span {
+    order: -1;
+    font-size: clamp(12px, 4cqi, 16px);
+  }
+  .evidence-board.photo-performance .board-content .photo-more-feedback small {
+    font-size: clamp(11px, 3.7cqi, 14px);
+    white-space: nowrap;
+  }
+  @container case-media (max-width: 286px) {
+    .native-evidence.native-creators .native-lead {
+      gap: 6px;
+    }
+    .native-evidence.native-creators .native-lead strong {
+      font-size: 30px;
+    }
+    .native-evidence.native-creators .native-points li {
+      gap: 6px;
+    }
+    .native-evidence.native-creators .native-points p {
+      font-size: 12px;
+    }
+    .evidence-board.photo-performance .board-content .photo-more-feedback {
+      padding: 8px;
+    }
+  }
+  .native-evidence.native-diagnosis .native-split {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .native-evidence.native-diagnosis .native-split > figure {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .native-diagnosis .native-split > figure img {
+    object-position: center bottom;
+  }
+  .native-diagnosis .native-diagnosis-stats {
+    gap: 4px;
+    line-height: 1.35;
+    font-size: clamp(12px, 4cqi, 15px);
+  }
+  .native-experiments .native-samples {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+  }
+  .native-samples article {
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  .native-samples article + article {
+    border-top: 1px solid #c7d1bb;
+    padding-top: 8px;
+  }
+  .native-samples article figure {
+    display: block;
+  }
+  .native-samples article figcaption {
+    display: none;
+  }
+  .native-samples .native-sample-copy {
+    text-align: center;
+    border-top: none;
+    padding: 0;
+  }
+  .native-sample-copy p {
+    margin: 2px 0 0;
+    line-height: 1.35;
+  }
+  .native-samples .native-sample-copy b {
+    white-space: nowrap;
+  }
+}
