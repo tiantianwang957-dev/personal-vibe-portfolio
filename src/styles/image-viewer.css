@@ -1,0 +1,117 @@
+/* A long press should hit the card or viewer surface, never the image file.
+   Keep native panning, pinch zoom and text selection elsewhere. */
+img,
+video,
+.image-frame,
+[data-view-image],
+.image-canvas {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+img {
+  pointer-events: none;
+}
+:has(> img) {
+  -webkit-touch-callout: none;
+}
+.image-frame {
+  display: block;
+  position: relative;
+  height: 100%;
+}
+.image-frame > button[data-view-image] {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+.image-frame > button[data-view-image]:focus-visible {
+  outline: 3px solid #ba5028;
+  outline-offset: -3px;
+}
+html:has(:is(.image-viewer, .lc-dialog)[open]) {
+  overflow: hidden;
+}
+dialog.image-viewer {
+  margin: auto;
+  border: 0;
+  padding: 0;
+  width: min(96vw, 1160px);
+  height: 94vh;
+  height: 94dvh;
+  max-width: none;
+  max-height: none;
+  border-radius: 14px;
+  background: #f9f7ee;
+  color: #173f35;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  font: 600 15px/1.4 var(--font-sans, system-ui);
+}
+.image-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.image-viewer::backdrop {
+  background: rgba(10, 36, 28, 0.85);
+}
+.image-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #dbe1d5;
+}
+.image-toolbar strong {
+  margin-right: auto;
+  min-width: 0;
+  font-weight: 750;
+  font-size: 15px;
+}
+.image-toolbar button {
+  font: 700 14px/1.3 var(--font-sans, system-ui);
+  border: 0;
+  color: #17473a;
+  background: #dfe8d9;
+  flex: none;
+  border-radius: 9px;
+  min-height: 42px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.image-toolbar [data-dismiss] {
+  color: #fffcf4;
+  background: #17473a;
+}
+.image-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-width: 0;
+}
+.image-canvas {
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+  position: relative;
+}
+.image-canvas img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+.image-viewer.is-zoomed .image-canvas {
+  width: 200%;
+  height: 200%;
+  cursor: zoom-out;
+}

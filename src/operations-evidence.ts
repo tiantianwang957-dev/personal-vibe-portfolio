@@ -1,5 +1,5 @@
 import type { GalleryItem } from "./data/content";
-import { renderImage } from "./image-markup";
+import { renderImagePreview } from "./image-markup";
 import { escapeHtml as esc } from "./text-emphasis";
 
 type Screen = { src: string; label: string; caption: string; alt?: string };
@@ -47,9 +47,8 @@ export function renderOperationsEvidence(
       ];
   const title = photo ? "摄影账号里的作品与约拍" : "普法活动与话题运营";
   const figures = screens
-    .map(
-      ({ src, caption, alt }) =>
-        `<figure><a draggable="false" href="${esc(prefix + src)}" target="_blank" rel="noopener noreferrer" aria-label="查看大图：${esc(caption)}">${renderImage(src, alt ?? caption, { prefix, deferred: true })}</a><figcaption>${esc(caption)}</figcaption></figure>`,
+    .map(({ src, caption, alt }) =>
+      renderImagePreview(src, alt ?? caption, caption, prefix),
     )
     .join("");
   const controls = screens
@@ -59,7 +58,7 @@ export function renderOperationsEvidence(
     )
     .join("");
   return `<section class="ops-evidence evidence-strip ${photo ? "photo-account" : "weibo-posters"}" aria-label="${title}">
-    <header><h3>${title}</h3><p><span class="account-desktop-hint">三组笔记，点击查看完整大图 ↗</span><span class="account-mobile-hint">左右滑动切换 · 轻点图片看原图 ↗</span></p></header>
+    <header><h3>${title}</h3><p><span class="account-desktop-hint">点击图片放大查看</span><span class="account-mobile-hint">左右滑动切换 · 轻点图片放大</span></p></header>
     <div class="account-screens" data-native-scroll>${figures}</div>
     <div class="evidence-choices" role="group" aria-label="切换${photo ? "摄影笔记" : "活动素材"}">${controls}</div>
   </section>`;

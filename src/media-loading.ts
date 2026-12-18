@@ -35,7 +35,7 @@ function fitImageSize(image: HTMLImageElement): void {
       ? Math.min(slotWidth, (slotHeight * sourceWidth) / sourceHeight)
       : slotWidth;
   // Phone screens often report DPR 3-4; 2x is enough for these preview slots.
-  // The original remains available through the evidence link / photo viewer.
+  // The in-page viewer can request the largest display size on demand.
   const dpr = window.devicePixelRatio || 1;
   const sizes = `${Math.ceil((width * Math.min(dpr, 2)) / dpr)}px`;
   if (image.sizes !== sizes) image.sizes = sizes;
@@ -163,6 +163,9 @@ export function visibleMediaReady(root: Element): boolean {
   return [...root.querySelectorAll<HTMLImageElement>("img")]
     .filter((image) => {
       if (image.closest('[aria-hidden="true"], [inert], [hidden]'))
+        return false;
+      // Only the wide diagram or the compact stage is displayed at once.
+      if (image.closest(".business-chain") && !image.getClientRects().length)
         return false;
       // A snap panel outside the strip is deferred, so waiting for it would
       // prevent both autoplay and warming the next original.

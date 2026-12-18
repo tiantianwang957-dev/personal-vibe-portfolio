@@ -1,4 +1,5 @@
 import "./styles/main.css";
+import { bindImageViewer } from "./image-viewer";
 import "./styles/portfolio-media.css";
 import "./styles/portfolio-refinements.css";
 import "./styles/home-studio.css";
@@ -275,7 +276,7 @@ function scheduleGalleryAutoplay(): void {
     () => {
       if (
         document.hidden ||
-        document.querySelector("dialog.lc-dialog[open]") ||
+        document.querySelector("dialog[open]") ||
         !mediaIsVisible(gallery) ||
         !visibleMediaReady(
           gallery.querySelector(".gallery-slide.is-current")!,
@@ -574,6 +575,7 @@ document.addEventListener("click", (event) => {
   const gallery = target.closest<HTMLElement>("[data-gallery]");
   if (gallery) {
     if (suppressGalleryClick) {
+      event.preventDefault();
       suppressGalleryClick = false;
       return;
     }
@@ -583,7 +585,11 @@ document.addEventListener("click", (event) => {
         (entry) => entry.id === item.id,
       );
       const dot = target.closest<HTMLButtonElement>("[data-gallery-dot]");
-      if (target.closest("[data-tour-step]"))
+      if (
+        target.closest(
+          "[data-tour-step], [data-view-image], .business-chain button",
+        )
+      )
         lastGalleryInteraction = Date.now();
       if (dot) {
         lastGalleryInteraction = Date.now();
@@ -653,19 +659,15 @@ document.addEventListener("pointerdown", (event) => {
   }
   const strip = target.closest<HTMLElement>("[data-native-scroll]");
   if (strip && strip.scrollWidth > strip.clientWidth + 1) return;
-  const link = target.closest("a");
-  if (
-    target.closest("button") ||
-    (link && !link.closest(".native-evidence, .evidence-strip"))
-  )
-    return;
+  const preview = target.closest("[data-view-image]");
+  if (!preview && target.closest("button, a")) return;
   galleryDrag = {
     gallery,
     pointerId: event.pointerId,
     startX: event.clientX,
   };
-  // Leave the original link in control of a tap until a real drag begins.
-  if (!link) gallery.setPointerCapture(event.pointerId);
+  // Keep a tap on the preview button until movement becomes a gallery drag.
+  if (!preview) gallery.setPointerCapture(event.pointerId);
   gallery.classList.add("is-dragging");
   clearGalleryTimer();
 });
@@ -709,4 +711,5 @@ document.addEventListener("pointercancel", (event) => {
   galleryDrag = undefined;
   scheduleGalleryAutoplay();
 });
+bindImageViewer();
 renderView();

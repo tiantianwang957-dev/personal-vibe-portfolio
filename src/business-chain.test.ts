@@ -1,3 +1,5 @@
+// @vitest-environment happy-dom
+import { businessChain } from "./business-chain";
 import { expect, it } from "vitest";
 import { renderGalleryMedia } from "./gallery-media";
 
@@ -30,5 +32,37 @@ it("renders the lacquer business flow as native content on both entry paths", ()
       "放大阅读",
     ])
       expect(html).toContain(label);
+  }
+});
+
+it("switches the narrow diagram one stage at a time and preserves the complete reading view", () => {
+  const root = document.createElement("div");
+  document.body.append(root);
+  try {
+    root.innerHTML = businessChain("");
+    const tabs = root.querySelectorAll<HTMLButtonElement>(".lc-tabs button");
+    const panels = [
+      ...root.querySelectorAll<HTMLElement>(".lc-panels section"),
+    ];
+    expect(tabs).toHaveLength(3);
+    expect(panels.filter((panel) => !panel.hidden)).toEqual([panels[0]]);
+    for (const step of [1, 1, 2, 0]) {
+      tabs[step]!.click();
+      expect(panels.filter((panel) => !panel.hidden)).toEqual([panels[step]]);
+      expect(tabs[step]!.getAttribute("aria-pressed")).toBe("true");
+    }
+    root.querySelector<HTMLButtonElement>(".lc-brief [data-expand]")!.click();
+    const reader =
+      document.querySelector<HTMLDialogElement>(".lc-dialog[open]")!;
+    expect(reader.querySelector(".lc-brief")).toBeNull();
+    expect(reader.querySelectorAll(".lc-row")).toHaveLength(3);
+    expect(reader.querySelector(".lc-source")?.textContent).toContain(
+      "非遗传承",
+    );
+    reader.querySelector<HTMLButtonElement>("[data-expand]")!.click();
+    expect(reader.open).toBe(false);
+  } finally {
+    root.remove();
+    document.querySelector(".lc-dialog")?.remove();
   }
 });

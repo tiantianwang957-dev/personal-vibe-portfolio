@@ -98,7 +98,7 @@ async function loadIssues(){
  const state=await api('/api/issues'),host=$('#issueFeedbackHistory');
  if(state.contactErp)issueContactErp=String(state.contactErp);
  issueJmeRefreshDmLink();
- host.innerHTML=`<h4>${state.owner?'全部问题反馈':'我的问题反馈'}</h4>`+(state.items.length?state.items.map(item=>`<article class="audit-entry"><header><b>${supportEsc(statusLabels[item.status]||item.status)}</b><span>${supportEsc(item.erp)} · ${supportEsc(new Date(item.createdAt).toLocaleString('zh-CN'))}</span></header><p>${supportEsc(item.description)}</p>${item.contact?`<p>补充：${supportEsc(item.contact)}</p>`:''}<small><span class="issue-card-page">所在页面：${supportEsc(item.pageLabel||item.page||'未记录')}</span> · 截图 ${item.attachments.length} 张${item.attachments.some(a=>a.cleaned)?'（已按规则清理）':''}</small><div class="issue-images">${item.attachments.map(a=>a.cleaned?'<span>截图已清理</span>':`<img src="${a.data}" alt="${supportEsc(a.name)}">`).join('')}</div><footer>${state.owner?`<button type="button" class="ghost-btn" data-issue-status="${item.status==='resolved'?'open':'resolved'}" data-issue-id="${item.id}">${item.status==='resolved'?'标记未解决':'标记已解决'}</button>`:item.status==='resolved'?`<button type="button" class="ghost-btn" data-issue-reopen="${item.id}">仍未解决／重新反馈</button>`:''}</footer></article>`).join(''):'<div class="empty">暂无反馈记录。</div>');
+ host.innerHTML=`<h4>${state.owner?'全部问题反馈':'我的问题反馈'}</h4>`+(state.items.length?state.items.map(item=>`<article class="audit-entry"><header><b>${supportEsc(statusLabels[item.status]||item.status)}</b><span>${supportEsc(item.erp)} · ${supportEsc(new Date(item.createdAt).toLocaleString('zh-CN'))}</span></header><p>${supportEsc(item.description)}</p>${item.contact?`<p>补充：${supportEsc(item.contact)}</p>`:''}<small><span class="issue-card-page">所在页面：${supportEsc(item.pageLabel||item.page||'未记录')}</span> · 截图 ${item.attachments.length} 张${item.attachments.some(a=>a.cleaned)?'（已按规则清理）':''}</small><div class="issue-images">${item.attachments.map(a=>a.cleaned?'<span>截图已清理</span>':`<img src="${supportEsc(a.data)}" draggable="false" alt="${supportEsc(a.name)}">`).join('')}</div><footer>${state.owner?`<button type="button" class="ghost-btn" data-issue-status="${item.status==='resolved'?'open':'resolved'}" data-issue-id="${item.id}">${item.status==='resolved'?'标记未解决':'标记已解决'}</button>`:item.status==='resolved'?`<button type="button" class="ghost-btn" data-issue-reopen="${item.id}">仍未解决／重新反馈</button>`:''}</footer></article>`).join(''):'<div class="empty">暂无反馈记录。</div>');
  host.onclick=async event=>{const button=event.target.closest('button');if(!button)return;button.disabled=true;try{if(button.dataset.issueStatus)await api('/api/issues/status',{method:'POST',body:JSON.stringify({id:button.dataset.issueId,status:button.dataset.issueStatus})});if(button.dataset.issueReopen)await api('/api/issues/reopen',{method:'POST',body:JSON.stringify({id:button.dataset.issueReopen})});await loadIssues();}catch(error){$('#issueFeedbackStatus').textContent=error.message;}finally{button.disabled=false;}};
 }
 $('#openIssueFeedback').onclick=async()=>{issueJmeRefreshDmLink();$('#issueFeedbackStatus').textContent='';$('#issueFeedbackForm').reset();$('#issueShotPreview').innerHTML='';issueRefreshPageField();const dmHint=$('#issueDmHint');if(dmHint)dmHint.textContent='点击会唤起京ME桌面客户端与该负责人私聊；若浏览器没有弹窗，账号已自动复制，可在京ME里搜索，或用 D 盘的「京ME私聊负责人.cmd」一键打开。';$('#issueFeedbackDialog').showModal();try{await loadIssues();issueRefreshPageField();}catch(error){$('#issueFeedbackStatus').textContent=error.message;}};
@@ -126,7 +126,7 @@ function issueCenterSummary(){
 function issueCenterTable(){
  const rows=issueCenterRows(),host=$('#issueCenterList');if(!host)return;
  if(!rows.length){host.innerHTML='<div class="empty">当前筛选条件下没有问题反馈。</div>';return;}
- host.innerHTML=`<div class="table-wrap"><table class="issue-center-table"><thead><tr><th>状态</th><th>提交时间</th><th>提交人 ERP</th><th>所在页面／功能</th><th>问题描述</th><th>补充说明</th><th>截图</th><th>机器人通知</th><th>处理</th></tr></thead><tbody>${rows.map(item=>`<tr><td><span class="issue-status ${item.status}">${supportEsc(statusLabels[item.status]||item.status)}</span></td><td>${supportEsc(new Date(item.createdAt).toLocaleString('zh-CN',{hour12:false}))}</td><td>${supportEsc(item.erp)}</td><td>${supportEsc(item.pageLabel||item.page||'未记录')}</td><td class="issue-description">${supportEsc(item.description)}</td><td>${supportEsc(item.contact||'—')}</td><td>${item.attachments?.length?`<details><summary>${item.attachments.length} 张</summary><div class="issue-center-images">${item.attachments.map(a=>a.cleaned?'<span>已清理</span>':`<a href="${a.data}" target="_blank" rel="noopener"><img src="${a.data}" alt="${supportEsc(a.name)}"></a>`).join('')}</div></details>`:'0 张'}</td><td>${item.notification?.state==='sent'?'已发送':item.notification?.state==='failed'?`失败：${supportEsc(item.notification.error||'未知原因')}`:'历史记录未留状态'}</td><td><button type="button" class="ghost-btn" data-center-status="${item.status==='resolved'?'open':'resolved'}" data-center-id="${item.id}">${item.status==='resolved'?'标记未解决':'标记已解决'}</button></td></tr>`).join('')}</tbody></table></div>`;
+ host.innerHTML=`<div class="table-wrap"><table class="issue-center-table"><thead><tr><th>状态</th><th>提交时间</th><th>提交人 ERP</th><th>所在页面／功能</th><th>问题描述</th><th>补充说明</th><th>截图</th><th>机器人通知</th><th>处理</th></tr></thead><tbody>${rows.map(item=>`<tr><td><span class="issue-status ${item.status}">${supportEsc(statusLabels[item.status]||item.status)}</span></td><td>${supportEsc(new Date(item.createdAt).toLocaleString('zh-CN',{hour12:false}))}</td><td>${supportEsc(item.erp)}</td><td>${supportEsc(item.pageLabel||item.page||'未记录')}</td><td class="issue-description">${supportEsc(item.description)}</td><td>${supportEsc(item.contact||'—')}</td><td>${item.attachments?.length?`<details><summary>${item.attachments.length} 张</summary><div class="issue-center-images">${item.attachments.map(a=>a.cleaned?'<span>已清理</span>':`<button type="button" class="issue-preview" aria-label="查看反馈截图"><img src="${supportEsc(a.data)}" draggable="false" alt="${supportEsc(a.name)}"></button>`).join('')}</div></details>`:'0 张'}</td><td>${item.notification?.state==='sent'?'已发送':item.notification?.state==='failed'?`失败：${supportEsc(item.notification.error||'未知原因')}`:'历史记录未留状态'}</td><td><button type="button" class="ghost-btn" data-center-status="${item.status==='resolved'?'open':'resolved'}" data-center-id="${item.id}">${item.status==='resolved'?'标记未解决':'标记已解决'}</button></td></tr>`).join('')}</tbody></table></div>`;
 }
 async function renderIssueCenter(){
  const message=$('#issueCenterMessage');if(!message)return;message.textContent='正在读取问题反馈…';
@@ -319,3 +319,25 @@ async function submitRoleApplication(event){
  catch(error){$('#roleApplicationStatus').textContent=error.message;}finally{button.disabled=false;}
 }
 $('#openAccessApplication').onclick=openRoleApplication;
+
+// Keep feedback screenshots in the demo, including dynamically added attachments.
+for (const type of ["contextmenu", "dragstart"]) {
+  document.addEventListener(type, event => {
+    if (event.target.closest(".issue-images, .issue-center-images, .issue-preview-dialog")) event.preventDefault();
+  }, true);
+}
+document.addEventListener("click", event => {
+  const owner = event.target.closest(".issue-preview");
+  if (!owner) return;
+  const preview = document.createElement("dialog");
+  preview.className = "issue-preview-dialog";
+  preview.setAttribute("aria-label", "反馈截图");
+  const close = document.createElement("button");
+  close.type = "button";
+  close.textContent = "关闭 ×";
+  preview.append(close, owner.querySelector("img").cloneNode());
+  preview.addEventListener("click", () => preview.close());
+  preview.addEventListener("close", () => preview.remove(), { once:true });
+  document.body.append(preview);
+  preview.showModal();
+});

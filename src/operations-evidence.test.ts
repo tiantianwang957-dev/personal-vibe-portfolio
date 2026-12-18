@@ -35,7 +35,10 @@ describe("readable operations evidence", () => {
     const doc = new DOMParser().parseFromString(html, "text/html");
     expect(doc.querySelectorAll(".account-screens img")).toHaveLength(3);
     expect(doc.querySelectorAll(".account-screens figcaption")).toHaveLength(3);
-    expect(doc.querySelectorAll(".account-screens a")).toHaveLength(3);
+    expect(
+      doc.querySelectorAll(".account-screens [data-view-image]"),
+    ).toHaveLength(3);
+    expect(doc.querySelector(".account-screens a")).toBeNull();
     expect(html).not.toContain("-cover.webp");
     expect(html).not.toContain("works-original");
     expect(doc.querySelector("[data-feature-tour]")).toBeNull();
@@ -57,15 +60,14 @@ describe("readable operations evidence", () => {
       const media = getItem(id)!.gallery![index]!;
       host.innerHTML = renderGalleryMedia(media, ".");
       const strip = host.querySelector<HTMLElement>("[data-native-scroll]")!;
-      const buttons = host.querySelectorAll("button");
-      expect(buttons).toHaveLength(3);
-      expect(
-        [...strip.querySelectorAll("a")].map((a) => a.getAttribute("href")),
-      ).toEqual(
-        [media.src, media.secondarySrc, media.tertiarySrc].map(
-          (src) => "." + src,
-        ),
+      const buttons = host.querySelectorAll<HTMLButtonElement>(
+        ".evidence-choices button",
       );
+      expect(buttons).toHaveLength(3);
+      expect(strip.querySelector("a, [download]")).toBeNull();
+      expect(strip.querySelectorAll("[data-view-image]")).toHaveLength(3);
+      for (const image of strip.querySelectorAll<HTMLImageElement>("img"))
+        expect(image.dataset.src).toMatch(/^\.\.\/media\//);
       expect(strip.querySelectorAll("img[data-src]")).toHaveLength(3);
       Object.defineProperties(strip, {
         clientWidth: { value: 300 },

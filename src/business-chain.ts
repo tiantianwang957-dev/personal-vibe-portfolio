@@ -8,7 +8,54 @@ const descriptions = [
   "运营渠道 · 产品购买与体验服务",
 ];
 
+// In a narrow frame the overview is a sequence. The reading dialog keeps the
+// full diagram, including the original arrows, resource notes and chart.
+const overview = [
+  {
+    title: "雕漆纹样数字化",
+    steps: [
+      ["雕漆形象", "把漆器设计成 Q 版角色"],
+      ["3D 建模", "用 AR 展示漆器纹样"],
+      ["AI 设计", "用模型数据生成设计图"],
+    ],
+  },
+  {
+    title: "从设计图到文创产品",
+    steps: [
+      ["数字内容", "在小程序里和雕漆角色对话"],
+      ["沉浸体验", "预览并定制虚拟藏品"],
+      ["实体产品", "把实物文创上架交易平台"],
+    ],
+  },
+  {
+    title: "体验与购买",
+    steps: [
+      ["线上传播", "通过线上媒体展示作品"],
+      ["线下体验", "在市集和 VR 体验馆展出"],
+      ["购买服务", "在小程序里选购和咨询"],
+    ],
+  },
+];
+
+function compactChain(photo: string) {
+  return `<div class="lc-brief">
+    <div class="lc-banner">${photo}<strong>雕漆文创</strong><button type="button" data-expand>完整链路 ⤢</button></div>
+    <div class="lc-tabs" role="group" aria-label="切换产业链环节">${stages.map((s, i) => `<button type="button" data-stage="${i}" aria-pressed="${i === 0}">${s}</button>`).join("")}</div>
+    <div class="lc-panels" aria-live="polite" aria-atomic="true">
+    ${overview
+      .map(
+        ({ title, steps }, i) => `<section ${i ? "hidden" : ""}>
+      <h3>${title}</h3>
+      <ol>${steps.map(([name, detail]) => `<li><b>${name}</b><span>${detail}</span></li>`).join("")}</ol>
+    </section>`,
+      )
+      .join("")}
+    </div>
+  </div>`;
+}
+
 export function businessChain(prefix: string) {
+  const photo = `<img draggable="false" data-src="${prefix}./media/aigc/lacquer.jpeg" alt="雕漆纹样">`;
   return `<lacquer-map class="business-chain">
  <div class="lc-fit"><div class="lc-plane">
  <div class="lc-head"><b>主营业务</b>${["项目背景", "市场分析", "产品技术", "团队结构", "商业模式", "财务融资", "综合效益"].map((x) => `<span>${x}</span>`).join("")}</div>
@@ -21,7 +68,7 @@ export function businessChain(prefix: string) {
  <div>打造全球首个大漆工艺全维数字化生态。</div></div>
  <div class="lc-row lc-up" aria-label="上游 · 数字化设计">
  <div class="lc-pair"><b>雕漆作品产品化</b><span>打造 Q 版雕<br>小漆形象</span><span>建立 3D 建模<br>生成 AR/VR 技术</span></div>
- <div class="lc-photo"><b>输入 3D 数据</b><img data-src="${prefix}./media/aigc/lacquer.jpeg" alt="雕漆纹样"></div>
+ <div class="lc-photo"><b>输入 3D 数据</b>${photo}</div>
  <div class="lc-pair"><b>AI 数据模型</b><span>AI 生成智能<br>设计平台</span><span>AI 模型数据<br>数字化生成<br>创作</span></div></div>
  <div class="lc-row lc-mid" aria-label="中游 · 产品与体验">
  <div class="lc-triad"><b>三位一体</b><span>数字内容</span><span>沉浸体验</span><span>实体产品</span>
@@ -36,7 +83,7 @@ export function businessChain(prefix: string) {
  <div class="lc-service"><span>剧本杀、密室逃脱<br>植入 VR 雕漆人物和雕漆溯源剧情</span><span>打造小程序购买＋服务一体化</span><b>服务链</b></div></div>
  <div class="lc-rail">${stages.map((s, i) => `<button type="button" data-stage="${i}" aria-pressed="false">${s}</button>`).join("")}</div>
  </div></div></div>
- <div class="lc-tabs">${stages.map((s, i) => `<button type="button" data-stage="${i}" aria-pressed="false">${s}</button>`).join("")}</div>
+ ${compactChain(photo)}
  <div class="lc-tools"><span aria-live="polite">选择环节，查看对应内容</span><button type="button" data-expand>放大阅读 ⤢</button></div>
  </lacquer-map>`;
 }
@@ -54,20 +101,33 @@ if (
           if (!target) return;
           const stage = target.dataset.stage;
           if (stage !== undefined) {
-            const value = this.dataset.active === stage ? "" : stage;
+            const value =
+              this.dataset.active === stage && !target.closest(".lc-tabs")
+                ? ""
+                : stage;
             this.dataset.active = value;
             this.querySelectorAll<HTMLButtonElement>("[data-stage]").forEach(
               (b) =>
                 b.setAttribute(
                   "aria-pressed",
-                  String(b.dataset.stage === value),
+                  String(
+                    b.dataset.stage ===
+                      (value || (b.closest(".lc-tabs") ? "0" : "")),
+                  ),
                 ),
             );
+            this.querySelectorAll<HTMLElement>(".lc-panels section").forEach(
+              (panel, i) => {
+                panel.hidden = i !== Number(value);
+              },
+            );
+            this.querySelector(".lc-panels")?.scrollTo?.(0, 0);
             this.querySelector(".lc-tools span")!.textContent = value
               ? descriptions[Number(value)]!
               : "选择环节，查看对应内容";
             return;
           }
+          if (!target.hasAttribute("data-expand")) return;
           const open = this.closest<HTMLDialogElement>("dialog.lc-dialog");
           if (open) {
             open.close();
@@ -77,6 +137,10 @@ if (
           modal.className = "lc-dialog";
           modal.setAttribute("aria-label", "主营业务链路");
           const copy = this.cloneNode(true) as HTMLElement;
+          copy.querySelector(".lc-brief")?.remove();
+          if (target.closest(".lc-brief"))
+            copy.querySelector(".lc-tools span")!.textContent =
+              "雕漆文创 · 完整链路";
           copy.querySelector("[data-expand]")!.textContent = "关闭 ×";
           modal.append(copy);
           document.body.append(modal);
@@ -87,8 +151,13 @@ if (
           if (copy.dataset.active)
             copy
               .querySelectorAll(".lc-row")
-              [Number(copy.dataset.active)]?.scrollIntoView({ block: "start" });
-          copy.querySelector<HTMLButtonElement>("[data-expand]")!.focus();
+              [Number(copy.dataset.active)]?.scrollIntoView({
+                block: "start",
+                behavior: "instant",
+              });
+          copy
+            .querySelector<HTMLButtonElement>("[data-expand]")!
+            .focus({ preventScroll: true });
         };
       }
     },

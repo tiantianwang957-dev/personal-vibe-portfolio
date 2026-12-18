@@ -120,9 +120,6 @@
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
-  .account-screens a {
-    position: relative;
-  }
   .evidence-choices {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -357,7 +354,7 @@
     gap: 4px;
     align-self: start;
   }
-  .native-evidence .native-roster figure a {
+  .native-evidence .native-roster figure .image-frame {
     width: clamp(28px, 10cqi, 38px);
     height: auto;
     aspect-ratio: 1;

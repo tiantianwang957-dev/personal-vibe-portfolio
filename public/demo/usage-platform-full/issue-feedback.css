@@ -20,3 +20,17 @@
 .issue-status{display:inline-flex;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}.issue-status.open{background:#fff7ed;color:#c2410c}.issue-status.resolved{background:#ecfdf5;color:#047857}
 .issue-center-images{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.issue-center-images img{width:72px;height:54px;object-fit:cover;border:1px solid #dbe3ef;border-radius:6px}
 @media(max-width:900px){.issue-center-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.issue-center-filters{grid-template-columns:1fr}}
+
+.issue-images, .issue-center-images, .issue-preview, .issue-preview-dialog {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+:is(.issue-images,.issue-center-images,.issue-preview-dialog) img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.issue-center-images .issue-preview { padding:0; border:0; background:transparent; cursor:zoom-in; }
+dialog.issue-preview-dialog { margin:auto; padding:10px; border:0; border-radius:12px; text-align:right; }
+.issue-preview-dialog img { display:block; max-width:86vw; max-height:76vh; object-fit:contain; margin-top:8px; }
+.issue-preview-dialog::backdrop { background:#0c1a2ac7; }

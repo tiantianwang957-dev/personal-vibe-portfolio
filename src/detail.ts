@@ -1,4 +1,5 @@
 import "./styles/main.css";
+import { bindImageViewer } from "./image-viewer";
 import "./styles/portfolio-media.css";
 import "./styles/portfolio-refinements.css";
 import "./styles/park-preview.css";
@@ -14,6 +15,7 @@ import { getItem } from "./data/content";
 import { observeGalleryMotion, renderGalleryMedia } from "./gallery-media";
 import { renderEmphasis } from "./text-emphasis";
 
+bindImageViewer();
 const root = document.querySelector<HTMLElement>("[data-case-id]");
 const item = root?.dataset.caseId ? getItem(root.dataset.caseId) : undefined;
 

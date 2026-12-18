@@ -1,5 +1,5 @@
 import type { GalleryItem } from "./data/content";
-import { renderImage } from "./image-markup";
+import { renderImagePreview } from "./image-markup";
 
 /** Native layouts keep real evidence alongside readable, selectable text. */
 export function renderNativeEvidence(
@@ -7,7 +7,7 @@ export function renderNativeEvidence(
   prefix = "",
 ): string | undefined {
   const picture = (src: string, label: string) =>
-    `<figure><a draggable="false" href="${prefix + src}" target="_blank" rel="noopener noreferrer" aria-label="查看原图：${label}">${renderImage(src, label, { prefix, deferred: true })}</a><figcaption>${label}</figcaption></figure>`;
+    renderImagePreview(src, label, label, prefix);
   const art = (name: string, label: string) =>
     picture(`./media/aigc/evidence-${name}.webp`, label);
   const points = (items: string[][]) =>

@@ -58,6 +58,16 @@ export function renderImage(
   return `<img class="${esc(options.className ?? "")}" ${attr}="${esc(source.src)}"${source.srcset ? ` ${attr}set="${esc(source.srcset)}" sizes="${esc(source.sizes)}"` : ""}${source.width ? ` width="${source.width}" height="${source.height}"` : ""} alt="${esc(alt)}" decoding="async" draggable="false"${options.priority ? ' fetchpriority="high"' : ""}${options.deferred ? ` data-media-state="idle"${options.sizes ? "" : " data-auto-size"}` : ' loading="eager"'} />`;
 }
 
+/** The preview button and the retry button are siblings, never nested. */
+export function renderImagePreview(
+  src: string,
+  alt: string,
+  caption: string,
+  prefix: string,
+): string {
+  return `<figure><div class="image-frame">${renderImage(src, alt, { prefix, deferred: true })}<button type="button" data-view-image aria-haspopup="dialog" aria-label="放大查看${esc(caption)}"></button></div><figcaption>${esc(caption)}</figcaption></figure>`;
+}
+
 /** An ordinary image remains visible until the browser actually paints video. */
 export function renderVideo(
   src: string,
@@ -75,5 +85,5 @@ export function renderVideo(
   )[src]?.variants;
   const desktop = variants?.at(-1)?.src ?? src;
   const mobile = variants?.[0]?.src ?? desktop;
-  return `<div class="video-preview ${esc(options.className ?? "")}">${renderImage(poster, alt, { prefix: options.prefix, sizes: options.sizes, deferred: true, className: "video-cover" })}<video data-src="${esc((options.prefix ?? "") + desktop)}" data-src-small="${esc((options.prefix ?? "") + mobile)}" muted loop playsinline preload="none" aria-label="${esc(alt)}" ${options.attributes ?? ""}></video></div>`;
+  return `<div class="video-preview ${esc(options.className ?? "")}">${renderImage(poster, alt, { prefix: options.prefix, sizes: options.sizes, deferred: true, className: "video-cover" })}<video data-src="${esc((options.prefix ?? "") + desktop)}" data-src-small="${esc((options.prefix ?? "") + mobile)}" muted loop playsinline controlslist="nodownload" draggable="false" preload="none" aria-label="${esc(alt)}" ${options.attributes ?? ""}></video></div>`;
 }

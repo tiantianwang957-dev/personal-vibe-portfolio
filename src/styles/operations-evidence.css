@@ -15,7 +15,7 @@
   color: #183f35;
   font: 500 var(--ops-body)/1.45 var(--font-sans);
 }
-.ops-evidence :is(header, section, figure, a) {
+.ops-evidence :is(header, section, figure) {
   min-width: 0;
   min-height: 0;
 }
@@ -32,10 +32,6 @@
 .ops-evidence p,
 .ops-evidence figcaption {
   color: var(--ops-muted);
-}
-.ops-evidence a:focus-visible {
-  outline: 3px solid #b7502c;
-  outline-offset: -3px;
 }
 .evidence-strip {
   grid-template-rows: auto minmax(0, 1fr);
@@ -65,10 +61,6 @@
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   gap: 9px;
-}
-.account-screens a {
-  display: block;
-  height: 100%;
 }
 .evidence-strip .account-screens img {
   width: 100%;
