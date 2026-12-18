@@ -1,0 +1,535 @@
+.business-chain {
+  --pine: #17473a;
+  --leaf: #dce8d6;
+  --paper: #fffcf4;
+  --rust: #b44721;
+  color: var(--pine);
+  background: #edf1e6;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 6px;
+  padding: 8px;
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+  text-align: center;
+  line-height: 1.3;
+}
+.business-chain * {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+}
+.business-chain button {
+  font: inherit;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+}
+.lc-fit {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  grid-template: 100% / 100%;
+}
+.lc-plane {
+  width: min(100cqw, 150cqh);
+  aspect-ratio: 1.5;
+  display: grid;
+  grid-template-rows: 9% 14% 77%;
+  container-type: inline-size;
+}
+.lc-head,
+.lc-lead,
+.lc-body {
+  font-size: 1.58cqw;
+  font-weight: 550;
+}
+.lc-head,
+.lc-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lc-head {
+  border-bottom: 1px solid #b9c9b2;
+  padding: 0 1cqw;
+}
+.lc-head b {
+  font-size: 2.8cqw;
+  letter-spacing: 0.08em;
+}
+.lc-head span:nth-child(4) {
+  background: var(--pine);
+  color: white;
+  border-radius: 2em;
+  padding: 0.35em 0.8em;
+}
+.lc-lead {
+  align-self: center;
+  font-size: 2.02cqw;
+  font-weight: 750;
+  line-height: 1.6;
+}
+.lc-lead b {
+  color: var(--rust);
+}
+.lc-body {
+  display: grid;
+  grid-template-columns: 21fr 68fr 9fr;
+  grid-template-rows: 34fr 38fr 24fr;
+  gap: 1cqw;
+  font-size: 1.48cqw;
+}
+.lc-source,
+.lc-pair,
+.lc-photo,
+.lc-triad,
+.lc-matrix,
+.lc-rail button,
+.lc-row {
+  border-radius: 1.25cqw;
+}
+.lc-source {
+  grid-row: 1/4;
+  background: var(--pine);
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 0 1.25cqw;
+  text-align: left;
+  line-height: 1.48;
+  font-size: 1.55cqw;
+}
+.lc-source b {
+  font-size: 2.1cqw;
+  color: #ffd1a7;
+  text-align: center;
+}
+.lc-row {
+  display: grid;
+  gap: 0.75cqw;
+  grid-column: 2;
+  transition:
+    box-shadow 0.28s,
+    opacity 0.28s;
+}
+.lc-up {
+  grid-template-columns: 1fr 0.65fr 1fr;
+}
+.lc-pair,
+.lc-photo {
+  background: var(--paper);
+  display: grid;
+  grid-template-rows: 31% 69%;
+  overflow: hidden;
+}
+.lc-pair {
+  grid-template-columns: 1fr 1fr;
+}
+.lc-pair b,
+.lc-photo b {
+  grid-column: 1/-1;
+  align-self: center;
+  font-size: 1.8cqw;
+}
+.lc-pair span,
+.lc-down span,
+.lc-matrix :is(span, b),
+.lc-down b,
+.lc-down strong,
+.lc-triad span {
+  display: grid;
+  place-items: center;
+}
+.lc-pair span {
+  background: #336655;
+  color: white;
+  clip-path: polygon(0 13%, 80% 13%, 80% 0, 100% 50%, 80% 100%, 80% 87%, 0 87%);
+  padding-right: 15%;
+}
+.lc-pair span:last-child {
+  color: var(--pine);
+  background: #cedfc7;
+  clip-path: polygon(
+    100% 13%,
+    20% 13%,
+    20% 0,
+    0 50%,
+    20% 100%,
+    20% 87%,
+    100% 87%
+  );
+  padding: 0 0 0 15%;
+  font-size: 1.34cqw;
+}
+.business-chain .lc-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: static;
+  opacity: 1;
+}
+.lc-mid,
+.lc-down {
+  grid-template-columns: 39fr 61fr;
+}
+.lc-triad {
+  position: relative;
+  background: var(--paper);
+}
+.lc-triad span,
+.lc-triad b {
+  position: absolute;
+  z-index: 1;
+}
+.lc-triad span {
+  background: var(--leaf);
+  border-radius: 0.5cqw;
+  width: 39%;
+  height: 25%;
+  bottom: 6%;
+  left: 3%;
+}
+.lc-triad span:nth-child(2) {
+  top: 6%;
+  left: 30.5%;
+}
+.lc-triad span:nth-child(4) {
+  left: 58%;
+}
+.lc-triad b {
+  left: 0;
+  top: 42%;
+  width: 100%;
+  color: var(--rust);
+  font-size: 1.8cqw;
+}
+.lc-triad svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.lc-body path {
+  stroke: #d56934;
+  stroke-width: 3;
+  fill: none;
+  stroke-linejoin: round;
+}
+.lc-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--paper);
+  padding: 0.65cqw;
+  gap: 0.5cqw;
+  font-size: 1.36cqw;
+}
+.lc-matrix > div {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0.45cqw;
+}
+.lc-matrix b,
+.lc-down span {
+  background: var(--pine);
+  color: white;
+}
+.lc-matrix :is(span, b) {
+  border-radius: 0.55cqw;
+}
+.lc-matrix span {
+  background: #ebf0e4;
+}
+.lc-chart {
+  grid-row: 2/4;
+}
+.lc-chart svg {
+  width: 100%;
+  height: 100%;
+  fill: #498066;
+}
+.lc-chart rect {
+  transform-origin: bottom;
+  transform-box: fill-box;
+}
+.lc-products,
+.lc-service {
+  display: grid;
+  gap: 0.3cqw;
+  font-weight: 650;
+}
+.lc-products {
+  grid-template-columns: 14% 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
+}
+.lc-down b {
+  grid-row: 1/-1;
+  writing-mode: vertical-rl;
+  background: #ffdaba;
+  border-radius: 1cqw;
+  color: #823812;
+}
+.lc-products strong {
+  grid-column: 2/4;
+  background: var(--paper);
+  border-radius: 2em;
+}
+.lc-products span {
+  clip-path: polygon(0 0, 87% 0, 100% 50%, 87% 100%, 0 100%, 10% 50%);
+}
+.lc-service {
+  grid-template-columns: 1fr 10%;
+  grid-template-rows: 1.35fr 1fr;
+}
+.lc-service b {
+  grid-column: 2;
+}
+.lc-service span {
+  background: #386c57;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 6% 50%);
+}
+.lc-rail {
+  grid-area: 1/3/4/4;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5cqw;
+}
+.lc-rail button {
+  background: var(--leaf);
+  font-size: 2.25cqw;
+  font-weight: 800;
+  position: relative;
+}
+.lc-rail button:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: -4.4cqw;
+  left: 33%;
+  width: 34%;
+  height: 3.7cqw;
+  background: #d56934;
+  clip-path: polygon(30% 0, 70% 0, 70% 52%, 100% 52%, 50% 100%, 0 52%, 30% 52%);
+}
+.lc-rail button:is(:hover, [aria-pressed="true"]) {
+  background: var(--pine);
+  color: white;
+}
+.business-chain[data-active="0"] .lc-up,
+.business-chain[data-active="1"] .lc-mid,
+.business-chain[data-active="2"] .lc-down {
+  box-shadow: 0 0 0 0.32cqw #dc743a;
+}
+.lc-tools {
+  font-size: clamp(12px, 1vw, 15px);
+  text-align: left;
+  gap: 8px;
+}
+.lc-tools button {
+  background: var(--pine);
+  color: white;
+  font-weight: 700;
+  padding: 7px 12px;
+  white-space: nowrap;
+  border-radius: 20px;
+}
+dialog.lc-dialog {
+  width: 96vw;
+  height: 94dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  border-radius: 14px;
+  margin: auto;
+}
+.lc-dialog::backdrop {
+  background: #082b25c9;
+}
+.lc-dialog .business-chain {
+  padding: 12px;
+}
+:not(.gallery-slide) > .business-chain:not(.lc-dialog *) {
+  height: auto;
+  grid-template-rows: auto auto;
+}
+:not(.gallery-slide) > .business-chain:not(.lc-dialog *) .lc-fit {
+  aspect-ratio: 1.5;
+  width: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lc-chart rect {
+    animation: lc-grow 4s ease-in-out infinite;
+  }
+  .lc-rail button::after {
+    animation: lc-pass 2.6s ease-in-out infinite;
+  }
+  .lc-rail button:nth-child(2)::after {
+    animation-delay: 1.3s;
+  }
+  @keyframes lc-grow {
+    0%,
+    100% {
+      transform: scaleY(0.55);
+    }
+    45%,
+    80% {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes lc-pass {
+    0%,
+    50%,
+    100% {
+      opacity: 0.55;
+      transform: translateY(-0.25cqw);
+    }
+    25% {
+      opacity: 1;
+      transform: translateY(0.35cqw);
+    }
+  }
+}
+.business-chain {
+  container: diagram / inline-size;
+}
+.lc-tabs {
+  display: none;
+}
+@container diagram (width < 540px) {
+  .lc-tabs {
+    display: flex;
+    gap: 5px;
+  }
+  .lc-tabs button {
+    flex: 1;
+    font-size: 14px;
+    padding: 6px;
+    background: var(--leaf);
+    border-radius: 8px;
+    font-weight: 700;
+  }
+  .lc-tabs button[aria-pressed="true"] {
+    background: var(--pine);
+    color: white;
+  }
+  .lc-tools {
+    font-size: 13px;
+  }
+}
+.lc-dialog .lc-tabs {
+  display: none;
+}
+@media (max-width: 1050px), (max-height: 730px) {
+  .lc-dialog .lc-fit {
+    container-type: normal;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: block;
+    touch-action: pan-y;
+  }
+  .lc-dialog .lc-plane {
+    display: block;
+    width: min(100%, 600px);
+    margin: auto;
+    aspect-ratio: auto;
+  }
+  .lc-dialog .lc-head {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 12px;
+    font-size: 13px;
+    padding: 6px 0;
+  }
+  .lc-dialog .lc-head b {
+    width: 100%;
+    font-size: 24px;
+  }
+  .lc-dialog .lc-lead {
+    font-size: 16px;
+    text-align: left;
+    padding: 14px 0;
+  }
+  .lc-dialog .lc-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 15px;
+  }
+  .lc-dialog .lc-source {
+    padding: 16px;
+    font-size: 15px;
+    line-height: 1.65;
+    gap: 6px;
+  }
+  .lc-dialog .lc-source b,
+  .lc-dialog .lc-row b,
+  .lc-dialog .lc-pair span:last-child,
+  .lc-dialog .lc-matrix {
+    font-size: inherit;
+  }
+  .lc-dialog .lc-rail {
+    display: none;
+  }
+  .lc-dialog .lc-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px;
+  }
+  .lc-dialog .lc-row:before {
+    content: attr(aria-label);
+    font-size: 19px;
+    font-weight: 800;
+    text-align: left;
+  }
+  .lc-dialog .lc-pair {
+    height: 136px;
+  }
+  .lc-dialog .lc-photo {
+    height: 170px;
+  }
+  .lc-dialog .lc-triad {
+    height: 160px;
+  }
+  .lc-dialog .lc-triad b {
+    font-size: 17px;
+  }
+  .lc-dialog .lc-matrix {
+    grid-template-columns: repeat(2, 1fr);
+    font-size: 14px;
+    gap: 6px;
+    padding: 6px;
+  }
+  .lc-dialog .lc-matrix > div {
+    height: 170px;
+    gap: 4px;
+  }
+  .lc-dialog .lc-matrix > div:last-child {
+    grid-column: 1/-1;
+    height: 96px;
+    grid-template: 1fr/1fr 1fr;
+  }
+  .lc-dialog .lc-chart {
+    grid-area: 1/2;
+  }
+  .lc-dialog .lc-products,
+  .lc-dialog .lc-service {
+    height: 130px;
+    gap: 4px;
+  }
+  .lc-dialog .lc-service span {
+    padding-left: 7%;
+    font-size: 14px;
+  }
+  .lc-dialog .lc-tools {
+    grid-row: 1;
+  }
+  .lc-dialog .business-chain {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}

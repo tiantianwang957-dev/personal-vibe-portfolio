@@ -1,26 +1,3 @@
-/* Content-led layouts: one stable stage, useful evidence instead of empty cards. */
-.business-chain {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  min-height: 0;
-  cursor: zoom-in;
-}
-.gallery-slide > .business-chain {
-  height: 100%;
-  aspect-ratio: auto;
-  padding: 8px;
-  grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: minmax(0, 1fr);
-}
-.business-chain > :is(svg, img) {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  min-height: 0;
-}
 .case-composition:has(> .native-evidence),
 .case-visual-gallery > figure:has(> .native-evidence) {
   container: case-media / inline-size;

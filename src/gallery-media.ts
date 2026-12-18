@@ -1,3 +1,4 @@
+import { businessChain } from "./business-chain";
 import type { GalleryItem } from "./data/content";
 import { observeFeatureTours, renderFeatureTour } from "./feature-tour";
 import { renderImage, renderVideo } from "./image-markup";
@@ -27,7 +28,7 @@ export function renderGalleryMedia(
     renderImage(file, alt, { prefix, className, deferred: true });
   const asset = (name: string) => `./media/photography/${name}`;
   if (media.src === "./media/aigc/core-chain.webp") {
-    return `<a class="business-chain" href="${prefix}./media/aigc/business-chain.svg" target="_blank" rel="noopener" aria-label="放大查看主营业务核心链路图">${renderImage(media.src, media.alt, { prefix, deferred: true, sizes: "320px" })}</a>`;
+    return businessChain(prefix);
   }
   if (media.presentation === "usage-design" && media.tour) {
     return `<section class="usage-design"><h3>${escape(media.tour.intro)}</h3><div class="usage-design-rules">${media.tour.steps.map((step) => `<div><strong>${escape(step.title)}</strong><p>${escape(step.detail)}</p></div>`).join("")}</div><div class="usage-design-screen">${image(media.src, media.alt)}</div></section>`;

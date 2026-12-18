@@ -273,6 +273,7 @@ function scheduleGalleryAutoplay(): void {
     () => {
       if (
         document.hidden ||
+        document.querySelector("dialog.lc-dialog[open]") ||
         !mediaIsVisible(gallery) ||
         !visibleMediaReady(
           gallery.querySelector(".gallery-slide.is-current")!,
@@ -287,7 +288,10 @@ function scheduleGalleryAutoplay(): void {
       updateGallery(item, (galleryIndexes.get(item.id) ?? 0) + 1);
       scheduleGalleryAutoplay();
     },
-    item.gallery[galleryIndexes.get(item.id) ?? 0]?.walkthrough ? 36000 : 10000,
+    item.gallery[galleryIndexes.get(item.id) ?? 0]?.walkthrough ||
+      gallery.querySelector(".is-current .business-chain")
+      ? 36000
+      : 10000,
   );
 }
 
