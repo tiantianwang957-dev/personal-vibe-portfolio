@@ -66,3 +66,58 @@ it("switches the narrow diagram one stage at a time and preserves the complete r
     document.querySelector(".lc-dialog")?.remove();
   }
 });
+
+it("routes each compact swipe to one stage, then to the gallery only at a boundary", () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  host.innerHTML = businessChain("");
+  const map = host.querySelector<HTMLElement>("lacquer-map")!;
+  const tabs = host.querySelectorAll<HTMLButtonElement>(".lc-tabs button");
+  const panel = host.querySelector(".lc-panels")!;
+  const turns: number[] = [];
+  host.addEventListener("chainboundary", (e) =>
+    turns.push((e as CustomEvent<number>).detail),
+  );
+  const send = (target: Element, type: string, x: number, y = 0) =>
+    target.dispatchEvent(
+      new PointerEvent(type, {
+        bubbles: true,
+        isPrimary: true,
+        pointerId: 1,
+        button: 0,
+        clientX: x,
+        clientY: y,
+      }),
+    );
+  const swipe = (target: Element, dx: number, dy = 0) => {
+    send(target, "pointerdown", 140);
+    send(target, "pointermove", 140 + dx, dy);
+    send(target, "pointerup", 140 + dx, dy);
+  };
+  try {
+    tabs[2]!.click();
+    swipe(panel, 90);
+    expect(tabs[1]!.getAttribute("aria-pressed")).toBe("true");
+    swipe(tabs[1]!, 68);
+    expect(tabs[0]!.getAttribute("aria-pressed")).toBe("true");
+    expect(turns).toEqual([]);
+    swipe(panel, 85);
+    expect(turns).toEqual([-1]);
+    swipe(panel, -85);
+    swipe(tabs[1]!, -60);
+    expect(tabs[2]!.getAttribute("aria-pressed")).toBe("true");
+    swipe(panel, -85);
+    expect(turns).toEqual([-1, 1]);
+    swipe(panel, 18);
+    swipe(panel, 48, 96);
+    send(panel, "pointerdown", 50);
+    send(panel, "pointermove", 100);
+    send(panel, "pointercancel", 110);
+    send(panel, "pointerup", 140);
+    expect(map.style.getPropertyValue("--lc-shift")).toBe("");
+    expect(tabs[2]!.getAttribute("aria-pressed")).toBe("true");
+    expect(turns).toEqual([-1, 1]);
+  } finally {
+    host.remove();
+  }
+});

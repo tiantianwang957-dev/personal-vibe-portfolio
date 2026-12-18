@@ -88,6 +88,68 @@ export function businessChain(prefix: string) {
  </lacquer-map>`;
 }
 
+// Keep a drag on the compact map local. Only a swipe beyond the first
+// or last stage should ask the surrounding gallery to turn a page.
+function bindStageSwipe(map: HTMLElement) {
+  let drag: { id: number; x: number; y: number; captured: boolean } | undefined;
+  const clear = () => {
+    drag = undefined;
+    map.style.removeProperty("--lc-shift");
+  };
+  map.onpointerdown = (event) => {
+    if (!event.isPrimary) {
+      clear();
+      return;
+    }
+    if (
+      event.button !== 0 ||
+      !(event.target as Element).closest(".lc-tabs, .lc-panels")
+    )
+      return;
+    drag = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      captured: false,
+    };
+  };
+  map.onpointermove = (event) => {
+    if (event.pointerId !== drag?.id) return;
+    const dx = event.clientX - drag.x;
+    if (!drag.captured) {
+      if (Math.abs(dx) < 9) return;
+      if (Math.abs(event.clientY - drag.y) >= Math.abs(dx)) return clear();
+      // A tap still reaches its original button. A drag ends on the map.
+      map.setPointerCapture?.(event.pointerId);
+      drag.captured = true;
+    }
+    map.style.setProperty(
+      "--lc-shift",
+      Math.max(-26, Math.min(26, dx * 0.38)) + "px",
+    );
+  };
+  map.onpointercancel = (event) => {
+    if (event.pointerId === drag?.id) clear();
+  };
+  map.onpointerup = (event) => {
+    if (event.pointerId !== drag?.id) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    clear();
+    if (Math.abs(dx) < 32 || Math.abs(dx) <= Math.abs(dy) * 1.2) return;
+    const direction = dx < 0 ? 1 : -1;
+    const next = Number(map.dataset.active || 0) + direction;
+    const tab = map.querySelector<HTMLButtonElement>(
+      `.lc-tabs [data-stage="${next}"]`,
+    );
+    if (tab) tab.click();
+    else
+      map.dispatchEvent(
+        new CustomEvent("chainboundary", { bubbles: true, detail: direction }),
+      );
+  };
+}
+
 if (
   typeof customElements !== "undefined" &&
   !customElements.get("lacquer-map")
@@ -96,6 +158,7 @@ if (
     "lacquer-map",
     class extends HTMLElement {
       connectedCallback() {
+        bindStageSwipe(this);
         this.onclick = (event) => {
           const target = (event.target as Element).closest("button");
           if (!target) return;

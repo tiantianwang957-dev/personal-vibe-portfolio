@@ -513,7 +513,22 @@ dialog.lc-dialog {
   top: calc(50% - 8px);
   color: var(--rust);
 }
+/* A scrollable descendant has its own gesture policy in mobile WebViews. */
+.lc-panels,
+.lc-tabs,
+.lc-banner {
+  touch-action: pan-y pinch-zoom;
+}
+.lc-panels section:not([hidden]) {
+  translate: var(--lc-shift, 0px) 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lc-panels section {
+    transition: translate 115ms ease-out;
+  }
+}
 .lc-panels {
+  overflow-x: hidden;
   overflow-y: auto;
   background: var(--paper);
   padding: clamp(9px, 3.3cqi, 16px) clamp(10px, 4cqi, 18px);

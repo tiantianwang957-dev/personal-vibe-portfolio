@@ -606,6 +606,21 @@ document.addEventListener("click", (event) => {
   );
   if (item) openCase(item, button);
 });
+function turnGallery(gallery: HTMLElement, direction: number) {
+  const item = findPortfolioItemById(gallery.dataset.gallery);
+  if (!item) return;
+  updateGallery(item, (galleryIndexes.get(item.id) ?? 0) + direction);
+}
+document.addEventListener("chainboundary", (event) => {
+  const gallery = (event.target as Element).closest<HTMLElement>(
+    "[data-gallery]",
+  );
+  if (!gallery) return;
+  turnGallery(gallery, (event as CustomEvent<number>).detail);
+  lastGalleryInteraction = Date.now();
+  scheduleGalleryAutoplay();
+});
+
 bindGalleryControls({
   disabled: () => Boolean(document.querySelector("dialog[open]")),
   fallback: () => {
@@ -641,33 +656,33 @@ bindGalleryControls({
     lastGalleryInteraction = Date.now();
     scheduleGalleryAutoplay();
   },
-  navigate: (gallery, direction) => {
-    const item = findPortfolioItemById(gallery.dataset.gallery);
-    if (item)
-      updateGallery(item, (galleryIndexes.get(item.id) ?? 0) + direction);
-  },
+  navigate: turnGallery,
 });
 document.addEventListener("pointerdown", (event) => {
   const target = event.target as HTMLElement;
   const gallery = target.closest<HTMLElement>("[data-gallery]");
   if (!gallery || !event.isPrimary) return;
   suppressGalleryClick = false;
-  if (target.closest(".evidence-strip")) {
-    // Reading or swiping a set of originals should not advance the outer gallery.
+  const stage = target.closest(".lc-panels, .lc-tabs");
+  if (stage || target.closest(".evidence-strip")) {
+    // Let nested content handle its own gesture before moving the gallery.
     lastGalleryInteraction = Date.now();
     scheduleGalleryAutoplay();
   }
+  if (stage) return;
   const strip = target.closest<HTMLElement>("[data-native-scroll]");
   if (strip && strip.scrollWidth > strip.clientWidth + 1) return;
-  const preview = target.closest("[data-view-image]");
-  if (!preview && target.closest("button, a")) return;
+  const tapTarget = target.closest(
+    "[data-view-image], .lc-banner [data-expand]",
+  );
+  if (!tapTarget && target.closest("button, a")) return;
   galleryDrag = {
     gallery,
     pointerId: event.pointerId,
     startX: event.clientX,
   };
-  // Keep a tap on the preview button until movement becomes a gallery drag.
-  if (!preview) gallery.setPointerCapture(event.pointerId);
+  // Let a button receive taps until movement becomes a gallery drag.
+  if (!tapTarget) gallery.setPointerCapture(event.pointerId);
   gallery.classList.add("is-dragging");
   clearGalleryTimer();
 });
@@ -696,12 +711,7 @@ document.addEventListener("pointerup", (event) => {
   }
   suppressGalleryClick = true;
   lastGalleryInteraction = Date.now();
-  const item = findPortfolioItemById(gallery.dataset.gallery);
-  if (!item) return;
-  updateGallery(
-    item,
-    (galleryIndexes.get(item.id) ?? 0) + (delta < 0 ? 1 : -1),
-  );
+  turnGallery(gallery, delta < 0 ? 1 : -1);
   scheduleGalleryAutoplay();
 });
 document.addEventListener("pointercancel", (event) => {
