@@ -229,19 +229,25 @@ function variant(src: string, width: number, prefix = "") {
 
 // Keep only URLs. The browser handles normal HTTP caching and eviction.
 async function warm(urls: (string | undefined)[], active: () => boolean) {
-  for (const url of urls) {
+  // One pair at a time: overlap request latency, but recheck navigation
+  // before starting the next pair. Never preload the video itself.
+  for (let i = 0; i < urls.length; i += 2) {
     if (!active() || !canWarm()) return;
-    if (!url || warmed.has(url)) continue;
-    warmed.add(url);
-    const image = new Image();
-    image.fetchPriority = "low";
-    image.decoding = "async";
-    image.src = url;
-    try {
-      await image.decode();
-    } catch {
-      warmed.delete(url);
-    }
+    await Promise.all(
+      urls.slice(i, i + 2).map(async (url) => {
+        if (!url || warmed.has(url)) return;
+        warmed.add(url);
+        const image = new Image();
+        image.fetchPriority = "low";
+        image.decoding = "async";
+        image.src = url;
+        try {
+          await image.decode();
+        } catch {
+          warmed.delete(url);
+        }
+      }),
+    );
   }
 }
 
